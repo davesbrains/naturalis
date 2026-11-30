@@ -1,7 +1,7 @@
 import { describe, test, expect } from '@jest/globals';
 import {
   jdnFromGregorian, gregorianFromJdn, jdnFromJulian, julianFromJdn, julianToGregorian, gregorianToJulian,
-  parseIsoDate, isoDate, addDays, daysBetween, zoneOffsetHours, localDate, evaluateDateRule,
+  parseIsoDate, isoDate, addDays, daysBetween, zoneOffsetHours, localDate, evaluateDateRule, instantFromLocal,
 } from '../engine/calendar/index.js';
 import { astronomicalSeasons, meteorologicalSeasons, astronomicalSeasonAt, SEASON_SYSTEMS } from '../engine/seasons/index.js';
 import { contextFromQuery, queryFromContext, PLACES } from '../engine/context.js';
@@ -43,6 +43,12 @@ describe('time zones', () => {
     expect(zoneOffsetHours('Europe/Dublin', new Date('2026-07-01T12:00Z'))).toBe(1);
     expect(zoneOffsetHours('Europe/Dublin', new Date('2026-01-15T12:00Z'))).toBe(0);
     expect(zoneOffsetHours('Australia/Sydney', new Date('2026-01-15T12:00Z'))).toBe(11);
+  });
+
+  test('local clock time to an instant, with and without daylight saving', () => {
+    expect(instantFromLocal({ year: 2026, month: 7, day: 1 }, 21, 0, 'Europe/Dublin').toISOString()).toBe('2026-07-01T20:00:00.000Z');
+    expect(instantFromLocal({ year: 2026, month: 1, day: 15 }, 21, 0, 'Europe/Dublin').toISOString()).toBe('2026-01-15T21:00:00.000Z');
+    expect(instantFromLocal({ year: 2026, month: 1, day: 15 }, 21, 0, 'Australia/Sydney').toISOString()).toBe('2026-01-15T10:00:00.000Z');
   });
 
   test('a late-evening UTC instant is already the next day in Sydney', () => {
@@ -140,6 +146,16 @@ describe('context', () => {
     expect(bad.date).toBeNull();
     expect(bad.place.id).toBe('greenwich');
     expect(bad.evidence).toBe('hideSpeculative');
+  });
+
+  test('a latitude override round-trips and bad values are ignored', () => {
+    const ctx = contextFromQuery('place=dublin&lat=-33.9');
+    expect(ctx.latitudeOverride).toBe(-33.9);
+    expect(ctx.hemisphere).toBe('north'); // the place's hemisphere is unchanged
+    expect(queryFromContext(ctx)).toBe('place=dublin&lat=-33.9');
+    expect(contextFromQuery('lat=95').latitudeOverride).toBeNull();
+    expect(contextFromQuery('lat=abc').latitudeOverride).toBeNull();
+    expect(contextFromQuery('').latitudeOverride).toBeNull();
   });
 
   test('every preset place has a valid IANA time zone', () => {

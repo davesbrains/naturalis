@@ -3,6 +3,7 @@ id: festival:ember-night
 type: festival
 names: { en: Ember Night }
 tradition: tradition:valdor
+wheelKey: samhain
 date:
   rule: fixed
   calendar: gregorian

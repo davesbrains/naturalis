@@ -1,0 +1,230 @@
+/* Naturalis design tokens — "The Illuminated Naturalist".
+   Canonical reference: docs/visual-design-system.md.
+
+   Three layers. Components use layer 2 or 3, never layer 1 directly.
+     1. Primitive tokens  — the canonical palette (exact brand values) and
+        accessible variants (marked "a11y"), which exist only where a brand
+        colour fails WCAG contrast in a role.
+     2. Semantic tokens   — interface roles, defined per theme.
+     3. Component tokens  — specialised needs of instruments and badges.
+
+   Themes: html[data-theme="light"] (The Illuminated Manuscript) and
+   html[data-theme="dark"] (The Midnight Observatory). A tiny script in the
+   page head resolves the reader's choice or system preference; without
+   JavaScript the media query below falls back to the system preference. */
+
+:root {
+  /* ---- 1. Primitive tokens ------------------------------------------- */
+  /* Core brand */
+  --naturalis-forest:   #183D32;
+  --naturalis-navy:     #14243D;
+  --naturalis-crimson:  #8C2438;
+  --naturalis-amethyst: #503568;
+  --naturalis-teal:     #205C60;
+  --naturalis-gold:     #C5A059;
+  --naturalis-copper:   #AD7047;
+  /* Neutrals */
+  --obsidian:         #101815;
+  --deep-forest:      #101D19;
+  --charcoal-ink:     #252A27;
+  --weathered-bronze: #84632D;
+  --muted-sage:       #A3AD96;
+  --warm-stone:       #BDB5A5;
+  --old-paper:        #E7DCC3;
+  --parchment:        #F1E7D2;
+  --ivory:            #FAF6EB;
+  /* Domain palettes */
+  --heavens-deep: #14243D; --heavens-sapphire: #243D63; --heavens-celestial: #526D96; --heavens-gold: #C5A059; --heavens-moonlight: #E6E9F0;
+  --seasons-garnet: #591B29; --seasons-crimson: #8C2438; --seasons-ruby: #B84D59; --seasons-copper: #AD7047; --seasons-parchment: #F1E7D2;
+  --earth-woodland: #102D24; --earth-forest: #183D32; --earth-emerald: #35634A; --earth-jade: #829B68; --earth-paper: #E5E9D7;
+  --mythos-dark: #2C203E; --mythos-amethyst: #503568; --mythos-violet: #78568E; --mythos-gold: #C5A059; --mythos-lavender: #E9DFF0;
+  --geography-teal: #205C60;
+  /* Festival identities (Naturalis design conventions, not historical claims) */
+  --festival-yule:       #243D63;
+  --festival-imbolc:     #B7A4CF;
+  --festival-ostara:     #829B68;
+  --festival-beltane:    #8C2438;
+  --festival-litha:      #C5A059;
+  --festival-lughnasadh: #AD7047;
+  --festival-mabon:      #955034;
+  --festival-samhain:    #503568;
+  /* a11y variants: lighter domain tones for text on dark surfaces (≥ 5:1 on
+     deep forest, forest and navy), and darker tones for text on parchment. */
+  --a11y-heavens-on-dark:   #9DB4DA;
+  --a11y-seasons-on-dark:   #E3939B;
+  --a11y-earth-on-dark:     #A9C08F;
+  --a11y-mythos-on-dark:    #C2A7DA;
+  --a11y-geography-on-dark: #7FC0BF;
+  --a11y-copper-on-dark:    #D99A6E;
+  --a11y-gold-link-on-dark: #D8BC82;
+  --a11y-copper-on-light:   #8E5730;
+  --a11y-muted-on-light:    #5C5A52;
+  /* Sky brightness (a sequential scientific encoding: daylight → night), navy-tinted */
+  --sky-day: #C9D6E8; --sky-civil: #8EA3C4; --sky-nautical: #3D5480; --sky-astronomical: #1C2C48; --sky-night: #14243D;
+
+  /* Typography */
+  --font-brand: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-heading: "Cormorant Garamond", "EB Garamond", Garamond, Georgia, serif;
+  --font-reading: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-interface: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* ---- 2. Semantic tokens: The Illuminated Manuscript (light) ----------- */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --surface-primary: var(--parchment);
+  --surface-secondary: var(--ivory);
+  --surface-tertiary: var(--old-paper);
+  --text-primary: var(--charcoal-ink);
+  --text-secondary: var(--charcoal-ink);
+  --text-muted: var(--a11y-muted-on-light);
+  --text-accent: var(--naturalis-forest);
+  --text-on-brand: var(--ivory);
+  --accent: var(--weathered-bronze);          /* decorative linework, ornaments */
+  --ornament: var(--naturalis-gold);          /* gold leaf: never text on parchment */
+  --border: var(--warm-stone);
+  --border-strong: var(--weathered-bronze);
+  --link: var(--naturalis-forest);
+  --link-hover: var(--naturalis-crimson);
+  --focus-ring: var(--weathered-bronze);
+  --button-bg: var(--ivory); --button-text: var(--charcoal-ink); --button-border: var(--warm-stone);
+  --button-hover-bg: var(--old-paper); --button-active-bg: var(--old-paper);
+  --selected-bg: var(--old-paper); --selected-border: var(--naturalis-forest); --selected-text: var(--naturalis-forest);
+  --disabled-text: #8A877E; --disabled-bg: var(--old-paper);
+  --nav-bg: var(--naturalis-forest); --nav-text: var(--parchment); --nav-active: var(--naturalis-gold); --nav-hover-bg: #21503F;
+  --card-bg: var(--ivory); --card-border: var(--warm-stone);
+  --tooltip-bg: var(--charcoal-ink); --tooltip-text: var(--ivory);
+  --dialog-bg: var(--ivory); --input-bg: var(--ivory); --input-border: var(--warm-stone);
+  --status-success: #2E6B45; --status-warning: #7A5410; --status-error: var(--naturalis-crimson); --status-info: var(--naturalis-teal);
+  /* Domain identities: text-safe tone and decorative accent */
+  --domain-heavens-text: var(--naturalis-navy);      --domain-heavens-accent: var(--heavens-sapphire);
+  --domain-seasons-text: var(--naturalis-crimson);   --domain-seasons-accent: var(--naturalis-crimson);
+  --domain-earth-text: var(--naturalis-forest);      --domain-earth-accent: var(--earth-emerald);
+  --domain-mythos-text: var(--naturalis-amethyst);   --domain-mythos-accent: var(--naturalis-amethyst);
+  --domain-geography-text: var(--naturalis-teal);    --domain-geography-accent: var(--naturalis-teal);
+  --domain-library-text: var(--a11y-copper-on-light); --domain-library-accent: var(--naturalis-copper);
+  /* Visualizations */
+  --viz-surface: var(--ivory);
+  --viz-celestial-bg: var(--naturalis-navy);
+  --viz-grid: rgba(37, 42, 39, 0.22);
+  --viz-label: var(--charcoal-ink);
+  --viz-label-muted: var(--a11y-muted-on-light);
+  --viz-instrument: var(--weathered-bronze);        /* engraved markings on light instruments */
+  --viz-selection: var(--naturalis-crimson);
+  --festival-outline: var(--charcoal-ink);
+}
+
+/* ---- 2. Semantic tokens: The Midnight Observatory (dark) -------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-primary: var(--deep-forest);
+  --surface-secondary: var(--obsidian);
+  --surface-tertiary: var(--naturalis-forest);
+  --text-primary: var(--parchment);
+  --text-secondary: var(--old-paper);
+  --text-muted: var(--muted-sage);
+  --text-accent: var(--naturalis-gold);
+  --text-on-brand: var(--parchment);
+  --accent: var(--naturalis-gold);
+  --ornament: var(--naturalis-gold);
+  --border: var(--weathered-bronze);
+  --border-strong: var(--naturalis-gold);
+  --link: var(--a11y-gold-link-on-dark);
+  --link-hover: var(--parchment);
+  --focus-ring: var(--naturalis-gold);
+  --button-bg: var(--obsidian); --button-text: var(--parchment); --button-border: var(--weathered-bronze);
+  --button-hover-bg: var(--naturalis-forest); --button-active-bg: var(--naturalis-forest);
+  --selected-bg: var(--naturalis-forest); --selected-border: var(--naturalis-gold); --selected-text: var(--naturalis-gold);
+  --disabled-text: #7C8576; --disabled-bg: var(--obsidian);
+  --nav-bg: var(--obsidian); --nav-text: var(--parchment); --nav-active: var(--naturalis-gold); --nav-hover-bg: var(--naturalis-forest);
+  --card-bg: var(--obsidian); --card-border: var(--weathered-bronze);
+  --tooltip-bg: var(--parchment); --tooltip-text: var(--charcoal-ink);
+  --dialog-bg: var(--obsidian); --input-bg: var(--obsidian); --input-border: var(--weathered-bronze);
+  --status-success: #9CCB9F; --status-warning: #E2C27A; --status-error: var(--a11y-seasons-on-dark); --status-info: var(--a11y-geography-on-dark);
+  --domain-heavens-text: var(--a11y-heavens-on-dark);     --domain-heavens-accent: var(--heavens-celestial);
+  --domain-seasons-text: var(--a11y-seasons-on-dark);     --domain-seasons-accent: var(--seasons-ruby);
+  --domain-earth-text: var(--a11y-earth-on-dark);         --domain-earth-accent: var(--earth-jade);
+  --domain-mythos-text: var(--a11y-mythos-on-dark);       --domain-mythos-accent: var(--mythos-violet);
+  --domain-geography-text: var(--a11y-geography-on-dark); --domain-geography-accent: var(--a11y-geography-on-dark);
+  --domain-library-text: var(--a11y-copper-on-dark);      --domain-library-accent: var(--naturalis-copper);
+  --viz-surface: var(--obsidian);
+  --viz-celestial-bg: var(--naturalis-navy);
+  --viz-grid: rgba(197, 160, 89, 0.28);
+  --viz-label: var(--parchment);
+  --viz-label-muted: var(--muted-sage);
+  --viz-instrument: var(--naturalis-gold);
+  --viz-selection: var(--naturalis-gold);
+  --festival-outline: var(--parchment);
+}
+
+/* No JavaScript: follow the system preference. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --surface-primary: var(--deep-forest); --surface-secondary: var(--obsidian); --surface-tertiary: var(--naturalis-forest);
+    --text-primary: var(--parchment); --text-secondary: var(--old-paper); --text-muted: var(--muted-sage); --text-accent: var(--naturalis-gold);
+    --accent: var(--naturalis-gold); --border: var(--weathered-bronze); --border-strong: var(--naturalis-gold);
+    --link: var(--a11y-gold-link-on-dark); --link-hover: var(--parchment); --focus-ring: var(--naturalis-gold);
+    --button-bg: var(--obsidian); --button-text: var(--parchment); --button-border: var(--weathered-bronze); --button-hover-bg: var(--naturalis-forest);
+    --selected-bg: var(--naturalis-forest); --selected-border: var(--naturalis-gold); --selected-text: var(--naturalis-gold);
+    --nav-bg: var(--obsidian); --card-bg: var(--obsidian); --card-border: var(--weathered-bronze); --input-bg: var(--obsidian); --input-border: var(--weathered-bronze);
+    --domain-heavens-text: var(--a11y-heavens-on-dark); --domain-seasons-text: var(--a11y-seasons-on-dark); --domain-earth-text: var(--a11y-earth-on-dark);
+    --domain-mythos-text: var(--a11y-mythos-on-dark); --domain-geography-text: var(--a11y-geography-on-dark); --domain-library-text: var(--a11y-copper-on-dark);
+    --viz-surface: var(--obsidian); --viz-grid: rgba(197, 160, 89, 0.28); --viz-label: var(--parchment); --viz-label-muted: var(--muted-sage);
+    --viz-instrument: var(--naturalis-gold); --viz-selection: var(--naturalis-gold); --festival-outline: var(--parchment);
+  }
+}
+
+/* ---- 3. Component tokens -------------------------------------------- */
+:root {
+  /* Wheel of the Year */
+  --wheel-ring: var(--border);
+  --wheel-tick: var(--border);
+  --wheel-solar-mark: var(--viz-instrument);    /* solstices and equinoxes: instrument markings */
+  --wheel-cross-mark: var(--accent);
+  --wheel-hand: var(--viz-selection);
+  --wheel-season-spring: var(--earth-jade);
+  --wheel-season-summer: var(--naturalis-gold);
+  --wheel-season-autumn: var(--naturalis-copper);
+  --wheel-season-winter: var(--heavens-sapphire);
+  --wheel-season-opacity: 0.22;
+  /* Sky map (celestial surface is navy in both themes) */
+  --skymap-rim: var(--naturalis-gold);
+  --skymap-grid: rgba(197, 160, 89, 0.22);
+  --skymap-star: var(--ivory);
+  --skymap-figure: rgba(157, 180, 218, 0.5);
+  --skymap-constellation-label: rgba(230, 233, 240, 0.78);
+  --skymap-star-label: var(--heavens-moonlight);
+  --skymap-body-label: var(--ivory);
+  --skymap-sun: var(--naturalis-gold);
+  --skymap-moon: var(--heavens-moonlight);
+  --skymap-planet: #E6C68A;
+  --skymap-compass: var(--text-muted);
+  /* Astrolabe (brass instrument) */
+  --astrolabe-limb: color-mix(in srgb, var(--naturalis-gold) 26%, var(--surface-secondary));
+  --astrolabe-plate: var(--viz-surface);
+  --astrolabe-marking: var(--viz-instrument);
+  --astrolabe-line: color-mix(in srgb, var(--heavens-celestial) 55%, var(--border));
+  --astrolabe-horizon: var(--domain-heavens-text);
+  --astrolabe-ecliptic: var(--naturalis-copper);
+  --astrolabe-rule: var(--viz-selection);
+  --astrolabe-star-pointer: color-mix(in srgb, var(--naturalis-gold) 70%, var(--surface-secondary));
+  /* Brand marks */
+  --brand-wordmark: var(--naturalis-gold);
+  --brand-motto: var(--naturalis-gold);
+  --footer-link: var(--naturalis-gold);
+  --skymap-sun-edge: var(--naturalis-copper);
+  --skymap-moon-edge: var(--heavens-celestial);
+  --skymap-planet-edge: var(--naturalis-navy);
+  --astrolabe-sun: var(--naturalis-gold);
+  --astrolabe-moon: var(--heavens-moonlight);
+  /* Evidence badges: a categorical palette (not the domain palette) */
+  --evidence-science: var(--domain-heavens-text);
+  --evidence-attested: var(--text-primary);
+  --evidence-folklore: var(--domain-earth-text);
+  --evidence-interpretation: var(--domain-library-text);
+  --evidence-modern: var(--domain-geography-text);
+  --evidence-popular: var(--text-muted);
+  --evidence-disputed: var(--domain-seasons-text);
+}

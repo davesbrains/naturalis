@@ -1,110 +1,223 @@
-/* Naturalis — design tokens and base styles (docs/09-visual-design-system.md).
-   Fonts: the OFL faces named in docs/09 are used when installed; self-hosting
-   them is a backlog item (needs a download). */
-
-:root {
-  --paper: #F6F1E7; --surface: #FFFDF8; --ink: #1E2430; --muted: #5E6470; --rule: #D9CFBD;
-  --lapis: #1F4E9C; --verdigris: #2F6F61; --ochre: #85590E; --vermilion: #A8352A;
-  --display: "EB Garamond", "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
-  --serif: "Source Serif 4", "EB Garamond", "Iowan Old Style", Palatino, Georgia, serif;
-  --sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --measure: 70ch;
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0F1724; --surface: #172235; --ink: #E9E4D8; --muted: #A9B0BC; --rule: #2C3A52;
-    --lapis: #7FA6E8; --verdigris: #6CC2AE; --ochre: #E0B25A; --vermilion: #E57F6F;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #0F1724; --surface: #172235; --ink: #E9E4D8; --muted: #A9B0BC; --rule: #2C3A52;
-  --lapis: #7FA6E8; --verdigris: #6CC2AE; --ochre: #E0B25A; --vermilion: #E57F6F;
-}
+/* Naturalis styles. Colours come only from tokens.css (semantic and component
+   layers); see docs/visual-design-system.md. Do not add raw colour values here. */
+@import url("tokens.css");
+@import url("fonts.css");
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--paper); }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.0625rem; line-height: 1.55; }
-a { color: var(--lapis); text-underline-offset: 0.15em; }
-a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; }
-h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0.2em 0; }
-h2 { font-size: 1.45rem; margin: 1.6em 0 0.4em; border-bottom: 1px solid var(--rule); padding-bottom: 0.15em; }
-h3 { font-size: 1.15rem; margin: 1.2em 0 0.3em; }
-.muted { color: var(--muted); }
+html { background: var(--surface-primary); }
+body { margin: 0; background: var(--surface-primary); color: var(--text-primary); font-family: var(--font-reading); font-size: 1.0625rem; line-height: 1.6; }
+a { color: var(--link); text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
+a:hover { color: var(--link-hover); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; line-height: 1.15; color: var(--domain-text, var(--text-accent)); }
+h1 { font-size: clamp(2.1rem, 4.4vw, 3rem); margin: 0.15em 0 0.25em; letter-spacing: 0.01em; }
+h2 { font-size: 1.6rem; margin: 1.5em 0 0.45em; padding-bottom: 0.2em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.25rem; margin: 1.2em 0 0.3em; }
+.muted { color: var(--text-muted); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--surface); padding: 6px 10px; z-index: 10; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--card-bg); color: var(--text-primary); padding: 6px 10px; z-index: 10; }
+.data-value, time { font-family: var(--font-data); font-size: 0.92em; }
 
-/* Masthead and navigation */
-.masthead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 18px 24px 8px; max-width: 1200px; margin: 0 auto; }
-.wordmark { font-family: var(--display); font-size: 1.7rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; font-variant: small-caps; }
-.domains { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--sans); font-size: 0.95rem; }
-.domains a { color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
-.domains a:hover { border-color: var(--rule); }
-.domains a[aria-current="page"] { border-color: var(--ochre); }
+/* Domain identity: set by the page's section (body[data-domain]) */
+body[data-domain="heavens"] { --domain-text: var(--domain-heavens-text); --domain-accent: var(--domain-heavens-accent); }
+body[data-domain="seasons"] { --domain-text: var(--domain-seasons-text); --domain-accent: var(--domain-seasons-accent); }
+body[data-domain="earth"] { --domain-text: var(--domain-earth-text); --domain-accent: var(--domain-earth-accent); }
+body[data-domain="mythos"] { --domain-text: var(--domain-mythos-text); --domain-accent: var(--domain-mythos-accent); }
+body[data-domain="traditions"] { --domain-text: var(--domain-geography-text); --domain-accent: var(--domain-geography-accent); }
+body[data-domain="library"] { --domain-text: var(--domain-library-text); --domain-accent: var(--domain-library-accent); }
+
+/* Masthead: forest-green band (obsidian at night) with the gold wordmark */
+.masthead { background: var(--nav-bg); color: var(--nav-text); border-bottom: 2px solid var(--ornament); }
+.masthead-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; max-width: 1200px; margin: 0 auto; padding: 14px 24px 10px; }
+.brand { display: flex; flex-direction: column; text-decoration: none; color: var(--nav-text); }
+.brand:hover { color: var(--nav-text); }
+.wordmark { font-family: var(--font-brand); font-weight: 600; font-size: 1.6rem; letter-spacing: 0.22em; color: var(--brand-wordmark); line-height: 1.1; }
+.tagline { font-family: var(--font-heading); font-style: italic; font-weight: 500; font-size: 1.02rem; color: var(--nav-text); }
+.nav-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.domains { display: flex; flex-wrap: wrap; gap: 2px 4px; font-family: var(--font-interface); font-size: 0.95rem; }
+.domains a { color: var(--nav-text); text-decoration: none; padding: 6px 10px; border-radius: 4px; border-bottom: 2px solid transparent; }
+.domains a:hover { background: var(--nav-hover-bg); color: var(--nav-text); }
+.domains a[aria-current="page"] { border-bottom-color: var(--nav-active); color: var(--nav-active); }
+.domains a:focus-visible, .theme-switch select:focus-visible { outline-color: var(--ornament); }
+.theme-switch { font-family: var(--font-interface); font-size: 0.85rem; color: var(--nav-text); display: inline-flex; gap: 6px; align-items: center; }
+.theme-switch select { background: var(--nav-bg); color: var(--nav-text); border: 1px solid var(--ornament); border-radius: 4px; padding: 3px 6px; }
 
 /* Context bar */
-.context-bar { max-width: 1200px; margin: 0 auto; padding: 6px 24px 10px; font-family: var(--sans); font-size: 0.9rem; border-bottom: 1px solid var(--rule); }
-.context-bar form { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
-.context-bar label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
-.context-bar input, .context-bar select, .context-bar button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px; min-height: 32px; }
-.context-bar button { cursor: pointer; }
-.context-bar .chip { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); }
+.context-bar { background: var(--surface-tertiary); border-bottom: 1px solid var(--border); font-family: var(--font-interface); font-size: 0.9rem; }
+.context-bar form { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; max-width: 1200px; margin: 0 auto; padding: 8px 24px; }
+.context-bar label { display: inline-flex; gap: 6px; align-items: center; color: var(--text-muted); }
+input, select, button { font: inherit; }
+.context-bar input, .context-bar select, .context-bar button, .heavens-controls input, .heavens-controls button {
+  color: var(--button-text); background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 4px; padding: 4px 10px; min-height: 32px; }
+.context-bar button, .heavens-controls button { background: var(--button-bg); border-color: var(--button-border); cursor: pointer; }
+.context-bar button:hover, .heavens-controls button:hover { background: var(--button-hover-bg); }
+button:disabled { color: var(--disabled-text); background: var(--disabled-bg); cursor: not-allowed; }
 
-main { max-width: 1200px; margin: 0 auto; padding: 8px 24px 48px; }
-.prose, .entity, .source { max-width: var(--measure); }
-.kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0; }
-.scientific { margin: 0; color: var(--muted); }
+main { max-width: 1200px; margin: 0 auto; padding: 14px 24px 56px; }
+.prose, .entity, .source { max-width: 70ch; }
+.kicker { font-family: var(--font-interface); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--domain-text, var(--text-accent)); margin: 0; }
+.scientific { margin: 0; color: var(--text-muted); font-style: italic; }
 .summary { font-size: 1.15rem; }
-.footer { max-width: 1200px; margin: 0 auto; padding: 16px 24px 32px; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); }
+/* Gold ornamental divider: fine rules either side of a small diamond */
+.ornament { display: flex; align-items: center; gap: 12px; color: var(--ornament); margin: 20px 0; font-size: 0.7rem; }
+.ornament::before, .ornament::after { content: ""; flex: 1; border-top: 1px solid var(--ornament); }
+.footer { border-top: 2px solid var(--ornament); background: var(--nav-bg); color: var(--nav-text); font-family: var(--font-interface); font-size: 0.85rem; }
+.footer-inner { max-width: 1200px; margin: 0 auto; padding: 16px 24px 28px; }
+.footer a { color: var(--footer-link); }
+.footer a:hover { color: var(--nav-text); }
+.motto { font-family: var(--font-brand); letter-spacing: 0.3em; font-size: 0.8rem; color: var(--brand-motto); margin: 0 0 6px; }
 
-/* Plates: instruments and their text equivalents */
+/* Plates, panels and tables */
 .plate-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-@media (max-width: 860px) { .plate-grid { grid-template-columns: 1fr; } main, .masthead, .context-bar { padding-left: 16px; padding-right: 16px; } }
-.plate { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; }
+@media (max-width: 860px) { .plate-grid { grid-template-columns: 1fr; } main, .masthead-inner, .context-bar form, .footer-inner { padding-left: 16px; padding-right: 16px; } }
+.plate { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 6px; padding: 12px; margin: 0; box-shadow: inset 0 0 0 3px var(--surface-primary), inset 0 0 0 4px var(--border); }
 .plate svg { width: 100%; height: auto; display: block; }
-.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; }
-.panel h2 { margin-top: 0.4em; }
-table.data { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.9rem; }
-table.data th, table.data td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-table.data th { color: var(--muted); font-weight: 600; }
-dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-family: var(--sans); font-size: 0.92rem; }
-dl.facts dt { color: var(--muted); } dl.facts dd { margin: 0; }
+.plate svg[hidden] { display: none; }
+.panel { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 6px; padding: 12px 16px; }
+.panel h2 { margin-top: 0.3em; font-size: 1.4rem; }
+.panel + .panel { margin-top: 12px; }
+table.data { width: 100%; border-collapse: collapse; font-family: var(--font-interface); font-size: 0.9rem; }
+table.data caption { text-align: left; color: var(--text-muted); padding: 4px 0; }
+table.data th, table.data td { text-align: left; padding: 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.data th { color: var(--text-muted); font-weight: 600; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 5px 16px; font-family: var(--font-interface); font-size: 0.92rem; margin: 0; }
+dl.facts dt { color: var(--text-muted); } dl.facts dd { margin: 0; }
+.plain-list { list-style: none; padding: 0; margin: 0; font-family: var(--font-interface); font-size: 0.9rem; }
+.plain-list li { padding: 4px 0; border-bottom: 1px solid var(--border); }
+.link-like { font: inherit; background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; }
 
-/* Evidence badges: shape + text + colour (docs/09 §6) */
-.badge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+/* Evidence badges: a categorical palette, with shape + text + colour */
+.badge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-interface); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
 .badge-mark { width: 9px; height: 9px; display: inline-block; }
-.badge-science { color: var(--lapis); } .badge-science .badge-mark { background: currentColor; transform: rotate(45deg) scale(0.8); }
-.badge-attested { color: var(--ink); } .badge-attested .badge-mark { background: currentColor; border-radius: 50%; }
-.badge-folklore { color: var(--verdigris); } .badge-folklore .badge-mark { border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); border: 1px solid currentColor; }
-.badge-interpretation { color: var(--ochre); } .badge-interpretation .badge-mark { border-radius: 50%; border: 1.5px solid currentColor; }
-.badge-modern { color: var(--lapis); } .badge-modern .badge-mark { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid currentColor; }
-.badge-popular { color: var(--muted); } .badge-popular .badge-mark { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid currentColor; opacity: 0.55; }
-.badge-disputed { color: var(--vermilion); } .badge-disputed .badge-mark { border: 1.5px dashed currentColor; transform: rotate(45deg) scale(0.8); }
-.confidence { display: inline-flex; gap: 6px; align-items: center; font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
-.confidence .dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); display: inline-block; margin-right: 2px; }
-.confidence .dot.on { background: var(--muted); }
+.badge-science { color: var(--evidence-science); } .badge-science .badge-mark { background: currentColor; transform: rotate(45deg) scale(0.8); }
+.badge-attested { color: var(--evidence-attested); } .badge-attested .badge-mark { background: currentColor; border-radius: 50%; }
+.badge-folklore { color: var(--evidence-folklore); } .badge-folklore .badge-mark { border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); border: 1px solid currentColor; }
+.badge-interpretation { color: var(--evidence-interpretation); } .badge-interpretation .badge-mark { border-radius: 50%; border: 1.5px solid currentColor; }
+.badge-modern { color: var(--evidence-modern); } .badge-modern .badge-mark { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid currentColor; }
+.badge-popular { color: var(--evidence-popular); } .badge-popular .badge-mark { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid currentColor; opacity: 0.6; }
+.badge-disputed { color: var(--evidence-disputed); } .badge-disputed .badge-mark { border: 1.5px dashed currentColor; transform: rotate(45deg) scale(0.8); }
+.confidence { display: inline-flex; gap: 6px; align-items: center; font-family: var(--font-interface); font-size: 0.8rem; color: var(--text-muted); }
+.confidence .dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--text-muted); display: inline-block; margin-right: 2px; }
+.confidence .dot.on { background: var(--text-muted); }
 
 /* Claims */
-.claim { border: 1px solid var(--rule); border-radius: 8px; margin: 6px 0; background: var(--surface); }
+.claim { border: 1px solid var(--card-border); border-radius: 6px; margin: 6px 0; background: var(--card-bg); }
 .claim summary { padding: 8px 10px; cursor: pointer; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.claim-body { padding: 0 12px 10px; } .claim-body p { margin: 6px 0; }
+.claim[open] summary { border-bottom: 1px solid var(--border); }
+.claim-body { padding: 4px 12px 10px; } .claim-body p { margin: 6px 0; }
 .evidence { margin: 4px 0; padding-left: 18px; font-size: 0.95rem; }
-.safety { border-left: 3px solid var(--vermilion); background: var(--surface); padding: 6px 14px; margin: 12px 0; }
-.safety h2 { border: 0; font-size: 1.1rem; margin: 0.3em 0; }
+.safety { border-left: 3px solid var(--status-error); background: var(--card-bg); padding: 6px 14px; margin: 12px 0; }
+.safety h2 { border: 0; font-size: 1.15rem; margin: 0.3em 0; color: var(--status-error); }
 
-/* Instruments */
-.wheel text { font-family: var(--sans); fill: var(--ink); }
-.wheel .month-label { font-size: 11px; fill: var(--muted); }
-.wheel .ring { fill: none; stroke: var(--rule); }
-.wheel .tick { stroke: var(--rule); }
-.wheel .season-band { opacity: 0.18; }
+/* Festival identities (design conventions, not historical claims) */
+.festival-yule { --festival: var(--festival-yule); } .festival-imbolc { --festival: var(--festival-imbolc); }
+.festival-ostara { --festival: var(--festival-ostara); } .festival-beltane { --festival: var(--festival-beltane); }
+.festival-litha { --festival: var(--festival-litha); } .festival-lughnasadh { --festival: var(--festival-lughnasadh); }
+.festival-mabon { --festival: var(--festival-mabon); } .festival-samhain { --festival: var(--festival-samhain); }
+.festival-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--festival, var(--text-muted)); border: 1.5px solid var(--festival-outline); vertical-align: -1px; }
+.entity-festival .entity-header { border-left: 6px solid var(--festival, var(--domain-accent)); padding-left: 12px; }
+
+/* Wheel of the Year */
+.wheel text { font-family: var(--font-interface); fill: var(--viz-label); }
+.wheel .month-label { font-size: 11px; fill: var(--viz-label-muted); }
+.wheel .ring { fill: none; stroke: var(--wheel-ring); }
+.wheel .tick { stroke: var(--wheel-tick); }
+.wheel .season-band { opacity: var(--wheel-season-opacity); }
 .wheel .event { cursor: pointer; }
-.wheel .event circle { fill: var(--surface); stroke: var(--lapis); stroke-width: 2; }
-.wheel .event.cross circle { stroke: var(--ochre); }
-.wheel .event.festival circle { stroke: var(--verdigris); fill: var(--verdigris); }
-.wheel .event:focus-visible circle, .wheel .event.selected circle { stroke-width: 4; }
-.wheel .hand { stroke: var(--vermilion); stroke-width: 2; }
-.wheel .hub-title { font-family: var(--display); font-size: 20px; }
-.wheel .hub-sub { font-size: 11px; fill: var(--muted); }
+.wheel .event circle { fill: var(--viz-surface); stroke: var(--wheel-solar-mark); stroke-width: 2.5; }
+.wheel .event.cross circle { stroke: var(--wheel-cross-mark); stroke-dasharray: 3 2; }
+.wheel .event.festival circle { fill: var(--festival, var(--text-muted)); stroke: var(--festival-outline); stroke-width: 1.5; }
+.wheel .event:focus-visible circle, .wheel .event.selected circle { stroke: var(--viz-selection); stroke-width: 4; }
+.wheel .event:focus { outline: none; }
+.wheel .hand { stroke: var(--wheel-hand); stroke-width: 2; }
+.wheel .hub-title { font-family: var(--font-brand); font-size: 20px; fill: var(--text-accent); letter-spacing: 0.08em; }
+.wheel .hub-sub { font-size: 11px; fill: var(--viz-label-muted); }
+.wheel-legend circle.legend-solar { fill: var(--viz-surface); stroke: var(--wheel-solar-mark); stroke-width: 2.5; }
+.wheel-legend circle.legend-cross { fill: var(--viz-surface); stroke: var(--wheel-cross-mark); stroke-width: 2; stroke-dasharray: 3 2; }
+.wheel-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--font-interface); font-size: 0.82rem; color: var(--text-muted); margin: 8px 0 0; padding: 0; list-style: none; }
+
+/* The Heavens: controls */
+.heavens-controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-family: var(--font-interface); font-size: 0.9rem; margin: 8px 0 14px; }
+.heavens-controls .tabs { display: inline-flex; gap: 4px; }
+.heavens-controls .tab[aria-pressed="true"] { border-color: var(--selected-border); color: var(--selected-text); background: var(--selected-bg); font-weight: 600; }
+.latitude-control { margin-top: -6px; }
+.latitude-control input[type=range] { width: min(320px, 60vw); accent-color: var(--accent); padding: 0; min-height: 0; border: 0; background: none; }
+.latitude-control input[type=number] { width: 6em; }
+.latitude-control output { font-family: var(--font-data); font-size: 0.85rem; min-width: 11ch; }
+.heavens-controls .toggle { display: inline-flex; gap: 6px; align-items: center; color: var(--text-muted); }
+
+/* Sky map: navy celestial surface in both themes; sky brightness is a sequential encoding */
+.sky-map text { font-family: var(--font-interface); }
+.sky-day { fill: var(--sky-day); } .sky-civil { fill: var(--sky-civil); } .sky-nautical { fill: var(--sky-nautical); }
+.sky-astronomical { fill: var(--sky-astronomical); } .sky-night { fill: var(--sky-night); }
+.sky-grid { fill: none; stroke: var(--skymap-grid); stroke-dasharray: 2 4; }
+.sky-rim { fill: none; stroke: var(--skymap-rim); stroke-width: 2; }
+.sky-compass { font-size: 13px; fill: var(--skymap-compass); font-family: var(--font-brand); } .sky-compass.major { font-weight: 600; fill: var(--text-accent); }
+.sky-star { fill: var(--skymap-star); }
+.sky-figure { stroke: var(--skymap-figure); stroke-width: 0.9; }
+.sky-constellation { font-size: 10px; fill: var(--skymap-constellation-label); letter-spacing: 0.08em; }
+.sky-star-name { font-size: 9px; fill: var(--skymap-star-label); }
+.sky-body { cursor: pointer; } .sky-body text { font-size: 11px; font-weight: 600; fill: var(--skymap-body-label); }
+.sky-sun circle { fill: var(--skymap-sun); stroke: var(--skymap-sun-edge); }
+.sky-moon circle { fill: var(--skymap-moon); stroke: var(--skymap-moon-edge); }
+.sky-planet circle { fill: var(--skymap-planet); stroke: var(--skymap-planet-edge); }
+.sky-body:focus { outline: none; } .sky-body:focus-visible circle { stroke: var(--skymap-rim); stroke-width: 3; }
+
+/* Astrolabe: brass and engraved linework */
+.astro-limb path { fill: var(--astrolabe-limb); stroke: var(--astrolabe-marking); }
+.astro-limb line { stroke: var(--astrolabe-marking); stroke-width: 1; }
+.astro-hour { font-family: var(--font-heading); font-weight: 600; font-size: 14px; fill: var(--text-primary); }
+.astro-limit { fill: var(--astrolabe-plate); stroke: var(--astrolabe-marking); stroke-width: 1.5; }
+.astro-tropic, .astro-equator { fill: none; stroke: var(--viz-label-muted); stroke-width: 1; } .astro-equator { stroke-dasharray: 5 3; }
+.astro-almucantar { fill: none; stroke: var(--astrolabe-line); stroke-width: 0.8; }
+.astro-horizon { fill: none; stroke: var(--astrolabe-horizon); stroke-width: 2; }
+.astro-twilight { fill: none; stroke: var(--viz-label-muted); stroke-dasharray: 3 4; }
+.astro-azimuth { fill: none; stroke: var(--astrolabe-line); stroke-width: 0.6; opacity: 0.7; }
+.astro-meridian { stroke: var(--viz-grid); }
+.astro-zenith { fill: var(--astrolabe-horizon); }
+.astro-label { font-family: var(--font-interface); font-size: 10px; letter-spacing: 0.1em; fill: var(--viz-label-muted); }
+.astro-rete .astro-ecliptic { fill: none; stroke: var(--astrolabe-ecliptic); stroke-width: 6; opacity: 0.5; }
+.astro-ecl-tick { fill: var(--viz-label-muted); } .astro-ecl-major { fill: var(--viz-label); }
+.astro-star path { fill: var(--astrolabe-star-pointer); stroke: var(--astrolabe-marking); stroke-width: 0.7; }
+.astro-star circle { fill: var(--astrolabe-horizon); }
+.astro-star-name { font-family: var(--font-interface); font-size: 8.5px; fill: var(--viz-label); }
+.astro-sun { fill: var(--astrolabe-sun); stroke: var(--text-primary); stroke-width: 1.5; }
+.astro-moon { fill: var(--astrolabe-moon); stroke: var(--viz-label-muted); }
+.astro-rule { stroke: var(--astrolabe-rule); stroke-width: 3; opacity: 0.9; }
+.astro-pin { fill: var(--astrolabe-marking); }
+
+/* Star wheel (planisphere): navy disc, brass holder */
+.figure-help { display: block; margin-top: 4px; font-size: 0.92rem; }
+.figure-help[hidden] { display: none; }
+.star-wheel { touch-action: none; cursor: grab; }
+.star-wheel:focus { outline: none; } .star-wheel:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 50%; }
+.sw-holder-back { fill: var(--astrolabe-limb); stroke: var(--astrolabe-marking); stroke-width: 1.5; }
+.sw-disc-face { fill: var(--viz-celestial-bg); }
+.sw-field { fill: var(--sky-night); }
+.sw-grid { fill: none; stroke: var(--skymap-grid); stroke-width: 0.6; } .sw-grid.equator { stroke-dasharray: 4 3; }
+.sw-ecliptic { fill: none; stroke: var(--astrolabe-ecliptic); stroke-width: 1.4; stroke-dasharray: 5 3; opacity: 0.85; }
+.sw-line { fill: none; stroke: var(--skymap-figure); stroke-width: 0.8; }
+.sw-glow-stop { stop-color: var(--skymap-moon); }
+.sw-star { fill: var(--skymap-star); }
+.sw-sun { fill: var(--skymap-sun); stroke: var(--skymap-sun-edge); }
+.sw-body.moon { fill: var(--skymap-moon); stroke: var(--skymap-moon-edge); } .sw-body.planet { fill: var(--skymap-planet); stroke: var(--skymap-planet-edge); }
+.sw-ring-face { fill: none; stroke: var(--sky-astronomical); }
+.sw-day { stroke: var(--skymap-constellation-label); stroke-width: 0.6; } .sw-day.month { stroke: var(--skymap-rim); stroke-width: 1.2; }
+.sw-festival { fill: var(--festival, var(--skymap-rim)); stroke: var(--skymap-star); stroke-width: 1; }
+.sw-today { fill: var(--viz-selection); stroke: var(--skymap-star); stroke-width: 1; }
+.sw-labels text { font-family: var(--font-interface); }
+.sw-star-label { font-size: 9px; fill: var(--skymap-star-label); }
+.sw-con-label { font-size: 9px; letter-spacing: 0.1em; fill: var(--skymap-constellation-label); }
+.sw-body-label { font-size: 10.5px; font-weight: 600; fill: var(--skymap-body-label); }
+.sw-month-label { font-size: 10px; letter-spacing: 0.06em; fill: var(--skymap-star-label); }
+.sw-mask { fill: var(--astrolabe-limb); stroke: var(--astrolabe-marking); stroke-width: 1; }
+.sw-window { fill: none; stroke: var(--skymap-rim); stroke-width: 1.6; }
+.sw-hour-band { fill: var(--astrolabe-limb); stroke: var(--astrolabe-marking); }
+.sw-hour-tick { stroke: var(--astrolabe-marking); stroke-width: 0.8; } .sw-hour-tick.major { stroke-width: 1.4; }
+.sw-hour-label { font-family: var(--font-interface); font-size: 10px; fill: var(--text-primary); } .sw-hour-label.major { font-weight: 600; }
+.sw-pointer { stroke: var(--viz-selection); stroke-width: 2.4; }
+.sw-compass { font-family: var(--font-brand); font-size: 12px; font-weight: 600; fill: var(--text-accent); }
+.sw-zenith { stroke: var(--text-accent); stroke-width: 1.4; }
+.sw-caption { font-family: var(--font-heading); font-size: 13px; font-weight: 600; fill: var(--text-accent); }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

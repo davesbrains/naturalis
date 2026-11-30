@@ -35,7 +35,7 @@ export function renderWheel(svg, { year, selected, events, seasons, hemisphere, 
   const polar = (a, r) => [Math.sin(a) * r, -Math.cos(a) * r];
 
   // Season bands (astronomical), each from its start to the next.
-  const SEASON_COLOUR = { spring: 'var(--verdigris)', summer: 'var(--ochre)', autumn: 'var(--vermilion)', winter: 'var(--lapis)' };
+  const SEASON_COLOUR = { spring: 'var(--wheel-season-spring)', summer: 'var(--wheel-season-summer)', autumn: 'var(--wheel-season-autumn)', winter: 'var(--wheel-season-winter)' };
   const sorted = [...seasons].sort((a, b) => dayOfYear(a.start) - dayOfYear(b.start));
   const arc = d3.arc().innerRadius(R.inner).outerRadius(R.band);
   sorted.forEach((s, i) => {
@@ -43,7 +43,7 @@ export function renderWheel(svg, { year, selected, events, seasons, hemisphere, 
     const next = sorted[(i + 1) % sorted.length];
     let end = angle(next.start);
     if (end <= start) end += 2 * Math.PI;
-    root.append('path').attr('class', 'season-band').attr('d', arc({ startAngle: start, endAngle: end })).attr('fill', SEASON_COLOUR[s.season] ?? 'var(--rule)');
+    root.append('path').attr('class', 'season-band').attr('d', arc({ startAngle: start, endAngle: end })).attr('fill', SEASON_COLOUR[s.season] ?? 'var(--border)');
     const mid = (start + end) / 2;
     const [x, y] = polar(mid, (R.inner + R.band) / 2);
     root.append('text').attr('x', x).attr('y', y).attr('text-anchor', 'middle').attr('dominant-baseline', 'middle').attr('class', 'month-label').text(s.season);
@@ -70,7 +70,7 @@ export function renderWheel(svg, { year, selected, events, seasons, hemisphere, 
     const a = angle(e.date);
     const r = e.kind === 'festival' ? R.events + 16 : R.events;
     const [x, y] = polar(a, r);
-    const mark = g.append('g').attr('class', `event ${e.kind}${e.id === selectedId ? ' selected' : ''}`).attr('transform', `translate(${x},${y})`)
+    const mark = g.append('g').attr('class', `event ${e.kind}${e.festivalKey ? ` festival-${e.festivalKey}` : ''}${e.id === selectedId ? ' selected' : ''}`).attr('transform', `translate(${x},${y})`)
       .attr('tabindex', 0).attr('role', 'button').attr('aria-label', `${e.label}, ${e.dateText ?? ''}`)
       .on('click', () => onSelect?.(e))
       .on('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onSelect?.(e); } });

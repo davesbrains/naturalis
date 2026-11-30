@@ -42,6 +42,8 @@ export const hemisphereOf = (latitude) => (latitude < 0 ? 'south' : 'north');
  * - `tradition`: one or more ids, comma-separated
  * - `period`: `historical`, `modern` or empty
  * - `evidence`: one of EVIDENCE_FILTERS
+ * - `lat`: a latitude override for the sky instruments (degrees, north positive);
+ *   the place's longitude and time zone are kept
  */
 export function contextFromQuery(query, { now = new Date() } = {}) {
   const params = typeof query === 'string' ? new URLSearchParams(query) : query;
@@ -58,6 +60,8 @@ export function contextFromQuery(query, { now = new Date() } = {}) {
   const traditions = (params.get('tradition') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   const evidence = EVIDENCE_FILTERS.includes(params.get('evidence')) ? params.get('evidence') : 'hideSpeculative';
   const period = ['historical', 'modern'].includes(params.get('period')) ? params.get('period') : null;
+  const latParam = params.get('lat');
+  const latitudeOverride = latParam !== null && latParam !== '' && Number.isFinite(+latParam) && Math.abs(+latParam) <= 90 ? Math.round(+latParam * 10) / 10 : null;
   return {
     date, // null means "today"
     instant: date ? new Date(Date.UTC(date.year, date.month - 1, date.day, 12)) : now,
@@ -67,6 +71,7 @@ export function contextFromQuery(query, { now = new Date() } = {}) {
     traditions,
     period,
     evidence,
+    latitudeOverride,
   };
 }
 
@@ -81,5 +86,6 @@ export function queryFromContext(ctx) {
   if (ctx.traditions?.length) params.set('tradition', ctx.traditions.join(','));
   if (ctx.period) params.set('period', ctx.period);
   if (ctx.evidence && ctx.evidence !== 'hideSpeculative') params.set('evidence', ctx.evidence);
+  if (ctx.latitudeOverride !== null && ctx.latitudeOverride !== undefined) params.set('lat', String(ctx.latitudeOverride));
   return params.toString();
 }

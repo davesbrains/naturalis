@@ -141,3 +141,16 @@ export function evaluateDateRule(rule, year, { timeZone = 'UTC', hemisphere = 'n
   }
   throw new Error(`unknown date rule ${r.rule}`);
 }
+
+/**
+ * The instant at which the clock reads `hours:minutes` on local date `date`
+ * in an IANA time zone (daylight saving applied). Ambiguous or skipped
+ * clock times at a DST change resolve to the offset in force an hour before.
+ */
+export function instantFromLocal(date, hours, minutes, timeZone) {
+  const guess = Date.UTC(date.year, date.month - 1, date.day, hours, minutes);
+  const first = zoneOffsetHours(timeZone, new Date(guess - 3600e3));
+  const instant = new Date(guess - first * 3600e3);
+  const second = zoneOffsetHours(timeZone, instant);
+  return second === first ? instant : new Date(guess - second * 3600e3);
+}

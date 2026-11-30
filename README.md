@@ -47,7 +47,7 @@ vocabularies), `scripts/` (build, serve, check).
 | [06 Technical architecture](docs/06-technical-architecture.md) | Stack, repository structure, state, build, budgets |
 | [07 Information architecture](docs/07-information-architecture.md) | Site map, URLs, page skeleton |
 | [08 User experience](docs/08-user-experience.md) | Context controls, wireframes, journeys |
-| [09 Visual design system](docs/09-visual-design-system.md) | Colour, type, illustration, evidence badges |
+| [Visual design system](docs/visual-design-system.md) | The Illuminated Naturalist: palettes, tokens, themes, type, accessibility |
 | [10 Visualization catalog](docs/10-visualization-catalog.md) | Eighteen visualizations assessed |
 | [11 Research and content strategy](docs/11-research-and-content-strategy.md) | Nine-stage workflow; AI's role; coverage plan |
 | [12 Source catalog](docs/12-source-catalog.md) | Resources with checked licenses |

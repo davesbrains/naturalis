@@ -29,7 +29,7 @@ function draw() {
     <dt>Daylight</dt><dd>${Math.floor(hours)} h ${Math.round((hours % 1) * 60)} min</dd>
     <dt>Twilight</dt><dd>civil dawn ${time(day.civilDawn, tz)}, civil dusk ${time(day.civilDusk, tz)}</dd>
     <dt>Sun’s longitude</dt><dd>${sunLongitude(noonish).toFixed(1)}° along the ecliptic</dd>
-    <dt>${ctx.date ? 'Sun at midday (12:00 UT)' : 'Sun now'}</dt><dd>${sun.altitude.toFixed(1)}° ${sun.altitude >= 0 ? 'above' : 'below'} the horizon</dd>`;
+    <dt>${ctx.date ? 'Sun at midday (12:00 UT)' : 'Sun now'}</dt><dd>${Math.abs(sun.altitude).toFixed(1)}° ${sun.altitude >= 0 ? 'above' : 'below'} the horizon</dd>`;
   document.getElementById('moon-facts').innerHTML = `
     <dt>Phase</dt><dd>${Math.round(phase.illumination * 100)}% lit, ${phase.waxing ? 'waxing' : 'waning'}</dd>
     ${quarters.map((q) => `<dt>${QUARTER[q.quarter]}</dt><dd>${formatInstant(q.date, tz)}</dd>`).join('')}`;

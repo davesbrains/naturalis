@@ -26,6 +26,12 @@ function draw() {
   const seasons = astronomicalSeasons(year, { timeZone: ctx.place.timeZone, hemisphere: ctx.hemisphere }).map((s) => ({ season: s.season, start: s.start }));
   renderWheel(svg, { year, selected, events, seasons, hemisphere: ctx.hemisphere, onSelect: showDetail, selectedId });
   table.querySelector('caption').textContent = `Events of ${year} at ${ctx.place.name} (${ctx.hemisphere}ern hemisphere)`;
+  const keyed = events.filter((e) => e.kind === 'festival' && e.festivalKey);
+  document.getElementById('wheel-legend').innerHTML = [
+    '<li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" class="legend-solar"/></svg> Solstice or equinox (computed)</li>',
+    '<li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" class="legend-cross"/></svg> Cross-quarter point (computed)</li>',
+    ...keyed.map((e) => `<li class="festival-${e.festivalKey}"><span class="festival-swatch" aria-hidden="true"></span> ${e.label}</li>`),
+  ].join('');
   table.querySelector('tbody').innerHTML = events.map((e) => `<tr><td>${e.dateText}</td><td>${e.path ? `<a href="${root}${e.path}">${e.label}</a>` : e.label}</td><td>${{ solar: 'Solstice / equinox (computed)', cross: 'Cross-quarter point (computed)', festival: 'Festival (from data)' }[e.kind]}</td></tr>`).join('');
 }
 

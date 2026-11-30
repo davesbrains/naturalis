@@ -43,13 +43,24 @@ write(join(DIST, 'data/by-type.json'), JSON.stringify(indexes.byType));
 write(join(DIST, 'data/search.json'), JSON.stringify(indexes.search));
 write(join(DIST, 'data/edges.json'), JSON.stringify(indexes.edges));
 const festivals = indexes.pages.filter((p) => p.entity.type === 'festival').map((p) => ({
-  id: p.entity.id, label: p.entity.label, tradition: p.entity.tradition ?? null, date: p.entity.date ?? null, path: entityPath(p.entity.id),
+  id: p.entity.id, label: p.entity.label, tradition: p.entity.tradition ?? null, date: p.entity.date ?? null, wheelKey: p.entity.wheelKey ?? null, path: entityPath(p.entity.id),
 }));
 write(join(DIST, 'data/festivals.json'), JSON.stringify(festivals));
 for (const dir of ['engine', 'instruments']) cpSync(join(ROOT, dir), join(DIST, dir), { recursive: true });
 cpSync(join(ROOT, 'site/js'), join(DIST, 'js'), { recursive: true });
 cpSync(join(ROOT, 'site/assets'), join(DIST, 'assets'), { recursive: true });
 cpSync(join(ROOT, 'node_modules/astronomy-engine/esm/astronomy.js'), join(DIST, 'vendor/astronomy-engine.js'));
+// Self-hosted OFL fonts: only the weights in site/assets/css/fonts.css, with each family's licence.
+const FONTS = {
+  cinzel: ['latin-600-normal'], 'cormorant-garamond': ['latin-600-normal', 'latin-500-italic'],
+  'source-serif-4': ['latin-400-normal', 'latin-400-italic', 'latin-600-normal'], 'source-sans-3': ['latin-400-normal', 'latin-600-normal'],
+  'ibm-plex-mono': ['latin-400-normal'],
+};
+for (const [family, files] of Object.entries(FONTS)) {
+  const dir = join(ROOT, 'node_modules/@fontsource', family);
+  for (const f of files) cpSync(join(dir, 'files', `${family}-${f}.woff2`), join(DIST, 'assets/fonts', `${family}-${f}.woff2`));
+  cpSync(join(dir, 'LICENSE'), join(DIST, 'assets/fonts', `OFL-${family}.txt`));
+}
 writeFileSync(join(DIST, '.nojekyll'), '');
 
 // 4. Hand-written pages: site/pages/<path>.html; first line `<!-- title: … | active: … | scripts: a.js, b.js -->`

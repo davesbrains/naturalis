@@ -1,2 +1,36 @@
-<!-- title: The Heavens | active: heavens/ -->
-<div class="prose"><h1>The Heavens</h1><p>The astrolabe and sky map arrive later in Phase 1; eclipses, meteor showers and the lunar calendar in Phase 2.</p><p class="muted">See the <a href="https://github.com/davesbrains/naturalis/blob/main/docs/13-development-roadmap.md">development roadmap</a>.</p></div>
+<!-- title: The Heavens | active: heavens/ | scripts: js/heavens.js | description: The sky over your place: a sky map and an astrolabe, computed for any date and time. -->
+<header class="prose"><p class="kicker">The Heavens</p><h1>The sky over your place</h1>
+<p>Choose a time to see the sky for the date and place above, in three ways. The <strong>star wheel</strong> is a planisphere: turn the star disc until the date on its rim meets the time on the hour ring, and the window shows the sky. The <strong>sky view</strong> is the whole sky held overhead: the point straight above you is the centre, the horizon is the rim, and east is on the left. The <strong>astrolabe</strong> shows the same sky the way medieval and early-modern instrument makers did: the star map (the rete) turns over a plate engraved for your latitude.</p></header>
+<div class="heavens-controls" role="group" aria-label="Observing time and view">
+  <label>Time <input type="time" id="obs-time" value="21:00" step="300"></label>
+  <button type="button" id="obs-back">1 hour earlier</button>
+  <button type="button" id="obs-forward">1 hour later</button>
+  <button type="button" id="obs-now">Now</button>
+  <span class="tabs" role="group" aria-label="Instrument">
+    <button type="button" class="tab" data-view="wheel" aria-pressed="true">Star wheel</button>
+    <button type="button" class="tab" data-view="map" aria-pressed="false">Sky view</button>
+    <button type="button" class="tab" data-view="astrolabe" aria-pressed="false">Astrolabe</button>
+  </span>
+  <label class="toggle"><input type="checkbox" id="show-lines" checked> Constellation figures</label>
+  <label class="toggle"><input type="checkbox" id="show-labels" checked> Names</label>
+</div>
+<div class="heavens-controls latitude-control" role="group" aria-label="Latitude">
+  <label for="lat-slider">Latitude</label>
+  <input type="range" id="lat-slider" min="-90" max="90" step="0.5" aria-describedby="lat-note">
+  <input type="number" id="lat-number" min="-90" max="90" step="0.1" aria-label="Latitude in degrees, north positive">
+  <output id="lat-out" for="lat-slider lat-number"></output>
+  <button type="button" id="lat-reset">Use place’s latitude</button>
+  <span id="lat-note" class="muted">Try the sky from further north or south. Longitude and time zone stay those of the place; the latitude is kept in the page’s link, so you can share it.</span>
+</div>
+<div class="plate-grid">
+  <figure class="plate"><svg id="star-wheel"></svg><svg id="sky-map" hidden></svg><svg id="astrolabe" hidden></svg>
+    <figcaption><span id="sky-caption" class="muted"></span>
+    <span id="wheel-help" class="muted figure-help">Turn the disc until the date on its rim meets the time on the hour ring. Stars near the Sun are faded: they are up by day, lost in its glare.</span></figcaption></figure>
+  <div>
+    <section class="panel" aria-labelledby="sky-state-h"><h2 id="sky-state-h">The sky now</h2><p id="sky-state" role="status"></p><dl id="sky-time" class="facts"></dl></section>
+    <section class="panel" aria-labelledby="bodies-h"><h2 id="bodies-h">Sun, Moon and planets</h2><ul id="bodies-list" class="plain-list"></ul></section>
+    <section class="panel" aria-labelledby="stars-h"><h2 id="stars-h">Brightest stars above the horizon</h2><ul id="stars-list" class="plain-list"></ul></section>
+    <section id="selected" class="panel" aria-live="polite" hidden></section>
+  </div>
+</div>
+<p class="muted">Positions computed with astronomy-engine (about one arcminute); stars to magnitude 5 from the d3-celestial catalog. Altitudes include normal atmospheric refraction. Names and myths of the stars in different traditions will appear here as they are researched and sourced.</p>

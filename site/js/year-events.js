@@ -34,7 +34,7 @@ export function yearEvents(year, { place, hemisphere }, festivals = []) {
     })),
     ...festivals.filter((f) => f.date).map((f) => {
       const r = evaluateDateRule(f.date, year, { timeZone: tz, hemisphere });
-      return { id: f.id, kind: 'festival', label: f.label, short: f.label, instant: r.instant, date: r.date, path: f.path, detail: `${r.method}${r.hemisphereNote ? `; ${r.hemisphereNote}` : ''}.` };
+      return { id: f.id, kind: 'festival', festivalKey: f.wheelKey, label: f.label, short: f.label, instant: r.instant, date: r.date, path: f.path, detail: `${r.method}${r.hemisphereNote ? `; ${r.hemisphereNote}` : ''}.` };
     }),
   ];
   for (const e of events) e.dateText = e.instant ? formatInstant(e.instant, tz) : formatDate(e.date);

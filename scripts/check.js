@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 const BASE = process.env.BASE ?? 'http://localhost:5174/';
 const axe = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 const PAGES = ['', 'seasons/?date=2026-12-21&place=dublin', 'seasons/festivals/ember-night/?place=sydney',
-  'earth/plants/fictiva-exemplaris/', 'library/', 'library/fixture-folklore/', 'about/evidence/', 'about/credits/', 'heavens/'];
+  'earth/plants/fictiva-exemplaris/', 'library/', 'library/fixture-folklore/', 'about/evidence/', 'about/credits/', 'heavens/?date=2026-12-21&place=dublin'];
 const problems = [];
 const browser = await chromium.launch();
 for (const [width, height, colorScheme] of [[1300, 950, 'light'], [390, 844, 'dark']]) {
@@ -42,6 +42,39 @@ await page.goto(`${BASE}seasons/festivals/ember-night/?place=sydney&date=2026-01
 check('a festival with a southern rule shows its southern date', /30 April 2026/.test(await page.textContent('.in-context')), await page.textContent('.in-context'));
 await page.locator('a[href*="library"]').first().click();
 check('links carry the context', page.url().includes('place=sydney'), page.url());
+await page.goto(`${BASE}heavens/?date=2026-12-21&place=dublin`, { waitUntil: 'networkidle' });
+check('the star wheel is the default view and draws its disc', (await page.$$eval('#star-wheel .sw-star', (s) => s.length)) > 1000);
+await page.locator('#star-wheel').focus();
+await page.keyboard.press('ArrowRight');
+check('the star wheel turns by keyboard (+10 minutes)', (await page.inputValue('#obs-time')) === '21:10', await page.inputValue('#obs-time'));
+await page.keyboard.press('ArrowLeft');
+// Latitude: setting it moves the sky; the place's latitude can be restored.
+await page.fill('#lat-number', '-33.9'); await page.press('#lat-number', 'Enter');
+check('latitude override shows in the caption', /latitude set to 33\.9° S/.test(await page.textContent('#sky-caption')), await page.textContent('#sky-caption'));
+check('the star wheel flips to the southern sky', (await page.$$eval('#star-wheel .sw-con-label', (t) => t.map((x) => x.textContent))).some((n) => /CRUX|CENTAURUS|CARINA/.test(n)));
+check('the latitude is in the shareable link', page.url().includes('lat=-33.9'), page.url());
+await page.click('#lat-reset');
+check('the place’s latitude is restored', !/latitude set/.test(await page.textContent('#sky-caption')));
+await page.click('.tab[data-view=map]');
+check('the sky view draws stars at 21:00 in midwinter Dublin', (await page.$$eval('#sky-map .sky-star', (s) => s.length)) > 300);
+check('the night sky is dark at 21:00', /Dark sky/.test(await page.textContent('#sky-state')), await page.textContent('#sky-state'));
+await page.click('#obs-back'); await page.click('#obs-back'); await page.click('#obs-back'); await page.click('#obs-back'); await page.click('#obs-back');
+check('at 16:00 the sky is in twilight or day', /twilight|Daylight/.test(await page.textContent('#sky-state')), await page.textContent('#sky-state'));
+await page.click('.tab[data-view=astrolabe]');
+check('the astrolabe draws its rete stars', (await page.$$eval('#astrolabe .astro-star', (s) => s.length)) > 5);
+check('the astrolabe reads apparent solar time near 15:35 at 16:00 in Dublin', /15:3\d/.test(await page.textContent('#sky-time')), await page.textContent('#sky-time'));
+check('only the astrolabe is shown on its tab', await page.evaluate(() => getComputedStyle(document.getElementById('sky-map')).display === 'none'));
+// Theme switching recolours instruments without a reload, and persists.
+await page.goto(`${BASE}seasons/?date=2026-12-21&place=dublin`, { waitUntil: 'networkidle' });
+const handColour = () => page.evaluate(() => getComputedStyle(document.querySelector('#wheel .hand')).stroke);
+const navigations = []; page.on('framenavigated', () => navigations.push(1));
+await page.selectOption('#theme-select', 'light'); const light = await handColour();
+await page.selectOption('#theme-select', 'dark'); const dark = await handColour();
+check('theme switch recolours the wheel', light !== dark, `${light} vs ${dark}`);
+check('theme switch does not reload the page', navigations.length === 0);
+await page.reload({ waitUntil: 'networkidle' });
+check('theme choice persists', (await page.getAttribute('html', 'data-theme')) === 'dark');
+await page.selectOption('#theme-select', 'system');
 await browser.close();
 console.log(problems.length ? problems.join('\n') : 'All browser checks passed.');
 process.exit(problems.length ? 1 : 0);

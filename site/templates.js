@@ -31,32 +31,45 @@ export const NAV = Object.freeze([
 ]);
 
 /** The whole page around a body. `active` is the NAV path of the current section. */
+const DOMAIN_OF = { 'heavens/': 'heavens', 'seasons/': 'seasons', 'earth/': 'earth', 'mythos/': 'mythos', 'traditions/': 'traditions', 'library/': 'library' };
+
+/** Resolve the theme before first paint: the reader's choice, else the system preference. */
+const THEME_BOOT = "(function(){var d=document.documentElement,p='system';try{p=localStorage.getItem('naturalis-theme')||'system'}catch(e){}"
+  + "var r=p==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;d.setAttribute('data-theme',r);d.setAttribute('data-theme-pref',p)})();";
+
 export function layout({ title, description = '', root, active = null, body, scripts = [] }) {
   const nav = NAV.map(([path, label]) => `<a href="${root}${path}"${path === active ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
+  const domain = DOMAIN_OF[active] ?? '';
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · Naturalis</title>
+<script>${THEME_BOOT}</script>
 <meta name="description" content="${esc(description || 'An interactive atlas of celestial cycles, seasonal traditions and ancient lore.')}">
 <link rel="stylesheet" href="${root}assets/css/naturalis.css">
 <script type="importmap">{"imports":{"astronomy-engine":"${root}vendor/astronomy-engine.js","d3":"${D3_URL}"}}</script>
 </head>
-<body>
+<body${domain ? ` data-domain="${domain}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead">
-  <a class="wordmark" href="${root}">Naturalis</a>
-  <nav class="domains" aria-label="Sections">${nav}</nav>
-</header>
+<header class="masthead"><div class="masthead-inner">
+  <a class="brand" href="${root}"><span class="wordmark">NATURALIS</span><span class="tagline">An Atlas of Nature, Time, and Lore</span></a>
+  <div class="nav-row">
+    <nav class="domains" aria-label="Sections">${nav}</nav>
+    <label class="theme-switch">Theme <select id="theme-select"><option value="system">System</option><option value="light">Manuscript (light)</option><option value="dark">Observatory (dark)</option></select></label>
+  </div>
+</div></header>
 <div id="context-bar" class="context-bar" data-root="${root}"></div>
 <main id="main">
 ${body}
 </main>
-<footer class="footer">
+<footer class="footer"><div class="footer-inner">
+  <p class="motto" aria-label="Sky, earth, time, myth">CAELUM · TERRA · TEMPUS · MYTHOS</p>
   <p>Naturalis is a companion to <a href="https://davesbrains.github.io/calendrica/viewer/">Calendrica</a>.
   <a href="${root}about/evidence/">How evidence works</a> · <a href="${root}about/credits/">Credits</a></p>
-</footer>
+</div></footer>
+<script type="module" src="${root}js/theme.js"></script>
 <script type="module" src="${root}js/context-bar.js"></script>
 ${scripts.map((s) => `<script type="module" src="${root}${s}"></script>`).join('\n')}
 </body>
@@ -129,7 +142,7 @@ export function entityPage(page, { vocab, root, sourceById }) {
   const safety = e.safety ? `<aside class="safety"><h2>Safety</h2><p>${esc(e.safety.statement)}</p><p class="muted">Historical uses described on this site are history, not medical advice.</p></aside>` : '';
   return {
     title: e.label,
-    body: `<article class="entity entity-${esc(e.type)}">
+    body: `<article class="entity entity-${esc(e.type)}${e.wheelKey ? ` festival-${esc(e.wheelKey)}` : ''}">
   <header class="entity-header"><p class="kicker">${esc(e.type)}</p><h1>${esc(e.label)}</h1>${sci}</header>
   ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : ''}
   ${safety}

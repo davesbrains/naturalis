@@ -20,6 +20,12 @@ principles in `docs/00`, evidence rules in `docs/05`, architecture in
 
 ## Code
 
+- **Follow the design system** (`docs/visual-design-system.md`). Colours
+  and fonts come only from tokens in `site/assets/css/tokens.css`; no
+  hexadecimal colours in components, instruments or page scripts. New text
+  colours must pass `test/design-tokens.test.js`; every visual mark needs a
+  non-colour cue and a text equivalent.
+
 - `engine/` is pure science (no DOM, no content); `knowledge/` handles
   content (no drawing); `instruments/` draw what they are given (no
   cultural associations hard-coded); `site/` composes.

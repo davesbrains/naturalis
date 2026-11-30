@@ -11,6 +11,9 @@ let context = contextFromQuery(location.search);
 
 export const getContext = () => context;
 
+/** Change part of the context from a page (e.g. the Heavens latitude); updates the URL and notifies listeners. */
+export const updateContext = (patch) => setContext(patch);
+
 function setContext(patch) {
   context = { ...context, ...patch };
   const q = queryFromContext(context);
@@ -57,7 +60,7 @@ function render(host) {
   form.place.addEventListener('change', () => {
     const place = PLACES.find((p) => p.id === form.place.value) ?? context.place;
     const hemisphere = context.hemisphereOverridden ? context.hemisphere : (place.latitude < 0 ? 'south' : 'north');
-    setContext({ place, hemisphere });
+    setContext({ place, hemisphere, latitudeOverride: null }); // a new place clears any latitude override
     render(host);
   });
   form.hemisphere.addEventListener('change', () => {
