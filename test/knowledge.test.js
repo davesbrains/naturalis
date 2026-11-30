@@ -87,6 +87,7 @@ describe('indexes', () => {
     expect(plant.entity.label).toBe('emberleaf');
     expect(plant.claims.map((c) => c.id)).toEqual(['claim:emberleaf-ember-boughs']); // the draft is left out
     expect(plant.sources.map((s) => s.id).sort()).toEqual(['src:fixture-flora', 'src:fixture-folklore']);
+    expect(plant.claims[0].contextLabels.traditions).toEqual(['Valdor folk tradition']);
     const custom = pages.find((p) => p.entity.id === 'custom:ember-boughs');
     expect(custom.claims.map((c) => [c.id, c.direction])).toEqual([['claim:ember-boughs-at-ember-night', 'out'], ['claim:emberleaf-ember-boughs', 'in']]);
     expect(sourcePages.find((s) => s.source.id === 'src:fixture-folklore').supports).toHaveLength(2);

@@ -12,7 +12,7 @@ the cycles of the sky, the seasons and the land, connecting astronomy,
 festivals, plants and myth, with the evidence for every connection in
 view.
 
-**Status:** Phase 1 (foundation) in progress. The site is not deployed yet.
+**Status:** Phase 1 (foundation) complete, awaiting acceptance ([record](docs/phases/phase-1-acceptance.md)). Live at https://davesbrains.github.io/naturalis/.
 
 **License:** © the author, all rights reserved (code and content). The
 repository is public for reading; no reuse license is granted yet.
@@ -23,7 +23,8 @@ Requires Node 20+.
 
 ```bash
 npm install
-npm test                          # engine, calendar, context and knowledge tests
+npm test                          # engine, calendar, context, knowledge, credits and design-token tests
+npm run validate                  # check content/ only (fast)
 node scripts/build.js --fixtures  # build dist/ (--fixtures adds fictional test content)
 node scripts/serve.js             # http://localhost:5174/
 node scripts/check.js             # browser checks: errors, accessibility (axe), keyboard, URL context

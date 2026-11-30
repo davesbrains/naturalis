@@ -12,7 +12,8 @@
     "build": "node scripts/build.js",
     "serve": "node scripts/serve.js",
     "test": "node --experimental-vm-modules --no-warnings=ExperimentalWarning node_modules/jest/bin/jest.js",
-    "check": "node scripts/check.js"
+    "check": "node scripts/check.js",
+    "validate": "node scripts/validate.js"
   },
   "jest": {
     "testEnvironment": "node",

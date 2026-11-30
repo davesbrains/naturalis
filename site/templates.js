@@ -115,7 +115,8 @@ export function claimCard(c, { vocab, root, sourceById }) {
     return `<li><a href="${root}${entityPath(ev.source)}">${esc(title)}</a>${ev.locator ? `, ${esc(ev.locator)}` : ''}${ev.supports ? '' : ' <em>(against)</em>'}${ev.quote ? `: “${esc(ev.quote)}”` : ''}</li>`;
   }).join('');
   const ctx = [
-    c.context?.traditions?.length ? `Tradition: ${c.context.traditions.map(esc).join(', ')}` : '',
+    c.context?.traditions?.length ? `Tradition: ${(c.contextLabels?.traditions ?? c.context.traditions).map(esc).join(', ')}` : '',
+    c.context?.regions?.length ? `Region: ${(c.contextLabels?.regions ?? c.context.regions).map(esc).join(', ')}` : '',
     c.context?.period ? `Period: ${esc(formatPeriod(c.context.period))}` : '',
   ].filter(Boolean).join(' · ');
   return `<details class="claim" id="${esc(c.id.replace(':', '-'))}">

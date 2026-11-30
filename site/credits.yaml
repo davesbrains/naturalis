@@ -1,0 +1,73 @@
+# Every third-party file shipped in the site (ADR-0007). The build fails if a
+# shipped asset is not matched here or its licence is not allowed, and it
+# generates the Credits page from this file. `files` are paths in dist/,
+# relative to the versioned folder v/<version>/ unless they start with "/".
+- id: astronomy-engine
+  what: Astronomy (Sun, Moon, planets, events)
+  author: Don Cross
+  source: https://github.com/cosinekitty/astronomy (npm astronomy-engine)
+  licence: MIT
+  changes: none (ES-module build copied as is)
+  files: [vendor/astronomy-engine.js]
+- id: d3
+  what: Charts and instruments
+  author: Mike Bostock and contributors
+  source: https://d3js.org (loaded from cdn.jsdelivr.net, version 7.9.0)
+  licence: ISC
+  changes: none
+  files: []
+- id: star-catalog
+  what: "Star catalog: stars to magnitude 5, star names, constellation figures"
+  author: Olaf Frohn (d3-celestial data files, npm 0.7.35), © 2015
+  source: https://github.com/ofrohn/d3-celestial
+  licence: BSD-3-Clause
+  licenceText: /assets/data/LICENSE-d3-celestial.txt
+  changes: reduced to the fields drawn (by Calendrica's build-star-catalog script)
+  files: [assets/data/star-catalog.json, assets/data/LICENSE-d3-celestial.txt, /assets/data/star-catalog.json, /assets/data/LICENSE-d3-celestial.txt]
+- id: font-cinzel
+  what: Typeface Cinzel (brand)
+  author: Natanael Gama
+  source: Fontsource (@fontsource/cinzel), Latin subset
+  licence: OFL-1.1
+  licenceText: /assets/fonts/OFL-cinzel.txt
+  changes: Latin subset, weight 600 only
+  files: [assets/fonts/cinzel-, /assets/fonts/OFL-cinzel.txt]
+- id: font-cormorant-garamond
+  what: Typeface Cormorant Garamond (headings)
+  author: Christian Thalmann
+  source: Fontsource (@fontsource/cormorant-garamond), Latin subset
+  licence: OFL-1.1
+  licenceText: /assets/fonts/OFL-cormorant-garamond.txt
+  changes: Latin subset, 600 and 500 italic only
+  files: [assets/fonts/cormorant-garamond-, /assets/fonts/OFL-cormorant-garamond.txt]
+- id: font-source-serif-4
+  what: Typeface Source Serif 4 (reading)
+  author: Adobe (Frank Grießhammer)
+  source: Fontsource (@fontsource/source-serif-4), Latin subset
+  licence: OFL-1.1
+  licenceText: /assets/fonts/OFL-source-serif-4.txt
+  changes: Latin subset, 400, 400 italic and 600 only
+  files: [assets/fonts/source-serif-4-, /assets/fonts/OFL-source-serif-4.txt]
+- id: font-source-sans-3
+  what: Typeface Source Sans 3 (interface)
+  author: Adobe (Paul D. Hunt)
+  source: Fontsource (@fontsource/source-sans-3), Latin subset
+  licence: OFL-1.1
+  licenceText: /assets/fonts/OFL-source-sans-3.txt
+  changes: Latin subset, 400 and 600 only
+  files: [assets/fonts/source-sans-3-, /assets/fonts/OFL-source-sans-3.txt]
+- id: font-ibm-plex-mono
+  what: Typeface IBM Plex Mono (data)
+  author: IBM (Mike Abbink, Bold Monday)
+  source: Fontsource (@fontsource/ibm-plex-mono), Latin subset
+  licence: OFL-1.1
+  licenceText: /assets/fonts/OFL-ibm-plex-mono.txt
+  changes: Latin subset, 400 only
+  files: [assets/fonts/ibm-plex-mono-, /assets/fonts/OFL-ibm-plex-mono.txt]
+- id: calendrica
+  what: Sky map, star wheel and astrolabe geometry; Wheel of the Year approach
+  author: The Naturalis author (from Calendrica, copied once; ADR-0002)
+  source: https://github.com/davesbrains/calendrica
+  licence: own-work
+  changes: rewired to astronomy-engine; restyled
+  files: []

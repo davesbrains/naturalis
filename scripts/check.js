@@ -42,6 +42,11 @@ await page.goto(`${BASE}seasons/festivals/ember-night/?place=sydney&date=2026-01
 check('a festival with a southern rule shows its southern date', /30 April 2026/.test(await page.textContent('.in-context')), await page.textContent('.in-context'));
 await page.locator('a[href*="library"]').first().click();
 check('links carry the context', page.url().includes('place=sydney'), page.url());
+await page.goto(`${BASE}earth/plants/fictiva-exemplaris/`, { waitUntil: 'networkidle' });
+await page.locator('details.claim').first().click();
+check('claim cards name the tradition, not its id', /Tradition: Valdor folk tradition/.test(await page.textContent('details.claim')));
+await page.goto(`${BASE}about/credits/`, { waitUntil: 'networkidle' });
+check('the credits page lists the star catalog and fonts', /Olaf Frohn/.test(await page.textContent('main')) && /Cinzel/.test(await page.textContent('main')));
 await page.goto(`${BASE}heavens/?date=2026-12-21&place=dublin`, { waitUntil: 'networkidle' });
 check('the star wheel is the default view and draws its disc', (await page.$$eval('#star-wheel .sw-star', (s) => s.length)) > 1000);
 await page.locator('#star-wheel').focus();

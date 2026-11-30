@@ -157,6 +157,7 @@ export function buildIndexes({ entities, claims, sources }, { publishedOnly = tr
       entity: { ...entity, label: label(e.id) },
       claims: [...outgoing, ...incoming].map(({ _file: f, ...c }) => ({
         ...c, direction: c.subject === e.id ? 'out' : 'in',
+        contextLabels: { traditions: (c.context?.traditions ?? []).map(label), regions: (c.context?.regions ?? []).map(label) },
         otherId: c.subject === e.id ? c.object : c.subject,
         otherLabel: c.subject === e.id ? (c.objectIsLiteral ? c.object : label(c.object)) : label(c.subject),
       })),

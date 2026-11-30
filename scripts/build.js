@@ -16,6 +16,8 @@ import { join, dirname, relative } from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadKnowledge, validateKnowledge, buildIndexes, VOCAB } from '../knowledge/index.js';
+import { checkCredits } from '../knowledge/credits.js';
+import { load as loadYaml } from 'js-yaml';
 import { layout, entityPage, sourcePage, entityPath, esc } from '../site/templates.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -103,6 +105,29 @@ for (const sp of indexes.sourcePages) {
   const p = sourcePage(sp, { root });
   write(join(DIST, out), layout({ version: VERSION, title: p.title, root, active: 'library/', body: p.body }));
 }
+// Credits: every shipped third-party file must be in site/credits.yaml (ADR-0007); the page is generated from it.
+function filesUnder(dir, base = dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? filesUnder(join(dir, n), base) : [relative(base, join(dir, n)).replace(/\\/g, '/')]));
+}
+const credits = loadYaml(readFileSync(join(ROOT, 'site/credits.yaml'), 'utf8'));
+const shipped = [
+  ...filesUnder(V()),
+  ...filesUnder(join(DIST, 'assets')).map((f) => `/assets/${f}`),
+];
+const creditProblems = checkCredits(credits, shipped);
+if (creditProblems.length) {
+  for (const p of creditProblems) console.error(`credits: ${p}`);
+  console.error(`build failed: ${creditProblems.length} credits problem(s)`);
+  process.exit(1);
+}
+const creditRows = credits.map((c) => `<tr><td>${esc(c.what)}</td><td>${esc(c.author)}<br><span class="muted">${esc(c.source)}</span></td><td>${c.licenceText ? `<a href="../..${esc(c.licenceText)}">${esc(c.licence)}</a>` : esc(c.licence === 'own-work' ? 'Same author' : c.licence)}</td><td>${esc(c.changes)}</td></tr>`).join('');
+write(join(DIST, 'about/credits/index.html'), layout({
+  version: VERSION, title: 'Credits', root: '../../',
+  body: `<div class="prose"><h1>Credits</h1><p>Every typeface, dataset and piece of code from elsewhere that Naturalis ships, with its author, licence and any changes. This page is generated from the credits manifest, which the build checks: nothing ships without an entry and an allowed licence.</p></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Credits table"><table class="data"><thead><tr><th scope="col">What</th><th scope="col">From</th><th scope="col">Licence</th><th scope="col">Changes</th></tr></thead><tbody>${creditRows}</tbody></table></div>`,
+}));
+
 // Library index: every source.
 const libraryList = knowledge.sources.map((s) => `<li><a href="${s.id.split(':')[1]}/">${esc(s.citation.title)}</a></li>`).join('');
 write(join(DIST, 'library/index.html'), layout({
