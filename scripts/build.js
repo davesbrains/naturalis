@@ -13,6 +13,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadKnowledge, validateKnowledge, buildIndexes, VOCAB } from '../knowledge/index.js';
 import { layout, entityPage, sourcePage, entityPath, esc } from '../site/templates.js';
@@ -20,6 +21,10 @@ import { layout, entityPage, sourcePage, entityPath, esc } from '../site/templat
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const withFixtures = process.argv.includes('--fixtures');
+// Build id for the versioned asset folder: the commit, or a timestamp outside git.
+let VERSION;
+try { VERSION = execSync('git rev-parse --short=10 HEAD', { cwd: ROOT }).toString().trim() + (execSync('git status --porcelain', { cwd: ROOT }).toString().trim() ? '-dirty' : ''); } catch { VERSION = String(Date.now()); }
+const V = (...parts) => join(DIST, 'v', VERSION, ...parts);
 
 const write = (path, text) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text); };
 const rootFor = (relPath) => '../'.repeat(relPath.split('/').filter(Boolean).length - 1) || './';
@@ -46,10 +51,12 @@ const festivals = indexes.pages.filter((p) => p.entity.type === 'festival').map(
   id: p.entity.id, label: p.entity.label, tradition: p.entity.tradition ?? null, date: p.entity.date ?? null, wheelKey: p.entity.wheelKey ?? null, path: entityPath(p.entity.id),
 }));
 write(join(DIST, 'data/festivals.json'), JSON.stringify(festivals));
-for (const dir of ['engine', 'instruments']) cpSync(join(ROOT, dir), join(DIST, dir), { recursive: true });
-cpSync(join(ROOT, 'site/js'), join(DIST, 'js'), { recursive: true });
-cpSync(join(ROOT, 'site/assets'), join(DIST, 'assets'), { recursive: true });
-cpSync(join(ROOT, 'node_modules/astronomy-engine/esm/astronomy.js'), join(DIST, 'vendor/astronomy-engine.js'));
+// Code and styles under v/<version>/ (cache-safe); data and licence files also at fixed paths for links.
+for (const dir of ['engine', 'instruments']) cpSync(join(ROOT, dir), V(dir), { recursive: true });
+cpSync(join(ROOT, 'site/js'), V('js'), { recursive: true });
+cpSync(join(ROOT, 'site/assets'), V('assets'), { recursive: true });
+cpSync(join(ROOT, 'site/assets/data'), join(DIST, 'assets/data'), { recursive: true });
+cpSync(join(ROOT, 'node_modules/astronomy-engine/esm/astronomy.js'), V('vendor/astronomy-engine.js'));
 // Self-hosted OFL fonts: only the weights in site/assets/css/fonts.css, with each family's licence.
 const FONTS = {
   cinzel: ['latin-600-normal'], 'cormorant-garamond': ['latin-600-normal', 'latin-500-italic'],
@@ -58,7 +65,7 @@ const FONTS = {
 };
 for (const [family, files] of Object.entries(FONTS)) {
   const dir = join(ROOT, 'node_modules/@fontsource', family);
-  for (const f of files) cpSync(join(dir, 'files', `${family}-${f}.woff2`), join(DIST, 'assets/fonts', `${family}-${f}.woff2`));
+  for (const f of files) cpSync(join(dir, 'files', `${family}-${f}.woff2`), V('assets/fonts', `${family}-${f}.woff2`));
   cpSync(join(dir, 'LICENSE'), join(DIST, 'assets/fonts', `OFL-${family}.txt`));
 }
 writeFileSync(join(DIST, '.nojekyll'), '');
@@ -75,7 +82,7 @@ for (const file of pagesIn(join(ROOT, 'site/pages'))) {
   const meta = Object.fromEntries((/^<!--(.*?)-->/s.exec(text)?.[1] ?? '').split('|').map((kv) => kv.split(':').map((s) => s.trim())).filter((kv) => kv[0]));
   const body = text.replace(/^<!--.*?-->\s*/s, '');
   write(join(DIST, out), layout({
-    title: meta.title ?? 'Naturalis', description: meta.description, root: rootFor(out), active: meta.active ?? null,
+    version: VERSION, title: meta.title ?? 'Naturalis', description: meta.description, root: rootFor(out), active: meta.active ?? null,
     body, scripts: (meta.scripts ?? '').split(',').map((s) => s.trim()).filter(Boolean),
   }));
   handWritten += 1;
@@ -88,20 +95,20 @@ for (const page of indexes.pages) {
   const out = `${entityPath(page.entity.id)}index.html`;
   const root = rootFor(out);
   const p = entityPage(page, { vocab: VOCAB, root, sourceById });
-  write(join(DIST, out), layout({ title: p.title, root, active: sectionOf(out), body: p.body, scripts: p.scripts }));
+  write(join(DIST, out), layout({ version: VERSION, title: p.title, root, active: sectionOf(out), body: p.body, scripts: p.scripts }));
 }
 for (const sp of indexes.sourcePages) {
   const out = `${entityPath(sp.source.id)}index.html`;
   const root = rootFor(out);
   const p = sourcePage(sp, { root });
-  write(join(DIST, out), layout({ title: p.title, root, active: 'library/', body: p.body }));
+  write(join(DIST, out), layout({ version: VERSION, title: p.title, root, active: 'library/', body: p.body }));
 }
 // Library index: every source.
 const libraryList = knowledge.sources.map((s) => `<li><a href="${s.id.split(':')[1]}/">${esc(s.citation.title)}</a></li>`).join('');
 write(join(DIST, 'library/index.html'), layout({
-  title: 'Library', root: '../', active: 'library/',
+  version: VERSION, title: 'Library', root: '../', active: 'library/',
   body: `<h1>Library</h1><p>Every source cited in Naturalis, with the claims it supports.</p>${libraryList ? `<ul>${libraryList}</ul>` : '<p class="muted">No sources yet.</p>'}`,
 }));
 
-console.log(`built dist/: ${handWritten} hand-written pages, ${indexes.pages.length} entity pages, ${indexes.sourcePages.length} source pages; `
+console.log(`built dist/ (v/${VERSION}): ${handWritten} hand-written pages, ${indexes.pages.length} entity pages, ${indexes.sourcePages.length} source pages; `
   + `${knowledge.claims.length} claims (${indexes.edges.length} published edges), ${warnings.length} warning(s)${withFixtures ? ' [with fictional fixtures]' : ''}`);

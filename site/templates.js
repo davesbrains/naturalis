@@ -37,7 +37,12 @@ const DOMAIN_OF = { 'heavens/': 'heavens', 'seasons/': 'seasons', 'earth/': 'ear
 const THEME_BOOT = "(function(){var d=document.documentElement,p='system';try{p=localStorage.getItem('naturalis-theme')||'system'}catch(e){}"
   + "var r=p==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;d.setAttribute('data-theme',r);d.setAttribute('data-theme-pref',p)})();";
 
-export function layout({ title, description = '', root, active = null, body, scripts = [] }) {
+/**
+ * Versioned base for styles and scripts: each build lives under v/<version>/, so a browser
+ * never mixes cached files from an older deploy with new ones (GitHub Pages caches for 10 minutes).
+ */
+export function layout({ title, description = '', root, active = null, body, scripts = [], version = 'dev' }) {
+  const asset = `${root}v/${version}/`;
   const nav = NAV.map(([path, label]) => `<a href="${root}${path}"${path === active ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
   const domain = DOMAIN_OF[active] ?? '';
   return `<!doctype html>
@@ -48,8 +53,8 @@ export function layout({ title, description = '', root, active = null, body, scr
 <title>${esc(title)} · Naturalis</title>
 <script>${THEME_BOOT}</script>
 <meta name="description" content="${esc(description || 'An interactive atlas of celestial cycles, seasonal traditions and ancient lore.')}">
-<link rel="stylesheet" href="${root}assets/css/naturalis.css">
-<script type="importmap">{"imports":{"astronomy-engine":"${root}vendor/astronomy-engine.js","d3":"${D3_URL}"}}</script>
+<link rel="stylesheet" href="${asset}assets/css/naturalis.css">
+<script type="importmap">{"imports":{"astronomy-engine":"${asset}vendor/astronomy-engine.js","d3":"${D3_URL}"}}</script>
 </head>
 <body${domain ? ` data-domain="${domain}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,7 +65,7 @@ export function layout({ title, description = '', root, active = null, body, scr
     <label class="theme-switch">Theme <select id="theme-select"><option value="system">System</option><option value="light">Manuscript (light)</option><option value="dark">Observatory (dark)</option></select></label>
   </div>
 </div></header>
-<div id="context-bar" class="context-bar" data-root="${root}"></div>
+<div id="context-bar" class="context-bar" data-root="${root}" data-asset="${asset}"></div>
 <main id="main">
 ${body}
 </main>
@@ -69,9 +74,9 @@ ${body}
   <p>Naturalis is a companion to <a href="https://davesbrains.github.io/calendrica/viewer/">Calendrica</a>.
   <a href="${root}about/evidence/">How evidence works</a> · <a href="${root}about/credits/">Credits</a></p>
 </div></footer>
-<script type="module" src="${root}js/theme.js"></script>
-<script type="module" src="${root}js/context-bar.js"></script>
-${scripts.map((s) => `<script type="module" src="${root}${s}"></script>`).join('\n')}
+<script type="module" src="${asset}js/theme.js"></script>
+<script type="module" src="${asset}js/context-bar.js"></script>
+${scripts.map((s) => `<script type="module" src="${asset}${s}"></script>`).join('\n')}
 </body>
 </html>
 `;
