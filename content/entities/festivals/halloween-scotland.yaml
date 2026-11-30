@@ -1,0 +1,6 @@
+id: festival:halloween-scotland
+type: festival
+names: { en: Halloween (Scotland), alt: [Hallowe'en] }
+wheelKey: samhain
+tradition: tradition:scottish-folk
+summary: Halloween as recorded in the rural west of Scotland in the 18th century.

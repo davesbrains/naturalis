@@ -27,7 +27,7 @@
     "safety": { "type": "object", "required": ["statement", "source"], "properties": { "statement": { "type": "string" }, "source": { "type": "string" } } },
     "externalIds": { "type": "object", "additionalProperties": { "type": ["string", "null"] } },
     "illustration": { "type": "string" },
-    "wheelKey": { "enum": ["yule", "imbolc", "ostara", "beltane", "litha", "lughnasadh", "mabon", "samhain"], "description": "Design key for festival colour identity (a Naturalis convention, not a historical claim)." },
+    "wheelKey": { "enum": ["yule", "imbolc", "ostara", "beltane", "litha", "lughnasadh", "mabon", "samhain"], "description": "Design key for festival colour identity and for grouping festivals of the same season on the hub page festival:<wheelKey> (a Naturalis convention, not a historical claim)." },
     "prose": { "type": "string" },
     "status": { "enum": ["draft", "reviewed", "published"] }
   },

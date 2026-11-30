@@ -27,6 +27,11 @@
       "type": "object", "additionalProperties": false, "required": ["tier"],
       "properties": { "tier": { "type": "string" }, "note": { "type": "string" } }
     },
+    "written": {
+      "type": "object", "additionalProperties": false, "required": ["year", "basis"],
+      "description": "When the work itself was written (not the edition): drives the evidence timeline. basis = where this date was read.",
+      "properties": { "year": { "type": "integer" }, "approx": { "type": "boolean" }, "basis": { "type": "string" } }
+    },
     "seen": { "type": "boolean", "description": "False for a source known only through another work (then citedIn is required)." },
     "citedIn": { "type": "string" },
     "notes": { "type": "string" }

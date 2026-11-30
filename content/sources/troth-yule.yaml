@@ -1,0 +1,10 @@
+id: src:troth-yule
+type: source
+kind: practitionerLiterature
+citation:
+  author: "The Troth (from Our Troth, vol. 3, 3rd edn)"
+  title: "Yule"
+  url: https://thetroth.org/blog/resource/yule/
+access: { licence: copyrighted, use: quoteShort, checked: 2026-11-30 }
+reliability: { tier: C, note: "Practitioner reference: authoritative for modern Heathen practice; its historical arguments cite Bede, Heimskringla and Hutton but are an organisation's reading, not peer-reviewed." }
+seen: true

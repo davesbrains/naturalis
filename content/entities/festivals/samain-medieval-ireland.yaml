@@ -1,0 +1,6 @@
+id: festival:samain-medieval-ireland
+type: festival
+names: { en: Samain (medieval Ireland), ga: Samain }
+wheelKey: samhain
+tradition: tradition:medieval-irish-literature
+summary: Samain as it appears in medieval Irish tales.

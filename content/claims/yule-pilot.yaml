@@ -1,0 +1,369 @@
+# Yule pilot (Phase 2). All claims are AI-assisted drafts for the owner's
+# review: each is drafted only from a passage read on 2026-11-30, with its
+# locator. Nothing here is published until reviewed.
+
+# ── Bede: the Old English year (725) ─────────────────────────────────────
+- id: claim:modranecht-began-the-year
+  subject: festival:modranecht
+  predicate: attestedIn
+  object: "Bede, De temporum ratione (725), ch. 15"
+  objectIsLiteral: true
+  context:
+    traditions: [tradition:anglo-saxon-paganism]
+    regions: [place:england]
+    period: { to: 725, precision: decade }
+  statement: >-
+    Bede wrote that the heathen English began their year on 25 December and
+    called the night that opened it Modranecht, "the night of the mothers".
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:bede-de-temporum-ratione
+      locator: ch. 15
+      quote: "tunc gentili vocabulo Modranicht, id est, matrum noctem, appellabant"
+      supports: true
+    - source: src:wallis-reckoning-of-time
+      locator: p. 53
+      quote: "began the year on the 8th calends of January [25 December], when we celebrate the birth of the Lord"
+      supports: true
+      note: Seen only as quoted on Wikipedia.
+  notes: >-
+    "matrum" is plural ("of the mothers"); some translations print
+    "mother's night". Bede is the only witness to the name.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:modranecht-ceremonies-unknown
+  subject: festival:modranecht
+  predicate: interpretedAs
+  object: "a night of ceremonies, which Bede does not describe"
+  objectIsLiteral: true
+  context: { traditions: [tradition:anglo-saxon-paganism], regions: [place:england] }
+  statement: >-
+    Bede only suspected that the name came from ceremonies held all that
+    night; he says nothing about what they were or whom "the mothers" were.
+  evidenceClass: primaryHistorical
+  confidence: moderate
+  confidenceNote: Bede's own guess about the customs of the 'ancient' English; no other source describes the night.
+  evidence:
+    - source: src:wallis-reckoning-of-time
+      locator: p. 53
+      quote: "because (we suspect) of the ceremonies they enacted all that night"
+      supports: true
+      note: Seen only as quoted on Wikipedia; check the Latin in ch. 15.
+  interprets: claim:modranecht-began-the-year
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:giuli-named-from-the-sun
+  subject: season:giuli
+  predicate: namedAfter
+  object: "the turning of the Sun toward longer days"
+  objectIsLiteral: true
+  context:
+    traditions: [tradition:anglo-saxon-paganism]
+    regions: [place:england]
+    period: { to: 725, precision: decade }
+  statement: >-
+    Bede names two Old English months Giuli, one before and one after the
+    turning of the Sun toward longer days, and says they take their name from
+    it; the second Giuli is the month the Romans call January.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:bede-de-temporum-ratione
+      locator: ch. 15
+      quote: "Menses Giuli a conversione solis in auctum diei, quia unus eorum praecedit, alius subsequitur, nomina accipiunt."
+      supports: true
+  notes: >-
+    Bede's explanation of the name is his own; the word's origin is
+    uncertain (scholars' etymologies to be added from a scholarly source).
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ── Heimskringla: Norse jól (written c. 1230) ────────────────────────────
+- id: claim:hakon-moved-jol-to-christmas
+  subject: festival:jol
+  predicate: attestedIn
+  object: "Snorri Sturluson, Saga of Hákon the Good, ch. 15"
+  objectIsLiteral: true
+  context:
+    traditions: [tradition:norse-paganism]
+    regions: [place:norway]
+    period: { from: 937, to: 961, precision: year }
+  statement: >-
+    Snorri's saga says King Hákon the Good made a law that Yule should begin
+    when Christians kept their feast, and that every household brew ale for it.
+  evidenceClass: primaryHistorical
+  confidence: moderate
+  confidenceNote: "The saga is usually dated c. 1230; Hákon reigned about 937–961 (Laing's note 1). Its sources for the law are unknown."
+  evidence:
+    - source: src:laing-heimskringla
+      locator: "Saga of Hakon the Good, ch. XV"
+      quote: "He made a law that the festival of Yule should begin at the same time as Christian people held it"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:jol-began-on-midwinter-night
+  subject: festival:jol
+  predicate: occursDuring
+  object: "midwinter night and the three days after"
+  objectIsLiteral: true
+  context:
+    traditions: [tradition:norse-paganism]
+    regions: [place:norway]
+    period: { to: 961, precision: decade }
+  statement: >-
+    According to the same saga, before Hákon's law Yule began on the night of
+    midwinter, the "slaughter night", and was kept for three days.
+  evidenceClass: primaryHistorical
+  confidence: moderate
+  confidenceNote: Snorri's account, written long after; when "midwinter" fell in the old reckoning is debated.
+  evidence:
+    - source: src:laing-heimskringla
+      locator: "Saga of Hakon the Good, ch. XV"
+      quote: "the beginning of Yule, or the slaughter night was the night of mid-winter, and Yule was kept for three days thereafter"
+      supports: true
+  alternatives: [claim:jol-midwinter-was-january]
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:jol-midwinter-was-january
+  subject: festival:jol
+  predicate: occursDuring
+  object: "midwinter in January, not the solstice"
+  objectIsLiteral: true
+  context: { traditions: [tradition:norse-paganism], regions: [place:norway] }
+  statement: >-
+    The Heathen organisation The Troth argues that the saga's "midwinter"
+    points to a January Yule rather than one at the winter solstice.
+  evidenceClass: historicalReconstruction
+  confidence: contested
+  confidenceNote: An organisation's argument from the saga; scholars disagree about the timing. A scholarly source for each view is needed.
+  evidence:
+    - source: src:troth-yule
+      locator: "section 'Midwinter Yule'"
+      quote: "Midwinter Yule is likely the more accurate date for Yule given the information we have"
+      supports: true
+  interprets: claim:jol-began-on-midwinter-night
+  alternatives: [claim:jol-began-on-midwinter-night]
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:slaughter-night-hogmanay-note
+  subject: festival:jol
+  predicate: interpretedAs
+  object: "the origin of the name Hogmanay"
+  objectIsLiteral: true
+  statement: >-
+    Laing's 1844 footnote reports an older suggestion that the "slaughter
+    night" was named from slaughtering cattle for the feast, and links it to
+    Edinburgh's Hogmanay.
+  evidenceClass: speculative
+  confidence: low
+  confidenceNote: A translator's note repeating an 18th-century etymology; not supported by any modern source read here.
+  evidence:
+    - source: src:laing-heimskringla
+      locator: "Saga of Hakon the Good, ch. XV, note 21"
+      written: 1844
+      quote: "Hogmaney night is still the name in Edinburgh for the first night of Yule among the common people."
+      supports: true
+  interprets: claim:jol-began-on-midwinter-night
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ── Herrick: the English Christmas log and greenery (1648) ───────────────
+- id: claim:christmas-log-herrick
+  subject: custom:christmas-log
+  predicate: attestedIn
+  object: "Robert Herrick, 'Ceremonies for Christmas', Hesperides (1648)"
+  objectIsLiteral: true
+  context:
+    traditions: [tradition:english-folk]
+    regions: [place:england]
+  statement: >-
+    Herrick's "Ceremonies for Christmas" has the Christmas log brought to the
+    fire with noise and merriment.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II p. 79, 'Ceremonies for Christmas'"
+      quote: "COME, bring with a noise, / My merry, merry boys, / The Christmas log to the firing"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:christmas-brand-candlemas
+  subject: custom:christmas-log
+  predicate: occursDuring
+  object: "Candlemas Day"
+  objectIsLiteral: true
+  context:
+    traditions: [tradition:english-folk]
+    regions: [place:england]
+  statement: >-
+    In "The Ceremonies for Candlemas Day" Herrick has the Christmas brand
+    kindled again and left to burn until sunset.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II p. 105, 'The Ceremonies for Candlemas Day'"
+      quote: "KINDLE the Christmas brand, and then / Till sunset let it burn"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:greenery-down-on-candlemas-eve
+  subject: custom:christmas-greenery
+  predicate: occursDuring
+  object: "Candlemas Eve"
+  objectIsLiteral: true
+  context:
+    traditions: [tradition:english-folk]
+    regions: [place:england]
+  statement: >-
+    Two of Herrick's poems bid the Christmas rosemary, bays and mistletoe be
+    taken down on Candlemas Eve.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II pp. 104–105, 'Ceremonies for Candlemas Eve'"
+      quote: "DOWN with the rosemary and bays, / Down with the misletoe"
+      supports: true
+    - source: src:herrick-works-pollard
+      locator: "vol. II p. 129, 'Ceremony upon Candlemas Eve'"
+      quote: "Down with the bays and misletoe"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ── Modern practice ──────────────────────────────────────────────────────
+- id: claim:alban-arthan-at-the-solstice
+  subject: festival:alban-arthan
+  predicate: keptBy
+  object: tradition:druidry-obod
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    OBOD Druids keep Alban Arthan, "the Light of Arthur", at the winter
+    solstice on 21 or 22 December, celebrating the rebirth of the Sun.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-alban-arthan
+      locator: "section 'Deeper into Alban Arthan'"
+      quote: "Alban Arthan, the Winter Solstice, takes place every year on the 21st or 22nd of December"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:obod-yule-log-and-evergreens
+  subject: custom:christmas-log
+  predicate: usedInCustom
+  object: festival:alban-arthan
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    OBOD's account of the solstice describes a Yule log burned slowly over
+    twelve days and a house decorated with evergreen branches.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-alban-arthan
+      locator: "section 'Deeper into Alban Arthan'"
+      quote: "The Yule log is to burn slowly for 12 days in the fireplace, before it is extinguished."
+      supports: true
+  notes: OBOD presents these as tradition; the page gives no historical source, so this claim is about modern teaching only.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:heathen-yule-twelve-days
+  subject: festival:heathen-yule
+  predicate: keptBy
+  object: tradition:heathenry
+  context: { traditions: [tradition:heathenry] }
+  statement: >-
+    In modern Heathenry, Yule is a twelve-day festival beginning around the
+    winter solstice, though there is no fixed Heathen calendar.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:paganfed-heathenry
+      locator: "section 'Festivals'"
+      quote: "Yule – a twelve-day festival that begins around the time of the winter solstice"
+      supports: true
+    - source: src:paganfed-heathenry
+      locator: "section 'Festivals'"
+      quote: "There is no fixed calendar of Heathen festival dates."
+      supports: true
+  notes: The same page says Heathen festivals do not follow the eightfold Wheel of the Year, so Heathen Yule and Wheel-of-the-Year Yule are kept as separate festivals here.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:heathen-mothers-night-from-bede
+  subject: festival:heathen-yule
+  predicate: revivedFrom
+  object: festival:modranecht
+  context: { traditions: [tradition:heathenry] }
+  statement: >-
+    Many modern Heathens open Yule on Mother Night, a name taken from Bede's
+    Modranecht, and close it twelve nights later.
+  evidenceClass: historicalReconstruction
+  confidence: high
+  evidence:
+    - source: src:troth-yule
+      locator: "section 'Yule and Midwinter'"
+      quote: "It's fairly common among modern Heathens to begin celebrating Yule on Mother Night"
+      supports: true
+    - source: src:troth-holidays
+      locator: "section 'Holy Tides and Holidays'"
+      quote: "the Yuletide kicking off with a Blót on Mother's Night (if you celebrate on the Solstice)"
+      supports: true
+  notes: That the modern name comes from Bede is the Troth's own account; it does not show continuity with the Anglo-Saxon night.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ── The Wheel of the Year (Wicca) ────────────────────────────────────────
+- id: claim:wicca-keeps-yule
+  subject: festival:yule
+  predicate: keptBy
+  object: tradition:wicca
+  context: { traditions: [tradition:wicca] }
+  statement: >-
+    Wiccans mark Yule at the winter solstice as one of the eight festivals of
+    the Wheel of the Year, alongside the summer solstice, the two equinoxes
+    and four quarter days.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:openlearn-spiritual-revolution
+      locator: "section 3.2 'Wiccan life'"
+      quote: "the two solstices in summer (Litha, or Midsummer) and winter (Yule)"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:wheel-formalised-nineteenth-century
+  subject: calendar:wheel-of-the-year
+  predicate: interpretedAs
+  object: "a calendar first formalised in the nineteenth century"
+  objectIsLiteral: true
+  statement: >-
+    An Open University course says that this pagan calendar was only
+    formalised in the nineteenth century, and that the claim that Christianity
+    took over its dates is more complicated than often said.
+  evidenceClass: scholarlyInterpretation
+  confidence: contested
+  confidenceNote: >-
+    Introductory teaching text with no references shown. Other accounts (not
+    yet read) date the eightfold set to mid-20th-century Wicca and Druidry; a
+    scholarly source for each dating is needed before publishing.
+  evidence:
+    - source: src:openlearn-spiritual-revolution
+      locator: "section 3.2 'Wiccan life'"
+      quote: "In fact, this Pagan calendar was only formalised in the nineteenth century."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }

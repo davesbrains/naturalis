@@ -30,7 +30,8 @@
         "type": "object", "additionalProperties": false, "required": ["source", "supports"],
         "properties": {
           "source": { "type": "string" }, "locator": { "type": "string" }, "quote": { "type": "string", "maxLength": 400 },
-          "supports": { "type": "boolean" }, "note": { "type": "string" }
+          "supports": { "type": "boolean" }, "note": { "type": "string" },
+          "written": { "type": "integer", "description": "Year this part was written, when it differs from the source (e.g. a translator's note)." }
         }
       }
     },

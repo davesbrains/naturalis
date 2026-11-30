@@ -1,0 +1,10 @@
+id: src:obod-alban-arthan
+type: source
+kind: practitionerLiterature
+citation:
+  author: "Order of Bards, Ovates and Druids"
+  title: "Winter Solstice – Alban Arthan"
+  url: https://druidry.org/druid-way/teaching-and-practice/druid-festivals/winter-solstice-alban-arthan
+access: { licence: copyrighted, use: quoteShort, checked: 2026-11-30 }
+reliability: { tier: C, note: "Authoritative for what OBOD Druidry teaches and practises today; its historical statements are unsourced." }
+seen: true

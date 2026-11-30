@@ -1,0 +1,10 @@
+id: src:troth-holidays
+type: source
+kind: practitionerLiterature
+citation:
+  author: "The Troth"
+  title: "Holidays"
+  url: https://thetroth.org/resources/holidays/
+access: { licence: copyrighted, use: quoteShort, checked: 2026-11-30 }
+reliability: { tier: C, note: "A Heathen religious organisation's calendar; authoritative for its own practice. It states openly that the pre-Christian status of these holidays is not known." }
+seen: true

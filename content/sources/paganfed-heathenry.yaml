@@ -1,0 +1,10 @@
+id: src:paganfed-heathenry
+type: source
+kind: practitionerLiterature
+citation:
+  author: "The Pagan Federation (text from a 2003 BBC article by A. Duir, A. Hunt-Anschütz, J. Blain and J. Green, updated)"
+  title: "Heathenry"
+  url: https://www.paganfed.org/heathenry/
+access: { licence: copyrighted, use: quoteShort, checked: 2026-11-30 }
+reliability: { tier: C, note: "A national pagan umbrella body describing Heathen practice; authoritative for modern practice, not for history." }
+seen: true

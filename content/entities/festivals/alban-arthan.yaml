@@ -1,0 +1,7 @@
+id: festival:alban-arthan
+type: festival
+wheelKey: yule
+names: { en: Alban Arthan, alt: [Light of Arthur] }
+tradition: tradition:druidry-obod
+summary: The winter-solstice festival of OBOD Druidry.
+date: { rule: solarEvent, event: decemberSolstice, followsSeason: true }

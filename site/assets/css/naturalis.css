@@ -104,6 +104,7 @@ dl.facts dt { color: var(--text-muted); } dl.facts dd { margin: 0; }
 
 /* Claims */
 .claim { border: 1px solid var(--card-border); border-radius: 6px; margin: 6px 0; background: var(--card-bg); }
+.draft-mark { font: 600 0.72rem/1 var(--font-interface); text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 6px; border: 1px dashed var(--text-muted); color: var(--text-muted); border-radius: 4px; }
 .claim summary { padding: 8px 10px; cursor: pointer; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .claim[open] summary { border-bottom: 1px solid var(--border); }
 .claim-body { padding: 4px 12px 10px; } .claim-body p { margin: 6px 0; }
@@ -223,3 +224,28 @@ dl.facts dt { color: var(--text-muted); } dl.facts dd { margin: 0; }
 .sw-caption { font-family: var(--font-heading); font-size: 13px; font-weight: 600; fill: var(--text-accent); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Festival profile: evidence timeline (plain HTML list; the track is decorative) */
+.season-link { border-left: 3px solid var(--festival, var(--card-border)); padding-left: 10px; }
+.evidence-timeline { margin: 12px 0 20px; }
+.evidence-timeline ol { list-style: none; margin: 0; padding: 0; }
+.festival-profile { max-width: none; }
+.festival-profile > :not(.profile-timeline), .profile-timeline > p { max-width: 70ch; }
+.tl-axis, .tl-row { display: grid; grid-template-columns: 6.5em minmax(200px, 1.3fr) minmax(0, 1fr); gap: 14px; align-items: center; }
+.tl-row { padding: 6px 0; border-top: 1px solid var(--card-border); }
+.tl-year { font-family: var(--font-data); font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+.tl-track { position: relative; height: 14px; border-bottom: 1px solid var(--card-border); }
+.tl-axis .tl-track { height: 18px; border-bottom: none; }
+.tl-tick { position: absolute; transform: translateX(-50%); font-family: var(--font-data); font-size: 0.7rem; color: var(--text-muted); }
+.tl-describes { position: absolute; top: 4px; height: 6px; border-radius: 3px; background: var(--text-muted); opacity: 0.35; }
+.tl-describes.tl-open { background: linear-gradient(90deg, transparent, var(--text-muted)); }
+.tl-mark { position: absolute; top: 2px; transform: translateX(-50%); display: flex; }
+.tl-mark .badge-mark { width: 10px; height: 10px; }
+.tl-text { font-size: 0.92rem; }
+.tl-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 2px; }
+@media (max-width: 640px) {
+  .tl-axis, .tl-row { grid-template-columns: 5.5em minmax(0, 1fr); }
+  .tl-text { grid-column: 1 / -1; }
+  .tl-axis .tl-text { display: none; }
+  .tl-tick-minor { display: none; }
+}

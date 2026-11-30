@@ -23,6 +23,9 @@ import { layout, entityPage, sourcePage, entityPath, esc } from '../site/templat
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const withFixtures = process.argv.includes('--fixtures');
+// --drafts shows unreviewed claims, labelled, for local review only; never in CI.
+const withDrafts = process.argv.includes('--drafts');
+if (withDrafts && process.env.CI) { console.error('build failed: --drafts is for local review and is refused in CI'); process.exit(1); }
 // Build id for the versioned asset folder: the commit, or a timestamp outside git.
 let VERSION;
 try { VERSION = execSync('git rev-parse --short=10 HEAD', { cwd: ROOT }).toString().trim() + (execSync('git status --porcelain', { cwd: ROOT }).toString().trim() ? '-dirty' : ''); } catch { VERSION = String(Date.now()); }
@@ -42,7 +45,7 @@ if (errors.length) {
   console.error(`build failed: ${errors.length} content error(s)`);
   process.exit(1);
 }
-const indexes = buildIndexes(knowledge);
+const indexes = buildIndexes(knowledge, { publishedOnly: !withDrafts });
 
 // 2–3. Clean, data, static files
 rmSync(DIST, { recursive: true, force: true });
@@ -136,4 +139,4 @@ write(join(DIST, 'library/index.html'), layout({
 }));
 
 console.log(`built dist/ (v/${VERSION}): ${handWritten} hand-written pages, ${indexes.pages.length} entity pages, ${indexes.sourcePages.length} source pages; `
-  + `${knowledge.claims.length} claims (${indexes.edges.length} published edges), ${warnings.length} warning(s)${withFixtures ? ' [with fictional fixtures]' : ''}`);
+  + `${knowledge.claims.length} claims (${indexes.edges.length} published edges), ${warnings.length} warning(s)${withFixtures ? ' [with fictional fixtures]' : ''}${withDrafts ? ' [WITH UNREVIEWED DRAFTS: local review only]' : ''}`);

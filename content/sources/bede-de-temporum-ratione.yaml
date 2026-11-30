@@ -1,0 +1,24 @@
+id: src:bede-de-temporum-ratione
+type: source
+kind: primaryText
+citation:
+  author: Bede
+  title: "De temporum ratione, ch. 15 (De mensibus Anglorum)"
+  editor: Charles W. Jones
+  publisher: "Corpus Christianorum Series Latina 123B, Turnhout: Brepols"
+  year: 1977
+  url: https://glaemscrafu.jrrvf.com/english/mensibus.html
+access: { licence: copyrighted, use: quoteShort, checked: 2026-11-30 }
+reliability:
+  tier: A
+  note: >-
+    The only witness to the Old English month names and to Modranecht: a
+    primary source, but Bede describes the customs of the "ancient" English,
+    not practices of his own day.
+written: { year: 725, approx: true, basis: "codecs.vanhamel.nl, 'De temporum ratione (Bede)', Date: c.725" }
+seen: true
+notes: >-
+  Read in an online transcription of Jones's text (macrons added by the
+  transcriber), not the printed volume. Check the quoted clauses against CCSL
+  123B, or Giles 1843 vol. 6 p. 178 (public domain, cited by Wikipedia), before
+  publishing. The 725 Latin is public domain; the edition's text is the editor's.

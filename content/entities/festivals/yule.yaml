@@ -1,0 +1,9 @@
+id: festival:yule
+type: festival
+names: { en: Yule, alt: [Midwinter, Winter Solstice] }
+wheelKey: yule
+summary: >-
+  The midwinter festival of the modern Wheel of the Year, kept at the winter
+  solstice. Its name is old; how the modern festival relates to older
+  midwinter feasts is set out claim by claim below.
+date: { rule: solarEvent, event: decemberSolstice, followsSeason: true }

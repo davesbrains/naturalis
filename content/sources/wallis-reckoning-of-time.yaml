@@ -1,0 +1,15 @@
+id: src:wallis-reckoning-of-time
+type: source
+kind: translation
+citation:
+  author: Bede
+  translator: Faith Wallis
+  title: "Bede: The Reckoning of Time"
+  publisher: Liverpool University Press
+  year: 1999
+access: { licence: copyrighted, use: referenceOnly, checked: 2026-11-30 }
+reliability: { tier: A, note: Standard scholarly English translation with commentary. }
+written: { year: 725, approx: true, basis: "codecs.vanhamel.nl, 'De temporum ratione (Bede)', Date: c.725" }
+seen: false
+citedIn: "Wikipedia, 'Mōdraniht' (read 2026-11-30), quoting Wallis 1999 p. 53"
+notes: Only the sentence quoted on Wikipedia has been seen. Check p. 53 in the book before publishing.

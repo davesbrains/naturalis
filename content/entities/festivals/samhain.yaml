@@ -1,0 +1,15 @@
+id: festival:samhain
+type: festival
+names: { en: Samhain, alt: [Samhuinn] }
+wheelKey: samhain
+summary: >-
+  The festival of the modern Wheel of the Year at the start of November,
+  kept by Druids as a festival of the dead. It shares its name with the Samain
+  of medieval Irish tales; what that festival was, and how much of it
+  survives, is set out claim by claim below.
+date:
+  rule: fixed
+  calendar: gregorian
+  month: 10
+  day: 31
+  southern: { rule: fixed, calendar: gregorian, month: 5, day: 1 }

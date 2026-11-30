@@ -1,0 +1,6 @@
+id: festival:jol
+type: festival
+wheelKey: yule
+names: { en: Jól, non: jól, alt: [Norse Yule] }
+tradition: tradition:norse-paganism
+summary: The midwinter feast of pre-Christian Scandinavia, as later Icelandic writers describe it.

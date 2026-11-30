@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 const BASE = process.env.BASE ?? 'http://localhost:5174/';
 const axe = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 const PAGES = ['', 'seasons/?date=2026-12-21&place=dublin', 'seasons/festivals/ember-night/?place=sydney',
-  'earth/plants/fictiva-exemplaris/', 'library/', 'library/fixture-folklore/', 'about/evidence/', 'about/credits/', 'heavens/?date=2026-12-21&place=dublin'];
+  'earth/plants/fictiva-exemplaris/', 'library/', 'library/fixture-folklore/', 'about/evidence/', 'about/credits/', 'heavens/?date=2026-12-21&place=dublin', 'seasons/festivals/yule/', 'seasons/festivals/jol/', 'seasons/festivals/samhain/'];
 const problems = [];
 const browser = await chromium.launch();
 for (const [width, height, colorScheme] of [[1300, 950, 'light'], [390, 844, 'dark']]) {
@@ -32,6 +32,12 @@ const page = await (await browser.newContext({ viewport: { width: 1300, height: 
 const check = (label, ok, detail = '') => { if (!ok) problems.push(`interaction: ${label} ${detail}`); };
 await page.goto(`${BASE}seasons/?date=2026-12-21&place=dublin`, { waitUntil: 'networkidle' });
 check('wheel lists the four solstices/equinoxes and four cross-quarters', (await page.$$eval('#wheel-events tbody tr', (r) => r.length)) >= 8);
+const wheelRows = () => page.textContent('#wheel-events tbody');
+check('the Wheel lists Yule and links it to its profile', /Yule/.test(await wheelRows()) && (await page.$$('#wheel-events a[href*="festivals/yule"]')).length === 1);
+check('a tradition\'s own festival stays off the Wheel by default', !/Ember Night/.test(await wheelRows()));
+await page.goto(`${BASE}seasons/?date=2026-12-21&place=dublin&tradition=tradition:valdor`, { waitUntil: 'networkidle' });
+check('choosing its tradition puts that festival on the Wheel', /Ember Night/.test(await wheelRows()));
+await page.goto(`${BASE}seasons/?date=2026-12-21&place=dublin`, { waitUntil: 'networkidle' });
 await page.locator('#wheel .event').first().focus();
 await page.keyboard.press('Enter');
 check('keyboard selects a wheel event', /Cross-quarter|equinox|solstice/.test(await page.textContent('#wheel-detail')));
@@ -80,6 +86,14 @@ check('theme switch does not reload the page', navigations.length === 0);
 await page.reload({ waitUntil: 'networkidle' });
 check('theme choice persists', (await page.getAttribute('html', 'data-theme')) === 'dark');
 await page.selectOption('#theme-select', 'system');
+// Without JavaScript (MVP A8): festival and entity pages still show content, connections and sources.
+{
+  const nojs = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await nojs.goto(`${BASE}seasons/festivals/yule/`);
+  check('without JS: the Yule profile shows its timeline heading and sources', /evidence timeline/.test(await nojs.textContent('main')) && /Sources/.test(await nojs.textContent('main')));
+  await nojs.goto(`${BASE}earth/plants/fictiva-exemplaris/`);
+  check('without JS: an entity page shows its claims and sources', (await nojs.$$('details.claim')).length > 0 && /Sources/.test(await nojs.textContent('main')));
+}
 await browser.close();
 console.log(problems.length ? problems.join('\n') : 'All browser checks passed.');
 process.exit(problems.length ? 1 : 0);

@@ -134,6 +134,31 @@ export function validateKnowledge({ entities, claims, sources }) {
  * Build the browsing and graph indexes from validated knowledge.
  * `publishedOnly` (default true) leaves out claims that are not published.
  */
+/** Entity types gathered into a festival profile when a claim links them to the festival. */
+const PROFILE_LINK_TYPES = new Set(['custom', 'plant', 'recipe', 'symbol']);
+/** Source kinds that describe present-day practice. */
+const MODERN_KINDS = new Set(['practitionerLiterature', 'popular']);
+
+/**
+ * When a claim's evidence was written: the earliest supporting evidence, using
+ * the evidence's own `written` year, else the source's `written.year`, else
+ * the year the source was checked (modern pages describe the present).
+ */
+export function recordedDate(claim, sourceById) {
+  let best = null;
+  for (const ev of claim.evidence.filter((x) => x.supports)) {
+    const s = sourceById.get(ev.source);
+    // A page about practice today describes the present (dated by when it was checked);
+    // an older work with no known writing date stays undated rather than looking modern.
+    const current = !ev.written && !s?.written && (MODERN_KINDS.has(s?.kind) || VOCAB.evidenceClasses[claim.evidenceClass]?.family === 'modern');
+    const year = ev.written ?? s?.written?.year ?? (current && s?.access?.checked ? Number(String(s.access.checked).slice(0, 4)) : null);
+    if (year === null || Number.isNaN(year)) continue;
+    const cand = { year, approx: ev.written ? false : Boolean(s?.written?.approx), current };
+    if (!best || cand.year < best.year) best = cand;
+  }
+  return best ?? { year: null, approx: false, current: false };
+}
+
 export function buildIndexes({ entities, claims, sources }, { publishedOnly = true } = {}) {
   const live = claims.filter((c) => !publishedOnly || c.status === 'published');
   const entityById = new Map(entities.map((e) => [e.id, e]));
@@ -147,6 +172,22 @@ export function buildIndexes({ entities, claims, sources }, { publishedOnly = tr
   for (const e of entities) (byType[e.type] ??= []).push({ id: e.id, label: label(e.id) });
   for (const list of Object.values(byType)) list.sort((a, b) => a.label.localeCompare(b.label));
 
+  const sourceById = new Map(sources.map((s) => [s.id, s]));
+  const claimView = (c, perspective) => {
+    const { _file: f, ...rest } = c;
+    return {
+      ...rest, direction: c.subject === perspective ? 'out' : 'in',
+      subjectLabel: label(c.subject),
+      family: VOCAB.evidenceClasses[c.evidenceClass]?.family ?? null,
+      recorded: recordedDate(c, sourceById),
+      contextLabels: { traditions: (c.context?.traditions ?? []).map(label), regions: (c.context?.regions ?? []).map(label) },
+      // Other readings, with their subject so the card can link to the page that shows them (only those shown).
+      alternativeLinks: (c.alternatives ?? []).map((id) => live.find((x) => x.id === id)).filter(Boolean)
+        .map((x) => ({ id: x.id, subject: x.subject, statement: x.statement })),
+      otherId: c.subject === perspective ? c.object : c.subject,
+      otherLabel: c.subject === perspective ? (c.objectIsLiteral ? c.object : label(c.object)) : label(c.subject),
+    };
+  };
   const pages = entities.map((e) => {
     const { _file, ...entity } = e;
     const outgoing = live.filter((c) => c.subject === e.id);
@@ -155,15 +196,39 @@ export function buildIndexes({ entities, claims, sources }, { publishedOnly = tr
     if (e.safety?.source) cited.add(e.safety.source);
     return {
       entity: { ...entity, label: label(e.id) },
-      claims: [...outgoing, ...incoming].map(({ _file: f, ...c }) => ({
-        ...c, direction: c.subject === e.id ? 'out' : 'in',
-        contextLabels: { traditions: (c.context?.traditions ?? []).map(label), regions: (c.context?.regions ?? []).map(label) },
-        otherId: c.subject === e.id ? c.object : c.subject,
-        otherLabel: c.subject === e.id ? (c.objectIsLiteral ? c.object : label(c.object)) : label(c.subject),
-      })),
+      claims: [...outgoing, ...incoming].map((c) => claimView(c, e.id)),
+      profile: festivalProfile(e),
       sources: sources.filter((s) => cited.has(s.id)).map(({ _file: f, ...s }) => s),
     };
   });
+  /**
+   * A Wheel festival's profile (docs/14 item 3): the hub is `festival:<wheelKey>`;
+   * its season group is every festival sharing that wheelKey (grouped by season,
+   * not by descent), plus customs, plants, recipes and symbols one claim away.
+   */
+  function festivalProfile(e) {
+    if (e.type !== 'festival' || !e.wheelKey) return null;
+    const hubId = `festival:${e.wheelKey}`;
+    const group = entities.filter((x) => x.type === 'festival' && x.wheelKey === e.wheelKey);
+    if (e.id !== hubId) return entityById.has(hubId) ? { hub: { id: hubId, label: label(hubId) } } : null;
+    const members = new Set(group.map((x) => x.id));
+    const linked = new Set(members);
+    for (const c of live) {
+      if (c.objectIsLiteral) continue;
+      const pair = [[c.subject, c.object], [c.object, c.subject]];
+      for (const [a, b] of pair) if (members.has(a) && PROFILE_LINK_TYPES.has(entityById.get(b)?.type)) linked.add(b);
+    }
+    const claims = live.filter((c) => linked.has(c.subject) || (!c.objectIsLiteral && linked.has(c.object)))
+      .map((c) => claimView(c, c.subject));
+    claims.sort((a, b) => (a.recorded.year ?? 9999) - (b.recorded.year ?? 9999) || a.id.localeCompare(b.id));
+    const cited = new Set(claims.flatMap((c) => c.evidence.map((ev) => ev.source)));
+    return {
+      claims,
+      group: group.filter((x) => x.id !== hubId).map((x) => ({ id: x.id, label: label(x.id), summary: x.summary ?? '', tradition: x.tradition ? label(x.tradition) : null })),
+      sources: sources.filter((s) => cited.has(s.id)).map(({ _file: f, ...s }) => s),
+    };
+  }
+
   const sourcePages = sources.map(({ _file, ...s }) => ({
     source: s,
     supports: live.filter((c) => c.evidence.some((ev) => ev.source === s.id)).map((c) => ({ id: c.id, statement: c.statement, subject: c.subject, subjectLabel: label(c.subject) })),

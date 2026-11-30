@@ -1,0 +1,27 @@
+id: src:laing-heimskringla
+type: source
+kind: translation
+citation:
+  author: Snorri Sturluson
+  translator: Samuel Laing
+  title: "The Heimskringla; or, Chronicle of the Kings of Norway, vol. I — Saga of Hakon the Good"
+  year: 1844
+  url: "https://en.wikisource.org/wiki/The_Heimskringla;_or,_Chronicle_of_the_Kings_of_Norway/Volume_1/Saga_4"
+access: { licence: publicDomain, use: reproduce, checked: 2026-11-30 }
+reliability:
+  tier: A
+  note: >-
+    A primary text, but usually dated c. 1230, while Laing's note 1 gives
+    Hákon's reign as about 937–961: good evidence of what 13th-century
+    Icelanders believed, weaker for the 10th century. Laing's footnotes are
+    his own 1844 comments.
+written:
+  year: 1230
+  approx: true
+  basis: "Wikipedia, 'Heimskringla' (lead): 'some scholars assume it is written by … Snorri Sturluson … c. 1230'; no manuscript names the author"
+seen: true
+notes: >-
+  Wikisource page headed "Volume I (1844) … translated by Samuel Laing", from a
+  scanned edition. Wikisource's Heimskringla index page says its Hakon text is
+  based on the Norroena Society 1907 edition: confirm against the 1844 scan.
+  Publisher not yet recorded: read it from the scan's title page.

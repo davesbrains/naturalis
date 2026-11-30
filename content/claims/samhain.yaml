@@ -1,0 +1,235 @@
+# Samhain (Phase 2). AI-assisted drafts for the owner's review; each drafted
+# only from a passage read on 2026-11-30, with its locator.
+
+# ── Medieval Ireland: Echtra Nerai (tale undated in the pages read) ──────
+- id: claim:samain-night-of-demons
+  subject: festival:samain-medieval-ireland
+  predicate: interpretedAs
+  object: "a night of great darkness when demons appear"
+  objectIsLiteral: true
+  context: { traditions: [tradition:medieval-irish-literature], regions: [place:ireland] }
+  statement: >-
+    In the Irish tale "The Adventures of Nera", Samain night is one of great
+    darkness and horror, on which demons always appear.
+  evidenceClass: primaryHistorical
+  confidence: moderate
+  confidenceNote: A literary tale, not a record of practice; its date of composition is not established in the sources read.
+  evidence:
+    - source: src:meyer-adventures-of-nera
+      locator: "§2, pp. 215–216"
+      quote: "Great was the darkness of that night and its horror, and démons would appear on that night always."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:samain-fairy-mounds-open
+  subject: festival:samain-medieval-ireland
+  predicate: interpretedAs
+  object: "the time when the fairy mounds (síd) are opened"
+  objectIsLiteral: true
+  context: { traditions: [tradition:medieval-irish-literature], regions: [place:ireland] }
+  statement: >-
+    The same tale says that the fairy mounds of Ireland are always opened
+    about Samain, and sets its story on Samain night.
+  evidenceClass: primaryHistorical
+  confidence: moderate
+  confidenceNote: As above; a tale's world, not necessarily anyone's belief or practice.
+  evidence:
+    - source: src:meyer-adventures-of-nera
+      locator: "§14, p. 224"
+      quote: "for the fairy-mounds of Erinn are always opened about Halloween"
+      supports: true
+      note: OCR reads "ahvavs" for "always"; Meyer renders samain as "Halloween".
+    - source: src:meyer-adventures-of-nera
+      locator: "§1, p. 215"
+      quote: "One Halloween Ailill and Medb were in Rath Cruachan with their whole household."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ── Scotland, 1786: Burns's notes to "Halloween" ─────────────────────────
+- id: claim:halloween-spirits-abroad
+  subject: festival:halloween-scotland
+  predicate: interpretedAs
+  object: "a night when witches, devils and other spirits are abroad"
+  objectIsLiteral: true
+  context:
+    traditions: [tradition:scottish-folk]
+    regions: [place:scotland]
+  statement: >-
+    Burns noted that Halloween was thought to be a night when witches, devils
+    and other mischief-making beings are abroad, and a night of charms and
+    spells "big with prophecy" for the peasantry of the west of Scotland.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:burns-kilmarnock-1786
+      locator: "p. 101, note to the title"
+      quote: "Is thought to be a night when Witches, Devils, and other mischief-making beings, are all abroad"
+      supports: true
+    - source: src:burns-kilmarnock-1786
+      locator: "p. 100, headnote"
+      quote: "so big with Prophecy to the Peasantry in the West of Scotland"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:kail-stocks-at-halloween
+  subject: custom:pulling-kail-stocks
+  predicate: occursDuring
+  object: festival:halloween-scotland
+  context: { traditions: [tradition:scottish-folk], regions: [place:scotland] }
+  statement: >-
+    The first Halloween ceremony, Burns wrote, was to go out hand in hand with
+    eyes shut and pull a kail plant, whose size and shape foretold a future
+    spouse.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:burns-kilmarnock-1786
+      locator: "st. IV note, p. 103"
+      quote: "The first ceremony of Halloween, is, pulling each a Stock, or plant of kail."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:burning-nuts-at-halloween
+  subject: custom:burning-nuts
+  predicate: occursDuring
+  object: festival:halloween-scotland
+  context: { traditions: [tradition:scottish-folk], regions: [place:scotland] }
+  statement: >-
+    A lad and a lass were named to two nuts laid in the fire; whether they
+    burned quietly together or started apart foretold the courtship.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:burns-kilmarnock-1786
+      locator: "st. VII note, p. 105"
+      quote: "Burning the nuts is a favourite charm."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:apple-at-the-mirror-at-halloween
+  subject: custom:apple-at-the-mirror
+  predicate: occursDuring
+  object: festival:halloween-scotland
+  context: { traditions: [tradition:scottish-folk], regions: [place:scotland] }
+  statement: >-
+    Eating an apple alone before a looking-glass by candlelight was said to
+    show the face of a future spouse, peeping over one's shoulder.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:burns-kilmarnock-1786
+      locator: "st. XIII note, p. 109"
+      quote: "Take a candle, and go, alone, to a looking glass: eat an apple before it,"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:hemp-seed-at-halloween
+  subject: custom:sowing-hemp-seed
+  predicate: occursDuring
+  object: festival:halloween-scotland
+  context: { traditions: [tradition:scottish-folk], regions: [place:scotland] }
+  statement: >-
+    Sowing a handful of hemp seed in secret, with a rhyme, was said to raise
+    the appearance of a future spouse behind one's left shoulder.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:burns-kilmarnock-1786
+      locator: "st. XVI note, p. 110"
+      quote: "Steal out, unperceived, and sow a handful of hemp seed;"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ── Modern practice ──────────────────────────────────────────────────────
+- id: claim:obod-samhain-festival-of-the-dead
+  subject: festival:samhain
+  predicate: keptBy
+  object: tradition:druidry-obod
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    OBOD Druids keep Samhain on or around 31 October in the northern
+    hemisphere and 1 May in the southern, as a festival of the dead and of
+    remembrance.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-samhain
+      locator: "section 'Samhain Festival'"
+      quote: "On or around the 31st October in the northern hemisphere, 1st May in the southern,"
+      supports: true
+    - source: src:obod-samhain
+      locator: "section 'Samhain Festival'"
+      quote: "Samhain is the festival of the dead, a festival of remembrance"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:obod-samhain-celtic-new-year
+  subject: festival:samhain
+  predicate: interpretedAs
+  object: "the traditional Celtic New Year"
+  objectIsLiteral: true
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    An essay on OBOD's Samhain page calls Samhain, the first of November, the
+    traditional Celtic New Year.
+  evidenceClass: historicalReconstruction
+  confidence: low
+  confidenceNote: >-
+    A practitioner's essay that gives no source. A widely repeated idea; a
+    scholarly source for and against is needed before this is more than a
+    modern reading.
+  evidence:
+    - source: src:obod-samhain
+      locator: "essay 'Deeper into Samhain / Samhuinn'"
+      quote: "Samhain, or Samhuinn, (the first of November), which is also the traditional Celtic New Year"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:wicca-keeps-samhain
+  subject: festival:samhain
+  predicate: keptBy
+  object: tradition:wicca
+  context: { traditions: [tradition:wicca] }
+  statement: >-
+    Wiccans keep Samhain as one of the four "quarter days" among the eight
+    festivals of the Wheel of the Year.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:openlearn-spiritual-revolution
+      locator: "section 3.2 'Wiccan life'"
+      quote: "and the four ‘quarter days’ (Imbolc, Beltane, Lugnasadh, and Samhain)."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:winter-nights-by-the-moon
+  subject: festival:winter-nights
+  predicate: keptBy
+  object: tradition:heathenry
+  context: { traditions: [tradition:heathenry] }
+  statement: >-
+    Heathens of The Troth keep Winter Nights in the autumn, reckoned from the
+    full Moon after the Harvest Moon rather than a fixed date; it is a
+    different festival from Samhain.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:troth-holidays
+      locator: "calendar table under 'Let's talk about the Heathen Calendar'"
+      quote: "Winter Nights | “Hunters Full Moon” which is the Full Moon after the Harvest Moon to the following New Moon"
+      supports: true
+  notes: >-
+    The same page says of its holidays that "We don't know for certain if any
+    of these were actual Pagan holidays."
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }

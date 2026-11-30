@@ -18,8 +18,15 @@ export function formatDate({ year, month, day }) {
   return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(Date.UTC(year, month - 1, day)));
 }
 
+/**
+ * Which festivals the Wheel draws: each season's hub festival (festival:<wheelKey>),
+ * festivals of a tradition chosen in the context, and festivals not grouped by season.
+ * Others of the same season are reached from the hub's page, so marks do not stack.
+ */
+export const onWheel = (f, traditions = []) => !f.wheelKey || f.id === `festival:${f.wheelKey}` || (f.tradition && traditions.includes(f.tradition));
+
 /** Events of Gregorian `year` at `place`, sorted by date. Festivals: [{id,label,date(rule),path}]. */
-export function yearEvents(year, { place, hemisphere }, festivals = []) {
+export function yearEvents(year, { place, hemisphere, traditions = [] }, festivals = []) {
   const tz = place.timeZone;
   const s = seasons(year);
   const q = crossQuarters(year);
@@ -32,7 +39,7 @@ export function yearEvents(year, { place, hemisphere }, festivals = []) {
       id: key, kind: 'cross', label: `Cross-quarter (Sun at ${lon}°)`, short: `${lon}°`, instant: q[key], date: localDate(q[key], tz),
       detail: `Astronomical midpoint between a solstice and an equinox: the Sun reaches ${lon}°. Festivals kept near this point usually use fixed calendar dates instead.`,
     })),
-    ...festivals.filter((f) => f.date).map((f) => {
+    ...festivals.filter((f) => f.date && onWheel(f, traditions)).map((f) => {
       const r = evaluateDateRule(f.date, year, { timeZone: tz, hemisphere });
       return { id: f.id, kind: 'festival', festivalKey: f.wheelKey, label: f.label, short: f.label, instant: r.instant, date: r.date, path: f.path, detail: `${r.method}${r.hemisphereNote ? `; ${r.hemisphereNote}` : ''}.` };
     }),

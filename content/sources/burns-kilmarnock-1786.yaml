@@ -1,0 +1,19 @@
+id: src:burns-kilmarnock-1786
+type: source
+kind: primaryText
+citation:
+  author: Robert Burns
+  title: "Poems, Chiefly in the Scottish Dialect: 'Halloween', with the author's notes"
+  publisher: "Kilmarnock: printed by John Wilson"
+  year: 1786
+  url: https://www.eighteenthcenturypoetry.org/works/cbu86-w0110.shtml
+access: { licence: publicDomain, use: reproduce, checked: 2026-11-30 }
+reliability:
+  tier: A
+  note: >-
+    Burns's own prose notes record the "Charms and Spells" of Halloween among
+    the peasantry of the west of Scotland in his day: a first-hand record of
+    custom, framed by a poem.
+written: { year: 1786, basis: "Edition statement on the Eighteenth-Century Poetry Archive page: Kilmarnock, 1786, pp. 100–117" }
+seen: true
+notes: Read in the Eighteenth-Century Poetry Archive text, which is "cautiously modernized" in typography and spelling; pages 100–117 of the 1786 edition.

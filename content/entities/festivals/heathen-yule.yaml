@@ -1,0 +1,7 @@
+id: festival:heathen-yule
+type: festival
+wheelKey: yule
+names: { en: Yule (Heathen) , alt: [Yuletide] }
+tradition: tradition:heathenry
+summary: Yule as kept in modern Heathenry, a festival of several days around midwinter.
+date: { rule: solarEvent, event: decemberSolstice }

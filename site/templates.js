@@ -102,13 +102,15 @@ export function confidenceMark(confidence) {
 const formatPeriod = (p) => (p ? `${p.from ?? '…'}–${p.to ?? 'present'}` : '');
 
 /** One claim, as a disclosure card: badge, statement, then context, sources and alternatives. */
-export function claimCard(c, { vocab, root, sourceById }) {
+export function claimCard(c, { vocab, root, sourceById, showSubject = false }) {
   const otherLink = c.objectIsLiteral && c.direction === 'out'
     ? esc(c.otherLabel)
     : `<a href="${root}${entityPath(c.otherId)}">${esc(c.otherLabel)}</a>`;
   const predicate = vocab.predicates[c.predicate] ?? c.predicate;
   // The summary is plain text (no links inside a disclosure control); the link to the other entity is in the body.
-  const relation = c.direction === 'out' ? `${esc(predicate)} ${esc(c.otherLabel)}` : `${esc(c.otherLabel)} ${esc(predicate)} this`;
+  const relation = showSubject
+    ? `<b>${esc(c.subjectLabel)}</b> ${esc(predicate)} ${esc(c.otherLabel)}`
+    : c.direction === 'out' ? `${esc(predicate)} ${esc(c.otherLabel)}` : `${esc(c.otherLabel)} ${esc(predicate)} this`;
   const evidence = c.evidence.map((ev) => {
     const s = sourceById.get(ev.source);
     const title = s ? s.citation.title : ev.source;
@@ -120,15 +122,15 @@ export function claimCard(c, { vocab, root, sourceById }) {
     c.context?.period ? `Period: ${esc(formatPeriod(c.context.period))}` : '',
   ].filter(Boolean).join(' · ');
   return `<details class="claim" id="${esc(c.id.replace(':', '-'))}">
-  <summary>${badge(c.evidenceClass, vocab)} <span class="relation">${relation}</span></summary>
+  <summary>${badge(c.evidenceClass, vocab)} <span class="relation">${relation}</span>${c.status && c.status !== 'published' ? ' <span class="draft-mark">Draft, not reviewed</span>' : ''}</summary>
   <div class="claim-body">
     <p>${esc(c.statement)}</p>
-    <p class="muted">Connects to ${otherLink}</p>
+    ${c.objectIsLiteral && c.direction === 'out' ? '' : `<p class="muted">Connects to ${otherLink}</p>`}
     ${ctx ? `<p class="muted">${ctx}</p>` : ''}
     <p>${confidenceMark(c.confidence)}${c.confidenceNote ? ` <span class="muted">${esc(c.confidenceNote)}</span>` : ''}</p>
     <ul class="evidence">${evidence}</ul>
     ${c.notes ? `<p class="muted">${esc(c.notes)}</p>` : ''}
-    ${c.alternatives?.length ? `<p class="muted">Other readings: ${c.alternatives.map((a) => `<a href="#${esc(a.replace(':', '-'))}">${esc(a)}</a>`).join(', ')}</p>` : ''}
+    ${c.alternativeLinks?.length ? `<div class="muted">Other readings:<ul>${c.alternativeLinks.map((a) => `<li><a href="${root}${entityPath(a.subject)}#${esc(a.id.replace(':', '-'))}">${esc(a.statement)}</a></li>`).join('')}</ul></div>` : ''}
   </div>
 </details>`;
 }
@@ -136,6 +138,7 @@ export function claimCard(c, { vocab, root, sourceById }) {
 /** The shared entity page skeleton (docs/07 §2). */
 export function entityPage(page, { vocab, root, sourceById }) {
   const e = page.entity;
+  if (page.profile?.claims) return festivalProfilePage(page, { vocab, root, sourceById });
   const groups = new Map();
   for (const c of page.claims) {
     const key = vocab.predicates[c.predicate] ?? c.predicate;
@@ -152,9 +155,95 @@ export function entityPage(page, { vocab, root, sourceById }) {
   <header class="entity-header"><p class="kicker">${esc(e.type)}</p><h1>${esc(e.label)}</h1>${sci}</header>
   ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : ''}
   ${safety}
-  <section class="in-context" data-entity="${esc(e.id)}" ${e.date ? `data-date-rule="${esc(JSON.stringify(e.date))}"` : ''}><h2>In context</h2><p class="muted">Set the date and place above to see this ${esc(e.type)} in context.</p></section>
+  ${page.profile?.hub ? `<p class="season-link">One of the festivals of the same season gathered on the <a href="${root}${entityPath(page.profile.hub.id)}">${esc(page.profile.hub.label)}</a> page, with its evidence timeline.</p>` : ''}
+  <section class="in-context" data-entity="${esc(e.id)}" ${e.date ? `data-date-rule="${esc(JSON.stringify(e.date))}"` : ''}><h2>In context</h2><p class="muted">${e.date ? `Set the date and place above to see this ${esc(e.type)} in context.` : `No calendar date is given here: the sources do not fix one. See the claims below.`}</p></section>
   <section class="connections"><h2>Connections</h2>${connections || '<p class="muted">No published connections yet.</p>'}</section>
   <section class="sources"><h2>Sources</h2>${sources ? `<ul>${sources}</ul>` : '<p class="muted">None yet.</p>'}</section>
+</article>`,
+    scripts: e.date ? ['js/in-context.js'] : [],
+  };
+}
+
+/** Sections of a festival profile, by evidence family (docs/05): what a reader asks first is "how old is this?". */
+const PROFILE_SECTIONS = [
+  { id: 'record', title: 'In the historical record', families: ['attested'], intro: 'What texts and objects from the past actually say.' },
+  { id: 'folklore', title: 'Recorded folklore', families: ['folklore'], intro: 'Customs and beliefs written down by collectors and observers.' },
+  { id: 'debates', title: 'Interpretations and debates', families: ['interpretation', 'disputed'], intro: 'What scholars, translators and modern groups have made of the record, including where they disagree.' },
+  { id: 'modern', title: 'Modern practice', families: ['modern', 'popular'], intro: 'How the festival is kept today, as its practitioners describe it.' },
+  { id: 'sky', title: 'The sky', families: ['science'], intro: 'Computed and measured.' },
+];
+
+const yearLabel = (r) => (r.year === null ? 'undated' : r.current ? `today (${r.year})` : `${r.approx ? 'c. ' : ''}${r.year}`);
+
+/**
+ * The evidence timeline: one row per claim, at the year its evidence was
+ * written (a mark in the claim's evidence colour), with a bar for any earlier
+ * time it describes. Plain HTML, ordered by date, readable without the track.
+ */
+export function evidenceTimeline(claims, vocab) {
+  const dated = claims.filter((c) => c.recorded.year !== null);
+  if (!dated.length) return '';
+  const now = Math.max(...dated.map((c) => c.recorded.year));
+  const earliest = Math.min(...dated.map((c) => Math.min(c.recorded.year, c.context?.period?.from ?? Infinity, (c.context?.period?.to ?? Infinity) - 150)));
+  const start = Math.floor((earliest - 50) / 100) * 100;
+  const end = Math.ceil((now + 10) / 10) * 10;
+  const x = (year) => (((year - start) / (end - start)) * 100).toFixed(2);
+  const ticks = [];
+  const step = end - start > 1000 ? 200 : 100;
+  let n = 0;
+  for (let y = Math.ceil(start / step) * step; y <= end; y += step, n += 1) ticks.push(`<span class="tl-tick${n % 2 ? ' tl-tick-minor' : ''}" style="left:${x(y)}%">${y}</span>`);
+  const rows = dated.map((c) => {
+    const p = c.context?.period;
+    let describes = '';
+    let describesText = '';
+    if (p?.from !== undefined && p?.to !== undefined && p.to < c.recorded.year) {
+      describes = `<span class="tl-describes" style="left:${x(p.from)}%;width:${Math.max(0.6, x(p.to) - x(p.from))}%"></span>`;
+      describesText = `describes ${p.from}–${p.to}`;
+    } else if (p?.to !== undefined && p.from === undefined && p.to <= c.recorded.year) {
+      const from = Math.max(start, p.to - 150);
+      describes = `<span class="tl-describes tl-open" style="left:${x(from)}%;width:${x(p.to) - x(from)}%"></span>`;
+      describesText = p.to === c.recorded.year ? 'describes an earlier time' : `describes a time before ${p.to}`;
+    }
+    const family = c.family ?? 'disputed';
+    return `<li class="tl-row">
+  <span class="tl-year">${esc(yearLabel(c.recorded))}</span>
+  <span class="tl-track" aria-hidden="true">${describes}<span class="tl-mark badge-${esc(family)}" style="left:${x(c.recorded.year)}%"><span class="badge-mark"></span></span></span>
+  <span class="tl-text"><a href="#${esc(c.id.replace(':', '-'))}">${esc(c.statement)}</a><span class="tl-meta">${badge(c.evidenceClass, vocab)}${describesText ? ` <span class="muted">${esc(describesText)}</span>` : ''}</span></span>
+</li>`;
+  }).join('\n');
+  return `<div class="evidence-timeline">
+  <div class="tl-axis" aria-hidden="true"><span class="tl-year"></span><span class="tl-track">${ticks.join('')}</span><span class="tl-text"></span></div>
+  <ol>${rows}</ol>
+</div>`;
+}
+
+/** A Wheel festival's profile page: summary, date, evidence timeline, evidence by family, the season group, sources. */
+export function festivalProfilePage(page, { vocab, root, sourceById }) {
+  const e = page.entity;
+  const { claims, group, sources } = page.profile;
+  const old = claims.filter((c) => c.recorded.year !== null && !c.recorded.current);
+  const modern = claims.filter((c) => c.recorded.current);
+  const undated = claims.filter((c) => c.recorded.year === null);
+  const sections = PROFILE_SECTIONS.map((s) => {
+    const list = claims.filter((c) => s.families.includes(c.family));
+    if (!list.length) return '';
+    return `<section class="profile-section" id="${s.id}"><h2>${esc(s.title)}</h2><p class="muted">${esc(s.intro)}</p>${list.map((c) => claimCard(c, { vocab, root, sourceById, showSubject: true })).join('\n')}</section>`;
+  }).join('\n');
+  const groupList = group.map((g) => `<li><a href="${root}${entityPath(g.id)}">${esc(g.label)}</a>${g.tradition ? ` <span class="muted">(${esc(g.tradition)})</span>` : ''}${g.summary ? `: ${esc(g.summary)}` : ''}</li>`).join('');
+  const sourceList = sources.map((s) => `<li><a href="${root}${entityPath(s.id)}">${esc(s.citation.title)}</a>${s.citation.author ? `, ${esc(s.citation.author)}` : ''}${s.written ? ` (written ${s.written.approx ? 'c. ' : ''}${s.written.year})` : ''}</li>`).join('');
+  return {
+    title: e.label,
+    body: `<article class="entity entity-festival festival-profile${e.wheelKey ? ` festival-${esc(e.wheelKey)}` : ''}">
+  <header class="entity-header"><p class="kicker">Festival of the Wheel</p><h1>${esc(e.label)}</h1></header>
+  ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : ''}
+  <section class="in-context" data-entity="${esc(e.id)}" ${e.date ? `data-date-rule="${esc(JSON.stringify(e.date))}"` : ''}><h2>In context</h2><p class="muted">Set the date and place above to see this festival in context.</p></section>
+  <section class="profile-timeline" id="timeline"><h2>Old and new: the evidence timeline</h2>
+    <p>Each line is one piece of evidence, placed at the year its source was written. Where it describes an earlier time, a pale bar shows how far back. ${old.length} come from older writings; ${modern.length} describe practice today.${undated.length ? ` ${undated.length} more cannot yet be dated and appear only in the sections below.` : ''}</p>
+    ${evidenceTimeline(claims, vocab)}
+  </section>
+  ${sections || '<p class="muted">No published evidence yet.</p>'}
+  ${groupList ? `<section class="profile-group" id="across-traditions"><h2>The same season, across traditions</h2><p class="muted">These festivals are gathered here because they fall at the same season, not because one descends from another; any link between them is a claim above, with its evidence.</p><ul>${groupList}</ul></section>` : ''}
+  <section class="sources"><h2>Sources</h2>${sourceList ? `<ul>${sourceList}</ul>` : '<p class="muted">None yet.</p>'}</section>
 </article>`,
     scripts: e.date ? ['js/in-context.js'] : [],
   };

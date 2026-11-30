@@ -1,0 +1,23 @@
+id: src:meyer-adventures-of-nera
+type: source
+kind: translation
+citation:
+  author: "Anonymous (Old Irish tale, Echtra Nerai)"
+  translator: Kuno Meyer
+  title: "The Adventures of Nera"
+  publisher: "Revue Celtique, tome X, pp. 212 ff. (Paris: Émile Bouillon)"
+  year: 1889
+  url: https://archive.org/stream/revueceltique10pari/revueceltique10pari_djvu.txt
+access: { licence: publicDomain, use: reproduce, checked: 2026-11-30 }
+reliability:
+  tier: A
+  note: >-
+    Edition and translation of a medieval Irish tale by a leading Celticist.
+    A literary tale, not a description of practice; when it was composed is
+    not stated in the pages read.
+seen: true
+notes: >-
+  Read in archive.org OCR (errors such as "corne", "ahvavs"); page numbers
+  approximate; check against the printed page. Meyer edits it from MSS
+  H. 2. 16 (col. 658–662) and Egerton 1782 (fo. 71), which "go back to one
+  archetypus". Meyer translates Irish samain as "Halloween".
