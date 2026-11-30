@@ -15,7 +15,7 @@ to the relevant ADR with the date.
 | Q6 | Claims as first-class entities with separate evidence class and confidence | **Approved 2026-11-30** | [ADR-0006](adr/ADR-0006-claims-first-class.md) |
 | Q7 | Asset licensing policy (no NC/ND; CC BY-SA case by case) | Yes | [ADR-0007](adr/ADR-0007-asset-licensing.md) |
 | Q8 | MVP scope ("The Wheel, honestly told": 8 festivals, 12 plants, sky) | Yes | [14](14-mvp-definition.md) |
-| Q9 | Code license for Naturalis (e.g. MIT/Apache for code, CC BY for original text), consistent with keeping commercial options open | Decide before first public commit | — |
+| Q9 | Code license for Naturalis | **Approved 2026-11-30:** all rights reserved for code and original content, no license file; can be loosened later (MIT/Apache, CC BY) but not tightened | — |
 | Q10 | Create the GitHub repository `davesbrains/naturalis` and deploy to GitHub Pages | **Approved 2026-11-30:** public repository; Pages enabled once Phase 1 has a site | — |
 
 ## Open questions (not blocking Phase 1)

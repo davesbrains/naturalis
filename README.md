@@ -13,7 +13,10 @@ festivals, plants and myth, with the evidence for every connection in
 view.
 
 **Status:** Phase 0, discovery and architecture. No application code
-yet. Nothing here is published or deployed.
+yet; the site is not deployed.
+
+**License:** © the author, all rights reserved (code and content). The
+repository is public for reading; no reuse license is granted yet.
 
 ## Documents
 
@@ -56,5 +59,5 @@ Phase 1 starts when these are approved (details in
 - [x] Q6 Claims as first-class entities — **approved 2026-11-30** ([ADR-0006](docs/adr/ADR-0006-claims-first-class.md))
 - [ ] Q7 Asset licensing policy ([ADR-0007](docs/adr/ADR-0007-asset-licensing.md))
 - [ ] Q8 MVP scope ([14](docs/14-mvp-definition.md))
-- [ ] Q9 Naturalis's own code and content licenses
+- [x] Q9 Code and original content: **all rights reserved for now** (no license file); revisit before inviting reuse — **approved 2026-11-30**
 - [x] Q10 Create the GitHub repository (public) and Pages deployment — **approved 2026-11-30**; repository created, Pages enabled when Phase 1 has a site

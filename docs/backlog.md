@@ -8,7 +8,7 @@ is approved.
 
 | # | Item | Design |
 |---|---|---|
-| 1 | Repository setup: package.json, Node version, lint/format, LICENSE (after Q9), CI skeleton | [06](06-technical-architecture.md) |
+| 1 | Repository setup: package.json (`"license": "UNLICENSED"`, all rights reserved per Q9), Node version, lint/format, CI skeleton | [06](06-technical-architecture.md) |
 | 2 | Copy the needed Calendrica modules once (Wheel rules, Sirius, star-wheel/planisphere geometry, planets, star catalog script) with provenance notes and their tests; rewire to astronomy-engine | [ADR-0002](adr/ADR-0002-copy-once-then-own.md) |
 | 3 | `engine/sky` facade on astronomy-engine; oracle tests (equinoxes, solstices, phases, rise/set) | [ADR-0003](adr/ADR-0003-astronomy-engine.md) |
 | 4 | `engine/calendar` facade (Gregorian/Julian, festival date rules, hemisphere) | [03](03-domain-model.md) §5 |
