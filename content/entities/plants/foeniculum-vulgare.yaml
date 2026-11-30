@@ -1,0 +1,19 @@
+id: plant:foeniculum-vulgare
+type: plant
+names:
+  scientific: "Foeniculum vulgare Mill."
+  common: { en: ["fennel"] }
+taxonomy: { family: Apiaceae, rank: species, source: src:gbif-backbone }
+externalIds: { gbif: "3034922" }
+season:
+  flowering:
+    text: "Fl. rather late in summer, and autumn."
+    periods:
+      - { season: summer, part: late }
+      - { season: autumn }
+    region: Britain
+    distribution: "Occurs in many parts of Britain"
+    source: src:bentham-hooker-1887
+    locator: "p. 192"
+notes: >-
+  Bentham gives the authority as Gaertn.; GBIF gives Mill.

@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 const BASE = process.env.BASE ?? 'http://localhost:5174/';
 const axe = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 const PAGES = ['', 'seasons/?date=2026-12-21&place=dublin', 'seasons/festivals/ember-night/?place=sydney',
-  'earth/plants/fictiva-exemplaris/', 'library/', 'library/fixture-folklore/', 'about/evidence/', 'about/credits/', 'heavens/?date=2026-12-21&place=dublin', 'seasons/festivals/yule/', 'seasons/festivals/jol/', 'seasons/festivals/samhain/', 'seasons/festivals/imbolc/', 'seasons/festivals/beltane/', 'seasons/festivals/lughnasadh/', 'seasons/festivals/litha/', 'seasons/festivals/ostara/', 'seasons/festivals/mabon/'];
+  'earth/plants/fictiva-exemplaris/', 'library/', 'library/fixture-folklore/', 'about/evidence/', 'about/credits/', 'heavens/?date=2026-12-21&place=dublin', 'seasons/festivals/yule/', 'seasons/festivals/jol/', 'seasons/festivals/samhain/', 'seasons/festivals/imbolc/', 'seasons/festivals/beltane/', 'seasons/festivals/lughnasadh/', 'seasons/festivals/litha/', 'seasons/festivals/ostara/', 'seasons/festivals/mabon/', 'earth/plants/taxus-baccata/', 'earth/plants/ilex-aquifolium/'];
 const problems = [];
 const browser = await chromium.launch();
 for (const [width, height, colorScheme] of [[1300, 950, 'light'], [390, 844, 'dark']]) {
@@ -86,6 +86,11 @@ check('theme switch does not reload the page', navigations.length === 0);
 await page.reload({ waitUntil: 'networkidle' });
 check('theme choice persists', (await page.getAttribute('html', 'data-theme')) === 'dark');
 await page.selectOption('#theme-select', 'system');
+// Plant pages: essentials with a sourced flowering season, and a safety box either way.
+await page.goto(`${BASE}earth/plants/taxus-baccata/`, { waitUntil: 'networkidle' });
+check('a plant page shows its accepted name, flowering source and safety', /Taxus baccata L\./.test(await page.textContent('.plant-essentials')) && /Fl\. spring/.test(await page.textContent('.flowering')) && /toxic if eaten/.test(await page.textContent('.safety')));
+await page.goto(`${BASE}earth/plants/ilex-aquifolium/`, { waitUntil: 'networkidle' });
+check('a plant without a safety source says so, not that it is safe', /No safety source has been recorded/.test(await page.textContent('.safety')));
 // Without JavaScript (MVP A8): festival and entity pages still show content, connections and sources.
 {
   const nojs = await (await browser.newContext({ javaScriptEnabled: false })).newPage();

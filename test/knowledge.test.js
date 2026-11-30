@@ -84,7 +84,7 @@ describe('indexes', () => {
   test('pages show only published claims, in both directions, with their sources', () => {
     const { pages, sourcePages, edges, byType, search } = buildIndexes(fresh());
     const plant = pages.find((p) => p.entity.id === 'plant:fictiva-exemplaris');
-    expect(plant.entity.label).toBe('emberleaf');
+    expect(plant.entity.label).toBe('Emberleaf'); // common names are capitalised for labels
     expect(plant.claims.map((c) => c.id)).toEqual(['claim:emberleaf-ember-boughs']); // the draft is left out
     expect(plant.sources.map((s) => s.id).sort()).toEqual(['src:fixture-flora', 'src:fixture-folklore']);
     expect(plant.claims[0].contextLabels.traditions).toEqual(['Valdor folk tradition']);
@@ -92,7 +92,7 @@ describe('indexes', () => {
     expect(custom.claims.map((c) => [c.id, c.direction])).toEqual([['claim:ember-boughs-at-ember-night', 'out'], ['claim:emberleaf-ember-boughs', 'in']]);
     expect(sourcePages.find((s) => s.source.id === 'src:fixture-folklore').supports).toHaveLength(2);
     expect(edges).toHaveLength(2);
-    expect(byType.plant).toEqual([{ id: 'plant:fictiva-exemplaris', label: 'emberleaf' }]);
+    expect(byType.plant).toEqual([{ id: 'plant:fictiva-exemplaris', label: 'Emberleaf' }]);
     expect(search.find((s) => s.id === 'plant:fictiva-exemplaris').terms).toContain('fictiva exemplaris');
   });
 });

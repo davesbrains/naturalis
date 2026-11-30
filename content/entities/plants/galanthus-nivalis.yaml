@@ -1,0 +1,21 @@
+id: plant:galanthus-nivalis
+type: plant
+names:
+  scientific: "Galanthus nivalis L."
+  common: { en: ["snowdrop"] }
+taxonomy: { family: Amaryllidaceae, rank: species, source: src:gbif-backbone }
+externalIds: { gbif: "2855356" }
+season:
+  flowering:
+    text: "Fl. early spring."
+    periods:
+      - { season: spring, part: early }
+    region: Britain
+    distribution: "In Britain, probably not indigenous, but long cultivated, and now naturalised"
+    source: src:bentham-rendle-1924
+    locator: "p. 470"
+safety:
+  statement: "Snowdrop is harmful if eaten (RHS category C)."
+  quote: "harmful if eaten"
+  category: "C"
+  source: src:rhs-harmful-plants

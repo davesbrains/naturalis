@@ -1,0 +1,21 @@
+id: plant:hedera-helix
+type: plant
+names:
+  scientific: "Hedera helix L."
+  common: { en: ["ivy"] }
+taxonomy: { family: Araliaceae, rank: species, source: src:gbif-backbone }
+externalIds: { gbif: "8351737" }
+season:
+  flowering:
+    text: "Fl. late in autumn."
+    periods:
+      - { season: autumn, part: late }
+    region: Britain
+    distribution: "Extends over the whole of Britain."
+    source: src:bentham-hooker-1887
+    locator: "p. 205"
+safety:
+  statement: "Ivy is harmful if eaten and can irritate the skin (RHS category C)."
+  quote: "harmful if eaten; skin irritant/allergen"
+  category: "C"
+  source: src:rhs-harmful-plants

@@ -1,0 +1,14 @@
+id: src:gbif-backbone
+type: source
+kind: dataset
+citation:
+  author: GBIF Secretariat
+  title: GBIF Backbone Taxonomy
+  publisher: Global Biodiversity Information Facility
+  year: 2023
+  url: https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
+  identifier: "dataset d7dddbf4-2cf0-4f39-9b2a-bb099caae36c"
+access: { licence: CC-BY, use: reproduce, checked: 2026-11-30 }
+reliability: { tier: A, note: "A standard taxonomic backbone; accepted names and authorities as matched through the GBIF species API on 2026-11-30." }
+seen: true
+notes: "Licence read from the dataset record (CC BY 4.0); dataset dated 2023-08-28."

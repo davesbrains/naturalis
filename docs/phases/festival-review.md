@@ -102,3 +102,28 @@ Litha follows the computed solstice.
 Not used: Grimm's Easter bonfires and Easter-morning beliefs (German folklore he
 links to the goddess by inference); Bede's Rhedmonath (March); Wikipedia's
 "Harvest Home" and other names (uncited there).
+
+## The twelve plants (`content/entities/plants/`, `content/claims/plants.yaml`, 15 claims)
+
+| Plant | Festival link (source) | Flowering (flora, page) | Safety |
+|---|---|---|---|
+| Mistletoe *Viscum album* | Christmas greenery (Herrick p. 129) | Bentham 7th ed. p. 212 | RHS C, harmful if eaten |
+| Holly *Ilex aquifolium* | Christmas greenery (Herrick pp. 104–105, 129) | Bentham 5th ed. p. 98 | not on RHS list: page says no source yet |
+| Ivy *Hedera helix* | Christmas greenery (Herrick p. 129) | Bentham 5th p. 205 | RHS C, harmful if eaten; skin irritant |
+| Box *Buxus sempervirens* | Candlemas to Easter (Herrick pp. 104–105) | Bentham 7th pp. 409–410 | none found |
+| Yew *Taxus baccata* | after Easter (Herrick) | Bentham 7th p. 432 | RHS B, toxic if eaten |
+| Birch *Betula* (genus) | Whitsuntide (Herrick); midsummer (Stow) | Bentham 7th p. 419 | none found |
+| Oak *Quercus* (genus) | after Whitsun (Herrick) | Bentham 7th pp. 421–422 | none found |
+| Fennel *Foeniculum vulgare* | midsummer (Stow) | Bentham 5th p. 192 | none found |
+| St John's wort *Hypericum perforatum* | midsummer (Stow) | Bentham 5th p. 80 | **none found: a medicines-interaction source (NHS/MHRA) is still needed** |
+| Orpine *Hylotelephium telephium* | midsummer (Stow) | Bentham 5th p. 161 | none found |
+| Hawthorn, May *Crataegus* (genus) | Beltane, May tree (OBOD; Bentham's English names) | Bentham 5th p. 148 | none found |
+| Snowdrop *Galanthus nivalis* | Imbolc (OBOD) | Bentham 7th p. 470 | RHS C, harmful if eaten |
+
+Accepted names from the GBIF Backbone Taxonomy (API match, 2026-11-30; CC BY 4.0).
+Identifications to confirm: Herrick's "birch", "oaken boughs" and Stow's "long fennel",
+"St John's wort" mapped to the genera/species above; Bentham's *Crataegus Oxyacantha*
+kept at genus. The ring draws Bentham's season words as meteorological seasons (a
+stated convention). Copyright of Rendle's 1924 revision to check (only short phrases
+are quoted). Rosemary and bay were left out: not British natives, so no flowering
+source yet, and "bays" needs an identification source.

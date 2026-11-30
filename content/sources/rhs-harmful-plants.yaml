@@ -1,0 +1,11 @@
+id: src:rhs-harmful-plants
+type: source
+kind: reference
+citation:
+  author: The Royal Horticultural Society (RHS Advice Team)
+  title: Potentially harmful garden plants
+  url: https://www.rhs.org.uk/prevention-protection/potentially-harmful-garden-plants
+access: { licence: copyrighted, use: quoteShort, checked: 2026-11-30 }
+reliability: { tier: B, note: "The RHS list mirrors the Horticultural Trades Association guidelines; categories A (most toxic) to C." }
+seen: true
+notes: "The page notes that serious poisoning by plants is very uncommon in the UK."

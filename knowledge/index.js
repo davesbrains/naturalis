@@ -93,6 +93,17 @@ export function validateKnowledge({ entities, claims, sources }) {
     if (e.type === 'plant' && !e.names?.scientific) err(e, 'a plant needs a scientific name');
     if (e.type === 'festival' && !e.date) warn(e, 'festival has no date rule');
     if (e.safety?.source && !sourceById.has(e.safety.source)) err(e, `safety source ${e.safety.source} does not exist`);
+    if (e.taxonomy?.source && !sourceById.has(e.taxonomy.source)) err(e, `taxonomy source ${e.taxonomy.source} does not exist`);
+    // Plant seasons (docs/04): the flora's words, its region, and season terms from a fixed list.
+    for (const [kind, s] of Object.entries(e.season ?? {})) {
+      if (!s.source || !sourceById.has(s.source)) err(e, `season.${kind} needs an existing source`);
+      if (!s.locator) err(e, `season.${kind} needs a locator`);
+      if (!s.region) err(e, `season.${kind} needs a region`);
+      for (const p of s.periods ?? []) {
+        if (!SEASON_TERMS.includes(p.season)) err(e, `season.${kind}: unknown season "${p.season}"`);
+        if (p.part && !['early', 'late'].includes(p.part)) err(e, `season.${kind}: unknown part "${p.part}"`);
+      }
+    }
     if (e.tradition && !entityIds.has(e.tradition)) err(e, `tradition ${e.tradition} does not exist`);
     if (e.period?.from !== undefined && e.period?.to !== undefined && e.period.from > e.period.to) err(e, 'period ends before it begins');
     // Duplicate detection: same scientific name, or same primary name within a type.
@@ -142,6 +153,9 @@ export function validateKnowledge({ entities, claims, sources }) {
  * `publishedOnly` (default true) leaves out claims that are not published.
  */
 /** Entity types gathered into a festival profile when a claim links them to the festival. */
+/** Season words used in floras' flowering statements. */
+export const SEASON_TERMS = Object.freeze(['winter', 'spring', 'summer', 'autumn']);
+
 const PROFILE_LINK_TYPES = new Set(['custom', 'plant', 'recipe', 'symbol', 'archaeologicalSite', 'season', 'deity', 'being']);
 /** Source kinds that describe present-day practice. */
 const MODERN_KINDS = new Set(['practitionerLiterature', 'popular']);
@@ -173,7 +187,9 @@ export function buildIndexes({ entities, claims, sources }, { publishedOnly = tr
     const e = entityById.get(id);
     if (!e) return id;
     const en = e.names?.en ?? e.names?.common?.en;
-    return (Array.isArray(en) ? en[0] : en) ?? e.names?.scientific ?? id;
+    const first = Array.isArray(en) ? en[0] : en;
+    // Common names are stored as written in running text ("yew"); a label starts with a capital.
+    return (first ? first[0].toUpperCase() + first.slice(1) : null) ?? e.names?.scientific ?? id;
   };
   const byType = {};
   for (const e of entities) (byType[e.type] ??= []).push({ id: e.id, label: label(e.id) });

@@ -1,0 +1,21 @@
+id: plant:viscum-album
+type: plant
+names:
+  scientific: "Viscum album L."
+  common: { en: ["mistletoe"] }
+taxonomy: { family: Viscaceae, rank: species, source: src:gbif-backbone }
+externalIds: { gbif: "2889828" }
+season:
+  flowering:
+    text: "Fl. spring."
+    periods:
+      - { season: spring }
+    region: Britain
+    distribution: "Common in southern and especially western England"
+    source: src:bentham-rendle-1924
+    locator: "p. 212"
+safety:
+  statement: "Mistletoe is harmful if eaten (RHS category C)."
+  quote: "harmful if eaten"
+  category: "C"
+  source: src:rhs-harmful-plants

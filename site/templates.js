@@ -148,20 +148,90 @@ export function entityPage(page, { vocab, root, sourceById }) {
   const connections = [...groups].map(([label, list]) => `<section class="connection-group"><h3>${esc(label)}</h3>${list.map((c) => claimCard(c, { vocab, root, sourceById })).join('\n')}</section>`).join('\n');
   const sources = page.sources.map((s) => `<li><a href="${root}${entityPath(s.id)}">${esc(s.citation.title)}</a>${s.citation.author ? `, ${esc(s.citation.author)}` : ''}${s.citation.year ? ` (${esc(s.citation.year)})` : ''}</li>`).join('');
   const sci = e.names?.scientific ? `<p class="scientific"><i>${esc(e.names.scientific)}</i></p>` : '';
-  const safety = e.safety ? `<aside class="safety"><h2>Safety</h2><p>${esc(e.safety.statement)}</p><p class="muted">Historical uses described on this site are history, not medical advice.</p></aside>` : '';
+  const safety = e.type === 'plant' || e.safety ? safetyBox(e, sourceById, root) : '';
   return {
     title: e.label,
     body: `<article class="entity entity-${esc(e.type)}${e.wheelKey ? ` festival-${esc(e.wheelKey)}` : ''}">
   <header class="entity-header"><p class="kicker">${esc(e.type)}</p><h1>${esc(e.label)}</h1>${sci}</header>
   ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : ''}
+  ${e.type === 'plant' ? plantEssentials(e, sourceById, root) : ''}
   ${safety}
   ${page.profile?.hub ? `<p class="season-link">One of the festivals of the same season gathered on the <a href="${root}${entityPath(page.profile.hub.id)}">${esc(page.profile.hub.label)}</a> page, with its evidence timeline.</p>` : ''}
-  <section class="in-context" data-entity="${esc(e.id)}" ${e.date ? `data-date-rule="${esc(JSON.stringify(e.date))}"` : ''}><h2>In context</h2><p class="muted">${e.date ? `Set the date and place above to see this ${esc(e.type)} in context.` : `No calendar date is given here: the sources do not fix one. See the claims below.`}</p></section>
+  ${e.type !== 'festival' && !e.date ? '' : `<section class="in-context" data-entity="${esc(e.id)}" ${e.date ? `data-date-rule="${esc(JSON.stringify(e.date))}"` : ''}><h2>In context</h2><p class="muted">${e.date ? `Set the date and place above to see this ${esc(e.type)} in context.` : `No calendar date is given here: the sources do not fix one. See the claims below.`}</p></section>`}
   <section class="connections"><h2>Connections</h2>${connections || '<p class="muted">No published connections yet.</p>'}</section>
   <section class="sources"><h2>Sources</h2>${sources ? `<ul>${sources}</ul>` : '<p class="muted">None yet.</p>'}</section>
 </article>`,
     scripts: e.date ? ['js/in-context.js'] : [],
   };
+}
+
+/** Months of each season word, by the meteorological convention (northern hemisphere). */
+const SEASON_MONTHS = { winter: [12, 1, 2], spring: [3, 4, 5], summer: [6, 7, 8], autumn: [9, 10, 11] };
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** Months drawn for a flora's season words: "early" is the first month, "late" the last. */
+export function seasonMonths(periods = []) {
+  const months = new Set();
+  for (const { season, part } of periods) {
+    const m = SEASON_MONTHS[season] ?? [];
+    for (const x of part === 'early' ? m.slice(0, 1) : part === 'late' ? m.slice(-1) : m) months.add(x);
+  }
+  return [...months].sort((a, b) => a - b);
+}
+
+/** A small ring of the twelve months with the flowering months filled (decorative; the text says the same). */
+function monthRing(months) {
+  const r = 44, R = 60, c = 64;
+  const seg = (i) => {
+    const a0 = ((i / 12) * 2 - 0.5) * Math.PI, a1 = (((i + 1) / 12) * 2 - 0.5) * Math.PI;
+    const p = (rad, a) => `${(c + rad * Math.cos(a)).toFixed(2)},${(c + rad * Math.sin(a)).toFixed(2)}`;
+    return `M${p(R, a0)} A${R},${R} 0 0 1 ${p(R, a1)} L${p(r, a1)} A${r},${r} 0 0 0 ${p(r, a0)} Z`;
+  };
+  const labels = MONTH_NAMES.map((m, i) => {
+    const a = (((i + 0.5) / 12) * 2 - 0.5) * Math.PI;
+    return `<text x="${(c + 52 * Math.cos(a)).toFixed(1)}" y="${(c + 52 * Math.sin(a)).toFixed(1)}" class="ring-label">${m[0]}</text>`;
+  }).join('');
+  return `<svg class="month-ring" viewBox="0 0 128 128" aria-hidden="true" focusable="false">${MONTH_NAMES.map((_, i) => `<path d="${seg(i)}" class="${months.includes(i + 1) ? 'ring-on' : 'ring-off'}"/>`).join('')}${labels}</svg>`;
+}
+
+const sourceLink = (id, sourceById, root) => {
+  const s = sourceById.get(id);
+  return `<a href="${root}${entityPath(id)}">${esc(s ? s.citation.title : id)}</a>`;
+};
+
+/** A plant's botanical essentials (docs/14 item 4): name, family, flowering by its flora, with sources. */
+export function plantEssentials(e, sourceById, root) {
+  const fl = e.season?.flowering;
+  const months = seasonMonths(fl?.periods);
+  const monthText = months.map((m) => MONTH_NAMES[m - 1]).join(', ');
+  const common = [].concat(e.names?.common?.en ?? []).join(', ');
+  return `<section class="plant-essentials" aria-labelledby="essentials-h"><h2 id="essentials-h">Botanical essentials</h2>
+  <dl class="facts">
+    <dt>Accepted name</dt><dd><i>${esc(e.names.scientific)}</i>${e.taxonomy?.rank === 'genus' ? ' (genus)' : ''}</dd>
+    ${e.taxonomy?.family ? `<dt>Family</dt><dd>${esc(e.taxonomy.family)}</dd>` : ''}
+    ${common ? `<dt>English names</dt><dd>${esc(common)}</dd>` : ''}
+    ${e.taxonomy?.source ? `<dt>Name from</dt><dd>${sourceLink(e.taxonomy.source, sourceById, root)}${e.externalIds?.gbif ? ` (<a href="https://www.gbif.org/species/${esc(e.externalIds.gbif)}">GBIF ${esc(e.externalIds.gbif)}</a>)` : ''}</dd>` : ''}
+  </dl>
+  ${fl ? `<div class="flowering">
+    ${monthRing(months)}
+    <div><h3>Flowering in ${esc(fl.region)}</h3>
+      <p>“${esc(fl.text)}” <span class="muted">${sourceLink(fl.source, sourceById, root)}, ${esc(fl.locator)}</span></p>
+      ${fl.distribution ? `<p>${esc(fl.distribution)}</p>` : ''}
+      <p class="muted">The ring shows ${esc(monthText || 'no months')}: the flora's season words drawn as meteorological seasons (spring is March to May), a convention, not the flora's own months.</p>
+    </div>
+  </div>` : ''}
+  ${e.notes ? `<p class="muted">${esc(e.notes)}</p>` : ''}
+</section>`;
+}
+
+/** Safety box: a sourced statement where there is one, and always the not-advice note for plants. */
+export function safetyBox(e, sourceById, root) {
+  const s = e.safety;
+  return `<aside class="safety" aria-labelledby="safety-h"><h2 id="safety-h">Safety</h2>
+  ${s ? `<p>${esc(s.statement)} <span class="muted">${sourceLink(s.source, sourceById, root)}${s.quote ? `: “${esc(s.quote)}”` : ''}</span></p>`
+    : '<p>No safety source has been recorded for this plant yet. That is not a sign that it is safe: never eat a wild plant without expert identification.</p>'}
+  <p class="muted">Customs and uses described on this site are history, not medical advice.</p>
+</aside>`;
 }
 
 /** Sections of a festival profile, by evidence family (docs/05): what a reader asks first is "how old is this?". */

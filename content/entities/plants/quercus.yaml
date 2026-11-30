@@ -1,0 +1,18 @@
+id: plant:quercus
+type: plant
+names:
+  scientific: "Quercus L."
+  common: { en: ["oak"] }
+taxonomy: { family: Fagaceae, rank: genus, source: src:gbif-backbone }
+externalIds: { gbif: "2877951" }
+season:
+  flowering:
+    text: "Fl. spring, as the leaves are coming out."
+    periods:
+      - { season: spring }
+    region: Britain
+    distribution: "One of the largest and longest-lived natives of the British Isles (Q. Robur)."
+    source: src:bentham-rendle-1924
+    locator: "pp. 421–422"
+notes: >-
+  Bentham's Q. Robur; Herrick says only "oaken boughs", so the genus is used here.

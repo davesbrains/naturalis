@@ -1,0 +1,19 @@
+id: plant:crataegus
+type: plant
+names:
+  scientific: "Crataegus L."
+  common: { en: ["hawthorn", "may", "whitethorn"] }
+taxonomy: { family: Rosaceae, rank: genus, source: src:gbif-backbone }
+externalIds: { gbif: "3013395" }
+season:
+  flowering:
+    text: "Fl. spring or early summer."
+    periods:
+      - { season: spring }
+      - { season: summer, part: early }
+    region: Britain
+    distribution: "Abundant in Britain, and universally cultivated for artificial hedges."
+    source: src:bentham-hooker-1887
+    locator: "p. 148"
+notes: >-
+  Bentham's Crataegus Oxyacantha, whose English names he gives as "Common Hawthorn, Hawthorn, May, Whitethorn"; the genus is used here because his species has since been divided.

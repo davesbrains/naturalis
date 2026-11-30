@@ -251,3 +251,17 @@ dl.facts dt { color: var(--text-muted); } dl.facts dd { margin: 0; }
 }
 
 .notice { border: 1px dashed var(--card-border); border-radius: 6px; padding: 10px 12px; color: var(--text-secondary); max-width: 70ch; }
+
+/* Plant pages: essentials, flowering ring, safety */
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0 14px; }
+.facts dt { color: var(--text-muted); }
+.facts dd { margin: 0; }
+.flowering { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.flowering h3 { margin-top: 0; }
+.flowering > div { flex: 1 1 240px; min-width: 0; }
+.month-ring { width: 128px; height: 128px; flex: none; }
+.month-ring .ring-on { fill: var(--domain-accent, var(--text-accent)); }
+.month-ring .ring-off { fill: var(--card-bg); stroke: var(--card-border); stroke-width: 0.6; }
+.month-ring .ring-label { font: 600 7px var(--font-interface); fill: var(--text-primary, currentColor); text-anchor: middle; dominant-baseline: central; }
+.safety { border: 1px solid var(--card-border); border-left: 4px solid var(--status-warning, var(--card-border)); border-radius: 6px; padding: 10px 14px; margin: 14px 0; max-width: 70ch; }
+.safety h2 { margin-top: 0; }

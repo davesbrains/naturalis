@@ -1,0 +1,21 @@
+id: plant:taxus-baccata
+type: plant
+names:
+  scientific: "Taxus baccata L."
+  common: { en: ["yew"] }
+taxonomy: { family: Taxaceae, rank: species, source: src:gbif-backbone }
+externalIds: { gbif: "5284517" }
+season:
+  flowering:
+    text: "Fl. spring."
+    periods:
+      - { season: spring }
+    region: Britain
+    distribution: "Common in Britain, having been much planted in early times"
+    source: src:bentham-rendle-1924
+    locator: "p. 432"
+safety:
+  statement: "Yew is toxic if eaten (RHS category B)."
+  quote: "toxic if eaten"
+  category: "B"
+  source: src:rhs-harmful-plants

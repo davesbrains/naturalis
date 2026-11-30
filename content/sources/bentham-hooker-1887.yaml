@@ -1,0 +1,14 @@
+id: src:bentham-hooker-1887
+type: source
+kind: reference
+citation:
+  author: George Bentham
+  editor: J. D. Hooker
+  title: "Handbook of the British Flora, 5th edition"
+  publisher: "London: L. Reeve & Co."
+  year: 1887
+  url: https://archive.org/stream/handbookofbrit00bent/handbookofbrit00bent_djvu.txt
+access: { licence: publicDomain, use: reproduce, checked: 2026-11-30 }
+reliability: { tier: A, note: "A standard 19th-century British flora; seasons are given in words, for Britain." }
+seen: true
+notes: "Year from archive.org metadata; the preface is dated 30 June 1886 and the title-page year is illegible in the OCR."

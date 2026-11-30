@@ -1,0 +1,272 @@
+# The twelve MVP plants: how each connects to a custom or festival. AI-assisted
+# drafts for the owner's review; each from a passage read on 2026-11-30.
+
+# ── Herrick: Christmas greenery and the round of the year ───────────────
+- id: claim:christmas-greenery-at-christmas
+  subject: custom:christmas-greenery
+  predicate: occursDuring
+  object: festival:christmas-england
+  context: { traditions: [tradition:english-folk], regions: [place:england] }
+  statement: >-
+    Herrick describes the Christmas hall dressed with rosemary, bays,
+    mistletoe, holly and ivy, every branch of which was to be taken down on
+    Candlemas Eve, or goblins would come.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II p. 129, 'Ceremony upon Candlemas Eve'"
+      quote: "Down with the holly, ivy, all, / Wherewith ye dress'd the Christmas Hall"
+      supports: true
+    - source: src:herrick-works-pollard
+      locator: "vol. II p. 129"
+      quote: "So many goblins you shall see."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:greenery-round-from-candlemas
+  subject: custom:greenery-through-the-year
+  predicate: occursDuring
+  object: festival:candlemas-england
+  context: { traditions: [tradition:english-folk], regions: [place:england] }
+  statement: >-
+    In "Ceremonies for Candlemas Eve" Herrick sets out a round of house
+    greenery: holly gives way to box at Candlemas, box to yew at Easter, yew
+    to birch and flowers at Whitsuntide, then rushes and oak boughs.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II pp. 104–105, 'Ceremonies for Candlemas Eve'"
+      quote: "Instead of holly, now up-raise / The greener box (for show)."
+      supports: true
+    - source: src:herrick-works-pollard
+      locator: "vol. II pp. 104–105"
+      quote: "Thus times do shift ; each thing his turn does hold"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:mistletoe-christmas-greenery
+  subject: plant:viscum-album
+  predicate: decorates
+  object: custom:christmas-greenery
+  context: { traditions: [tradition:english-folk], regions: [place:england] }
+  statement: Mistletoe was among the Christmas greenery that Herrick bids be taken down on Candlemas Eve.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II p. 129"
+      quote: "Down with the bays and misletoe"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:holly-christmas-greenery
+  subject: plant:ilex-aquifolium
+  predicate: decorates
+  object: custom:christmas-greenery
+  context: { traditions: [tradition:english-folk], regions: [place:england] }
+  statement: Holly dressed the Christmas hall in Herrick's poems and "hitherto did sway" until Candlemas.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II p. 129"
+      quote: "Down with the holly, ivy, all,"
+      supports: true
+    - source: src:herrick-works-pollard
+      locator: "vol. II pp. 104–105"
+      quote: "The holly hitherto did sway"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:ivy-christmas-greenery
+  subject: plant:hedera-helix
+  predicate: decorates
+  object: custom:christmas-greenery
+  context: { traditions: [tradition:english-folk], regions: [place:england] }
+  statement: Ivy was part of the Christmas greenery taken down on Candlemas Eve in Herrick's poem.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II p. 129"
+      quote: "Down with the holly, ivy, all,"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:box-candlemas-to-easter
+  subject: plant:buxus-sempervirens
+  predicate: decorates
+  object: custom:greenery-through-the-year
+  context: { traditions: [tradition:english-folk], regions: [place:england] }
+  statement: In Herrick's round, box replaces the holly at Candlemas and holds until Easter.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II pp. 104–105"
+      quote: "Let box now domineer / Until the dancing Easter day,"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:yew-after-easter
+  subject: plant:taxus-baccata
+  predicate: decorates
+  object: custom:greenery-through-the-year
+  context: { traditions: [tradition:english-folk], regions: [place:england] }
+  statement: In Herrick's round, the box gives way to yew after Easter.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II pp. 104–105"
+      quote: "Grown old, surrender must his place / Unto the crisped yew."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:birch-at-whitsuntide
+  subject: plant:betula
+  predicate: decorates
+  object: custom:greenery-through-the-year
+  context: { traditions: [tradition:english-folk], regions: [place:england] }
+  statement: In Herrick's round, birch and flowers come in to honour Whitsuntide.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II pp. 104–105"
+      quote: "When yew is out, then birch comes in,"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:oak-boughs-after-whitsun
+  subject: plant:quercus
+  predicate: decorates
+  object: custom:greenery-through-the-year
+  context: { traditions: [tradition:english-folk], regions: [place:england] }
+  statement: After Whitsuntide, Herrick's round ends with green rushes, bents and cooler oak boughs.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:herrick-works-pollard
+      locator: "vol. II pp. 104–105"
+      quote: "Green rushes, then, and sweetest bents, / With cooler oaken boughs,"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ── Stow: midsummer greenery in London ──────────────────────────────────
+- id: claim:birch-midsummer-london
+  subject: plant:betula
+  predicate: decorates
+  object: custom:midsummer-greenery
+  context: { traditions: [tradition:english-folk], regions: [place:london] }
+  statement: Green birch shaded London doorways on the summer vigils, as Stow describes.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:stow-survey-of-london
+      locator: "vol. I p. 102"
+      quote: "euery mans doore being shadowed with greene Birch, long Fennel"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:fennel-midsummer-london
+  subject: plant:foeniculum-vulgare
+  predicate: decorates
+  object: custom:midsummer-greenery
+  context: { traditions: [tradition:english-folk], regions: [place:london] }
+  statement: Long fennel hung at London doors on the summer vigils, as Stow describes.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:stow-survey-of-london
+      locator: "vol. I p. 102"
+      quote: "euery mans doore being shadowed with greene Birch, long Fennel"
+      supports: true
+  notes: Stow's "long fennel" is taken to be Foeniculum vulgare; he does not give a botanical name.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:st-johns-wort-midsummer-london
+  subject: plant:hypericum-perforatum
+  predicate: decorates
+  object: custom:midsummer-greenery
+  context: { traditions: [tradition:english-folk], regions: [place:london] }
+  statement: St John's wort was among the plants at London doors on the summer vigils, as Stow describes.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:stow-survey-of-london
+      locator: "vol. I p. 102"
+      quote: "Saint Iohns wort, Orpin, white Lillies, and such like"
+      supports: true
+      note: OCR reads "lobns"; normalised.
+  notes: Stow names the plant but not the species; Hypericum perforatum is the plant Bentham calls St. John's-wort, "Abundant in Britain".
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:orpine-midsummer-london
+  subject: plant:hylotelephium-telephium
+  predicate: decorates
+  object: custom:midsummer-greenery
+  context: { traditions: [tradition:english-folk], regions: [place:london] }
+  statement: Orpine was among the plants at London doors on the summer vigils, as Stow describes.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:stow-survey-of-london
+      locator: "vol. I p. 102"
+      quote: "Saint Iohns wort, Orpin, white Lillies, and such like"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ── Modern practice: Imbolc and Beltane ──────────────────────────────────
+- id: claim:snowdrops-signal-imbolc
+  subject: plant:galanthus-nivalis
+  predicate: marksSeason
+  object: festival:imbolc
+  context: { traditions: [tradition:druidry-obod] }
+  statement: OBOD suggests keeping Imbolc "more naturally" when snowdrops cover the ground, rather than on a fixed date.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-imbolc
+      locator: introduction
+      quote: "Imbolc can be celebrated on either the 1st or 2nd February, or more naturally when the Snowdrops cover the ground."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:may-blossom-signals-beltane
+  subject: plant:crataegus
+  predicate: marksSeason
+  object: festival:beltane
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    Some Druids wait for the flowers of the May tree before keeping Beltane;
+    "May" is one of the English names Bentham gives for the hawthorn.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-beltane
+      locator: introduction
+      quote: "Some celebrate Beltane on the dates given above, whilst others look to the flowers of the May tree as their signal that Beltane has, at last, arrived."
+      supports: true
+    - source: src:bentham-hooker-1887
+      locator: "p. 148, Crataegus Oxyacantha"
+      quote: "Common Hawthorn, Hawthorn, May, Whitethorn."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }

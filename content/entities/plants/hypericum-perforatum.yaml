@@ -1,0 +1,17 @@
+id: plant:hypericum-perforatum
+type: plant
+names:
+  scientific: "Hypericum perforatum L."
+  common: { en: ["St John's wort"] }
+taxonomy: { family: Hypericaceae, rank: species, source: src:gbif-backbone }
+externalIds: { gbif: "3189486" }
+season:
+  flowering:
+    text: "Fl. summer and autumn."
+    periods:
+      - { season: summer }
+      - { season: autumn }
+    region: Britain
+    distribution: "Abundant in Britain."
+    source: src:bentham-hooker-1887
+    locator: "p. 80"

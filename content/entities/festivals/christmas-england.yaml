@@ -1,0 +1,6 @@
+id: festival:christmas-england
+type: festival
+names: { en: "Christmas (English household custom)" }
+wheelKey: yule
+tradition: tradition:english-folk
+summary: The household Christmas of 17th-century England as Herrick describes it.

@@ -1,0 +1,16 @@
+id: plant:ilex-aquifolium
+type: plant
+names:
+  scientific: "Ilex aquifolium L."
+  common: { en: ["holly"] }
+taxonomy: { family: Aquifoliaceae, rank: species, source: src:gbif-backbone }
+externalIds: { gbif: "5414222" }
+season:
+  flowering:
+    text: "Fl. summer."
+    periods:
+      - { season: summer }
+    region: Britain
+    distribution: "Found all over Britain."
+    source: src:bentham-hooker-1887
+    locator: "p. 98"

@@ -78,3 +78,13 @@ describe('festival profile', () => {
     expect(body).toContain('The same season, across traditions');
   });
 });
+
+describe('plant flowering months (meteorological convention)', () => {
+  test('season words become months; early and late pick one month', async () => {
+    const { seasonMonths } = await import('../site/templates.js');
+    expect(seasonMonths([{ season: 'spring' }])).toEqual([3, 4, 5]);
+    expect(seasonMonths([{ season: 'spring', part: 'early' }])).toEqual([3]);
+    expect(seasonMonths([{ season: 'summer', part: 'late' }, { season: 'autumn' }])).toEqual([8, 9, 10, 11]);
+    expect(seasonMonths([{ season: 'winter' }])).toEqual([1, 2, 12]);
+  });
+});

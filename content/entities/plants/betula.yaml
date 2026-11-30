@@ -1,0 +1,18 @@
+id: plant:betula
+type: plant
+names:
+  scientific: "Betula L."
+  common: { en: ["birch"] }
+taxonomy: { family: Betulaceae, rank: genus, source: src:gbif-backbone }
+externalIds: { gbif: "2875008" }
+season:
+  flowering:
+    text: "Fl. spring, before the leaves are fully out."
+    periods:
+      - { season: spring }
+    region: Britain
+    distribution: "Extends all over Britain (B. alba)."
+    source: src:bentham-rendle-1924
+    locator: "p. 419"
+notes: >-
+  Bentham treats the common birches as B. alba; Herrick and Stow say only "birch", so the genus is used here.

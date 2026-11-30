@@ -1,0 +1,16 @@
+id: plant:buxus-sempervirens
+type: plant
+names:
+  scientific: "Buxus sempervirens L."
+  common: { en: ["box"] }
+taxonomy: { family: Buxaceae, rank: species, source: src:gbif-backbone }
+externalIds: { gbif: "2984671" }
+season:
+  flowering:
+    text: "Fl. spring."
+    periods:
+      - { season: spring }
+    region: Britain
+    distribution: "In Britain, only in some localities in southern and central England."
+    source: src:bentham-rendle-1924
+    locator: "pp. 409–410"

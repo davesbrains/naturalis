@@ -1,0 +1,18 @@
+id: plant:hylotelephium-telephium
+type: plant
+names:
+  scientific: "Hylotelephium telephium (L.) H.Ohba"
+  common: { en: ["orpine", "livelong"] }
+taxonomy: { family: Crassulaceae, rank: species, source: src:gbif-backbone }
+externalIds: { gbif: "2985865" }
+season:
+  flowering:
+    text: "Fl. summer, rather late."
+    periods:
+      - { season: summer, part: late }
+    region: Britain
+    distribution: "Occurs in most of the British counties"
+    source: src:bentham-hooker-1887
+    locator: "p. 161"
+notes: >-
+  Bentham's Sedum Telephium.
