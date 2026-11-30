@@ -201,6 +201,7 @@ export function buildIndexes({ entities, claims, sources }, { publishedOnly = tr
     return {
       ...rest, direction: c.subject === perspective ? 'out' : 'in',
       subjectLabel: label(c.subject),
+      objectLabel: c.objectIsLiteral ? c.object : label(c.object),
       family: VOCAB.evidenceClasses[c.evidenceClass]?.family ?? null,
       recorded: recordedDate(c, sourceById),
       contextLabels: { traditions: (c.context?.traditions ?? []).map(label), regions: (c.context?.regions ?? []).map(label) },

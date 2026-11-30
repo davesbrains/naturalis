@@ -4,6 +4,7 @@ import { astronomicalSeasons } from '../engine/seasons/index.js';
 import { localDate } from '../engine/calendar/index.js';
 import { getContext } from './context-bar.js';
 import { yearEvents } from './year-events.js';
+import { seasonStrip, renderSeasonStrip } from '../instruments/season-strip.js';
 
 const root = document.getElementById('context-bar').dataset.root;
 const festivals = await fetch(`${root}data/festivals.json`).then((r) => r.json()).catch(() => []);
@@ -25,6 +26,8 @@ function draw() {
   const events = yearEvents(year, ctx, festivals);
   const seasons = astronomicalSeasons(year, { timeZone: ctx.place.timeZone, hemisphere: ctx.hemisphere }).map((s) => ({ season: s.season, start: s.start }));
   renderWheel(svg, { year, selected, events, seasons, hemisphere: ctx.hemisphere, onSelect: showDetail, selectedId });
+  renderSeasonStrip(document.getElementById('season-strip'), document.getElementById('season-strip-table'),
+    seasonStrip({ year, hemisphere: ctx.hemisphere, timeZone: ctx.place.timeZone, events }), { selected, root });
   table.querySelector('caption').textContent = `Events of ${year} at ${ctx.place.name} (${ctx.hemisphere}ern hemisphere)`;
   const keyed = events.filter((e) => e.kind === 'festival' && e.festivalKey);
   document.getElementById('wheel-legend').innerHTML = [

@@ -265,3 +265,28 @@ dl.facts dt { color: var(--text-muted); } dl.facts dd { margin: 0; }
 .month-ring .ring-label { font: 600 7px var(--font-interface); fill: var(--text-primary, currentColor); text-anchor: middle; dominant-baseline: central; }
 .safety { border: 1px solid var(--card-border); border-left: 4px solid var(--status-warning, var(--card-border)); border-radius: 6px; padding: 10px 14px; margin: 14px 0; max-width: 70ch; }
 .safety h2 { margin-top: 0; }
+
+/* Season-systems strip */
+.season-strip-section { margin-top: 28px; }
+.strip-plate svg { width: 100%; height: auto; display: block; }
+.strip-tick { stroke: var(--card-border); stroke-width: 1; }
+.strip-month { font: 11px var(--font-data); fill: var(--text-muted); }
+.strip-row-label { font: 600 13px var(--font-interface); fill: var(--text-primary); }
+.strip-seg { opacity: var(--wheel-season-opacity); }
+.strip-seg.season-spring { fill: var(--wheel-season-spring); }
+.strip-seg.season-summer { fill: var(--wheel-season-summer); }
+.strip-seg.season-autumn { fill: var(--wheel-season-autumn); }
+.strip-seg.season-winter { fill: var(--wheel-season-winter); }
+.strip-seg-label { font: 12px var(--font-interface); fill: var(--wheel-season-label, var(--text-primary)); }
+.strip-mark circle { fill: var(--festival, var(--text-accent)); stroke: var(--card-bg); stroke-width: 1.5; }
+.strip-note { font: italic 12px var(--font-reading); fill: var(--text-muted); }
+.strip-today { stroke: var(--text-accent); stroke-width: 2; stroke-dasharray: 4 3; }
+
+.sky-facts { margin: 6px 0 10px; padding-left: 1.2em; }
+.in-context h3 { margin: 14px 0 4px; }
+
+/* Connected entries: one-click links */
+.connected { margin: 18px 0; max-width: 70ch; }
+.chips { list-style: none; padding: 0; margin: 6px 0 10px; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.chips a { display: inline-block; padding: 3px 10px; border: 1px solid var(--card-border); border-radius: 999px; text-decoration: none; }
+.chips a:hover, .chips a:focus-visible { border-color: var(--text-accent); }

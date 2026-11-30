@@ -6,6 +6,7 @@
 //   node scripts/serve.js 5174 &  node scripts/check.js
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 
 const BASE = process.env.BASE ?? 'http://localhost:5174/';
 const axe = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
@@ -46,6 +47,11 @@ check('changing place updates the URL', page.url().includes('place=sydney'), pag
 check('Sydney is in the southern hemisphere', /southern hemisphere/.test(await page.textContent('#wheel')));
 await page.goto(`${BASE}seasons/festivals/ember-night/?place=sydney&date=2026-01-01`, { waitUntil: 'networkidle' });
 check('a festival with a southern rule shows its southern date', /30 April 2026/.test(await page.textContent('.in-context')), await page.textContent('.in-context'));
+await page.goto(`${BASE}seasons/festivals/samhain/?place=dublin&date=2026-10-01`, { waitUntil: 'networkidle' });
+const samhainCtx = await page.textContent('.in-context');
+check('a festival page shows the sky that day and the cross-quarter point', /ecliptic longitude/.test(samhainCtx) && /Moon: /.test(samhainCtx) && /Sun at 225°/.test(samhainCtx) && /7 days after/.test(samhainCtx), samhainCtx);
+check('the sky link keeps the date and place', (await page.getAttribute('.in-context a[href*="heavens"]', 'href')).includes('date=2026-10-31') && (await page.getAttribute('.in-context a[href*="heavens"]', 'href')).includes('place=dublin'));
+await page.goto(`${BASE}seasons/festivals/ember-night/?place=sydney&date=2026-01-01`, { waitUntil: 'networkidle' });
 await page.locator('a[href*="library"]').first().click();
 check('links carry the context', page.url().includes('place=sydney'), page.url());
 await page.goto(`${BASE}earth/plants/fictiva-exemplaris/`, { waitUntil: 'networkidle' });
@@ -98,6 +104,40 @@ check('a plant without a safety source says so, not that it is safe', /No safety
   check('without JS: the Yule profile shows its timeline heading and sources', /evidence timeline|being checked/.test(await nojs.textContent('main')) && /Sources/.test(await nojs.textContent('main')));
   await nojs.goto(`${BASE}earth/plants/fictiva-exemplaris/`);
   check('without JS: an entity page shows its claims and sources', (await nojs.$$('details.claim')).length > 0 && /Sources/.test(await nojs.textContent('main')));
+}
+// Size budget (MVP A9): the first page, gzip-compressed, before instruments load.
+{
+  const p = await (await browser.newContext()).newPage();
+  const sizes = [];
+  p.on('response', async (res) => {
+    const url = res.url();
+    if (!url.startsWith(BASE) || /\/(instruments|vendor)\/|\/data\/|star-catalog/.test(url)) return; // instruments and their data load after
+    try { sizes.push([url.replace(BASE, ''), gzipSync(await res.body()).length]); } catch { /* redirects have no body */ }
+  });
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  const total = sizes.reduce((n, [, b]) => n + b, 0);
+  check(`first page within 300 KB compressed (${(total / 1024).toFixed(0)} KB, ${sizes.length} files)`, total <= 300 * 1024, sizes.sort((a, b) => b[1] - a[1]).slice(0, 5).map(([u, b]) => `${u} ${(b / 1024).toFixed(0)}KB`).join(', '));
+  console.log(`size budget: first page ${(total / 1024).toFixed(0)} KB compressed (limit 300 KB)`);
+}
+// Reference journey (MVP A3): Wheel → festival → custom → plant → another tradition → source, in ≤ 5 clicks.
+{
+  const p = await (await browser.newContext({ viewport: { width: 1300, height: 950 } })).newPage();
+  await p.goto(`${BASE}seasons/?date=2026-06-01&place=greenwich`, { waitUntil: 'networkidle' });
+  let clicks = 0;
+  const go = async (selector) => { await p.click(selector); clicks += 1; await p.waitForLoadState('networkidle'); };
+  await go('#wheel-events a[href*="festivals/litha"]');
+  if (!(await p.$('.connected a[href*="customs/"]'))) {
+    console.log('journey: skipped (no published claims yet: run with a --drafts build to test it)');
+  } else {
+    await go('.connected a[href*="customs/midsummer-greenery"]');
+    await go('.connected a[href*="plants/betula"]');
+    const custom = await p.textContent('h1');
+    await go('.connected a[href*="customs/greenery-through-the-year"]');
+    await go('.connected a[href*="traditions/"]');
+    const tradition = await p.textContent('h1');
+    check(`journey reaches a tradition page in ${clicks} clicks`, clicks <= 5 && /tradition/i.test(await p.textContent('.kicker')), `${custom} → ${tradition}`);
+    console.log(`journey: Wheel → Litha → Midsummer greenery → ${custom.trim()} → House greenery → ${tradition.trim()} (${clicks} clicks); sources are linked from every claim`);
+  }
 }
 await browser.close();
 console.log(problems.length ? problems.join('\n') : 'All browser checks passed.');

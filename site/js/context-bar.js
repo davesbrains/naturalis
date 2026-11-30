@@ -14,6 +14,9 @@ export const getContext = () => context;
 /** Change part of the context from a page (e.g. the Heavens latitude); updates the URL and notifies listeners. */
 export const updateContext = (patch) => setContext(patch);
 
+/** The query string for a context (e.g. a link to another page for another date). */
+export const contextQuery = (ctx) => queryFromContext(ctx);
+
 function setContext(patch) {
   context = { ...context, ...patch };
   const q = queryFromContext(context);

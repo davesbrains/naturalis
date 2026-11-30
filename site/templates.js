@@ -157,7 +157,8 @@ export function entityPage(page, { vocab, root, sourceById }) {
   ${e.type === 'plant' ? plantEssentials(e, sourceById, root) : ''}
   ${safety}
   ${page.profile?.hub ? `<p class="season-link">One of the festivals of the same season gathered on the <a href="${root}${entityPath(page.profile.hub.id)}">${esc(page.profile.hub.label)}</a> page, with its evidence timeline.</p>` : ''}
-  ${e.type !== 'festival' && !e.date ? '' : `<section class="in-context" data-entity="${esc(e.id)}" ${e.date ? `data-date-rule="${esc(JSON.stringify(e.date))}"` : ''}><h2>In context</h2><p class="muted">${e.date ? `Set the date and place above to see this ${esc(e.type)} in context.` : `No calendar date is given here: the sources do not fix one. See the claims below.`}</p></section>`}
+  ${e.type !== 'festival' && !e.date ? '' : `<section class="in-context" data-entity="${esc(e.id)}" ${e.wheelKey ? `data-wheel-key="${esc(e.wheelKey)}"` : ''} ${e.date ? `data-date-rule="${esc(JSON.stringify(e.date))}"` : ''}><h2>In context</h2><p class="muted">${e.date ? `Set the date and place above to see this ${esc(e.type)} in context.` : `No calendar date is given here: the sources do not fix one. See the claims below.`}</p></section>`}
+  ${connectedList(page.claims, root, e.id)}
   <section class="connections"><h2>Connections</h2>${connections || '<p class="muted">No published connections yet.</p>'}</section>
   <section class="sources"><h2>Sources</h2>${sources ? `<ul>${sources}</ul>` : '<p class="muted">None yet.</p>'}</section>
 </article>`,
@@ -234,6 +235,28 @@ export function safetyBox(e, sourceById, root) {
 </aside>`;
 }
 
+/**
+ * Connected entries: every entity a page's claims link to, and the traditions
+ * in their context, as plain links (one click; readable without JavaScript).
+ */
+export function connectedList(claims, root, selfId) {
+  const seen = new Map();
+  const add = (id, label, kind) => { if (id && id !== selfId && !seen.has(id)) seen.set(id, { id, label, kind }); };
+  for (const c of claims) {
+    if (c.subject !== selfId) add(c.subject, c.subjectLabel ?? c.otherLabel, 'entry');
+    if (!c.objectIsLiteral && c.object !== selfId) add(c.object, c.direction === 'out' ? c.otherLabel : c.objectLabel ?? c.object, 'entry');
+    (c.context?.traditions ?? []).forEach((t, i) => add(t, c.contextLabels?.traditions?.[i] ?? t, 'tradition'));
+  }
+  const items = [...seen.values()];
+  if (!items.length) return '';
+  const list = (kind) => items.filter((x) => x.kind === kind).map((x) => `<li><a href="${root}${entityPath(x.id)}">${esc(x.label)}</a></li>`).join('');
+  const entries = list('entry'); const traditions = list('tradition');
+  return `<nav class="connected" aria-label="Connected entries">
+  ${entries ? `<h2>Connected entries</h2><ul class="chips">${entries}</ul>` : ''}
+  ${traditions ? `<h3>Traditions</h3><ul class="chips">${traditions}</ul>` : ''}
+</nav>`;
+}
+
 /** Sections of a festival profile, by evidence family (docs/05): what a reader asks first is "how old is this?". */
 const PROFILE_SECTIONS = [
   { id: 'record', title: 'In the historical record', families: ['attested'], intro: 'What texts and objects from the past actually say.' },
@@ -306,12 +329,13 @@ export function festivalProfilePage(page, { vocab, root, sourceById }) {
     body: `<article class="entity entity-festival festival-profile${e.wheelKey ? ` festival-${esc(e.wheelKey)}` : ''}">
   <header class="entity-header"><p class="kicker">Festival of the Wheel</p><h1>${esc(e.label)}</h1></header>
   ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : ''}
-  <section class="in-context" data-entity="${esc(e.id)}" ${e.date ? `data-date-rule="${esc(JSON.stringify(e.date))}"` : ''}><h2>In context</h2><p class="muted">Set the date and place above to see this festival in context.</p></section>
+  <section class="in-context" data-entity="${esc(e.id)}" ${e.wheelKey ? `data-wheel-key="${esc(e.wheelKey)}"` : ''} ${e.date ? `data-date-rule="${esc(JSON.stringify(e.date))}"` : ''}><h2>In context</h2><p class="muted">Set the date and place above to see this festival in context.</p></section>
   ${!claims.length ? '<p class="notice">The evidence for this festival is being checked and will appear here once each claim has been reviewed against its source.</p>' : ''}
   ${claims.length ? `<section class="profile-timeline" id="timeline"><h2>Old and new: the evidence timeline</h2>
     <p>Each line is one piece of evidence, placed at the year its source was written. Where it describes an earlier time, a pale bar shows how far back. ${old.length} come from older writings; ${modern.length} describe practice today.${undated.length ? ` ${undated.length} more cannot yet be dated and appear only in the sections below.` : ''}</p>
     ${evidenceTimeline(claims, vocab)}
   </section>` : ''}
+  ${connectedList(claims, root, e.id)}
   ${sections}
   ${groupList ? `<section class="profile-group" id="across-traditions"><h2>The same season, across traditions</h2><p class="muted">These festivals are gathered here because they fall at the same season, not because one descends from another; any link between them is a claim above, with its evidence.</p><ul>${groupList}</ul></section>` : ''}
   <section class="sources"><h2>Sources</h2>${sourceList ? `<ul>${sourceList}</ul>` : '<p class="muted">None yet.</p>'}</section>
