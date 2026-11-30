@@ -249,3 +249,5 @@ dl.facts dt { color: var(--text-muted); } dl.facts dd { margin: 0; }
   .tl-axis .tl-text { display: none; }
   .tl-tick-minor { display: none; }
 }
+
+.notice { border: 1px dashed var(--card-border); border-radius: 6px; padding: 10px 12px; color: var(--text-secondary); max-width: 70ch; }

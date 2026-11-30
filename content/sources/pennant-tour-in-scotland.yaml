@@ -1,0 +1,14 @@
+id: src:pennant-tour-in-scotland
+type: source
+kind: primaryText
+citation:
+  author: Thomas Pennant
+  title: "A Tour in Scotland. MDCCLXIX (second edition)"
+  publisher: "London: printed for B. White"
+  year: 1772
+  url: https://archive.org/stream/tourinscotland1700pennuoft/tourinscotland1700pennuoft_djvu.txt
+access: { licence: publicDomain, use: reproduce, checked: 2026-11-30 }
+reliability: { tier: A, note: "A traveller's first-hand account of 1769, including customs reported to him." }
+written: { year: 1769, basis: "Half-title 'A Tour in Scotland. MDCCLXIX' (second edition, 1772)" }
+seen: true
+notes: Read in archive.org OCR of the 1772 second edition (long s read as f).

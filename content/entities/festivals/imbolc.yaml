@@ -1,0 +1,7 @@
+id: festival:imbolc
+type: festival
+names: { en: Imbolc }
+wheelKey: imbolc
+summary: >-
+  The festival of the modern Wheel of the Year at the start of February, linked in modern practice with Brigid. Its name and older Brigid's Day customs are set out claim by claim below.
+date: { rule: fixed, calendar: gregorian, month: 2, day: 1, southern: { rule: fixed, calendar: gregorian, month: 8, day: 1 } }

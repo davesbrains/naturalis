@@ -1,0 +1,10 @@
+id: src:obod-lughnasadh
+type: source
+kind: practitionerLiterature
+citation:
+  author: "Order of Bards, Ovates and Druids"
+  title: "Lughnasadh"
+  url: https://www.druidry.org/druid-way/teaching-and-practice/druid-festivals/lughnasadh
+access: { licence: copyrighted, use: quoteShort, checked: 2026-11-30 }
+reliability: { tier: C, note: "Authoritative for what OBOD teaches and practises; its historical statements give no sources." }
+seen: true

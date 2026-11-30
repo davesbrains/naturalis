@@ -28,7 +28,14 @@ function yamlFiles(dir) {
 
 /** Read every content file under `root`: { entities, claims, sources, files } with the file each came from. */
 export function loadKnowledge(root) {
-  const read = (path) => ({ data: loadYaml(readFileSync(path, 'utf8')), file: relative(root, path) });
+  const read = (path) => {
+    try {
+      return { data: loadYaml(readFileSync(path, 'utf8')), file: relative(root, path) };
+    } catch (e) {
+      // Name the file and line, not the whole document.
+      throw new Error(`${relative(root, path)}: ${e.reason ?? e.message}${e.mark ? ` (line ${e.mark.line + 1}, column ${e.mark.column + 1})` : ''}`);
+    }
+  };
   const entities = yamlFiles(join(root, 'entities')).map(read).map(({ data, file }) => ({ ...data, _file: file }));
   const sources = yamlFiles(join(root, 'sources')).map(read).map(({ data, file }) => ({ ...data, _file: file }));
   const claims = yamlFiles(join(root, 'claims')).flatMap((path) => {
@@ -135,7 +142,7 @@ export function validateKnowledge({ entities, claims, sources }) {
  * `publishedOnly` (default true) leaves out claims that are not published.
  */
 /** Entity types gathered into a festival profile when a claim links them to the festival. */
-const PROFILE_LINK_TYPES = new Set(['custom', 'plant', 'recipe', 'symbol']);
+const PROFILE_LINK_TYPES = new Set(['custom', 'plant', 'recipe', 'symbol', 'archaeologicalSite', 'season', 'deity', 'being']);
 /** Source kinds that describe present-day practice. */
 const MODERN_KINDS = new Set(['practitionerLiterature', 'popular']);
 

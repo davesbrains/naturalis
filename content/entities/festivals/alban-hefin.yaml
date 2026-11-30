@@ -1,0 +1,7 @@
+id: festival:alban-hefin
+type: festival
+names: { en: "Alban Hefin" }
+wheelKey: litha
+tradition: tradition:druidry-obod
+summary: The summer-solstice festival of OBOD Druidry.
+date: { rule: solarEvent, event: juneSolstice, followsSeason: true }

@@ -1,0 +1,10 @@
+id: src:obod-alban-hefin
+type: source
+kind: practitionerLiterature
+citation:
+  author: "Order of Bards, Ovates and Druids"
+  title: "Summer Solstice – Alban Hefin"
+  url: https://druidry.org/druid-way/teaching-and-practice/druid-festivals/summer-solstice-alban-hefin
+access: { licence: copyrighted, use: quoteShort, checked: 2026-11-30 }
+reliability: { tier: C, note: "Authoritative for what OBOD teaches and practises; its historical statements give no sources." }
+seen: true

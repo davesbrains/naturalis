@@ -1,0 +1,19 @@
+id: src:grimm-teutonic-mythology-1
+type: source
+kind: secondaryScholarly
+citation:
+  author: Jacob Grimm
+  translator: James Steven Stallybrass
+  title: "Teutonic Mythology, vol. I (translated from the fourth edition)"
+  publisher: "London: George Bell and Sons"
+  year: 1882
+  url: https://archive.org/stream/teutonicmythol01grimuoft/teutonicmythol01grimuoft_djvu.txt
+access: { licence: publicDomain, use: reproduce, checked: 2026-11-30 }
+reliability:
+  tier: B
+  note: >-
+    A founding work of 19th-century Germanic philology; its reconstructions of
+    gods from names are interpretations, to be weighed against later scholarship.
+written: { year: 1882, basis: "Title page of the English translation, 1882 (the German original is earlier; its date is not recorded here)" }
+seen: true
+notes: Read in archive.org OCR; ch. XIII, §7 'Hruoda (Hrede). Ostara (Eastre)', pp. 288–291.

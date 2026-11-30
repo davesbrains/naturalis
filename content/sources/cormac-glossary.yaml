@@ -1,0 +1,24 @@
+id: src:cormac-glossary
+type: source
+kind: translation
+citation:
+  author: "Cormac mac Cuilennáin (ascribed)"
+  translator: John O'Donovan
+  editor: Whitley Stokes
+  title: "Sanas Chormaic: Cormac's Glossary"
+  publisher: "Calcutta, for the Irish Archaeological and Celtic Society"
+  year: 1868
+  url: https://archive.org/stream/sanaschormaicco00stokgoog/sanaschormaicco00stokgoog_djvu.txt
+access: { licence: publicDomain, use: reproduce, checked: 2026-11-30 }
+reliability:
+  tier: A
+  note: >-
+    A medieval Irish glossary: its explanations of words are early learned
+    etymologies, valuable as evidence of what the words meant to its writers,
+    not as proof of older practice. Entries were added in later manuscripts.
+written:
+  year: 903
+  approx: true
+  basis: "Wikipedia, 'Sanas Cormaic' (lead): earliest version ascribed to Cormac mac Cuilennáin (d. 903)"
+seen: true
+notes: Read in archive.org OCR; check quotations against the printed page. Bracketed and marginal matter is marked in the edition.

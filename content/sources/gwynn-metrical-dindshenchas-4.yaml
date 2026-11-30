@@ -1,0 +1,18 @@
+id: src:gwynn-metrical-dindshenchas-4
+type: source
+kind: translation
+citation:
+  author: "Cuan ua Lothcháin (attributed)"
+  translator: Edward Gwynn
+  title: "The Metrical Dindshenchas, Part IV (Royal Irish Academy Todd Lecture Series XI): 'Taltiu'"
+  publisher: "Dublin: Hodges, Figgis & Co."
+  year: 1924
+  url: https://archive.org/stream/metricaldindsenc04royauoft/metricaldindsenc04royauoft_djvu.txt
+access: { licence: publicDomain, use: reproduce, checked: 2026-11-30 }
+reliability: { tier: A, note: "Scholarly edition and translation of medieval Irish place-lore poems: a literary tradition about places, not a record of practice." }
+written:
+  year: 1100
+  approx: true
+  basis: "Wikipedia, 'Dindsenchas' (Works): earliest poems 'at least the 11th century'; first recension in the 12th-century Book of Leinster"
+seen: true
+notes: Read in archive.org OCR; page numbers approximate (poem 'Taltiu' begins p. 146). Copyright status of a 1924 Irish edition to be confirmed.

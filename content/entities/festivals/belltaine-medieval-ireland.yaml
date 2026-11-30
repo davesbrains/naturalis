@@ -1,0 +1,6 @@
+id: festival:belltaine-medieval-ireland
+type: festival
+names: { en: "Belltaine (medieval Ireland)" }
+wheelKey: beltane
+tradition: tradition:medieval-irish-literature
+summary: May Day as explained in Cormac's Glossary.

@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 const BASE = process.env.BASE ?? 'http://localhost:5174/';
 const axe = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 const PAGES = ['', 'seasons/?date=2026-12-21&place=dublin', 'seasons/festivals/ember-night/?place=sydney',
-  'earth/plants/fictiva-exemplaris/', 'library/', 'library/fixture-folklore/', 'about/evidence/', 'about/credits/', 'heavens/?date=2026-12-21&place=dublin', 'seasons/festivals/yule/', 'seasons/festivals/jol/', 'seasons/festivals/samhain/'];
+  'earth/plants/fictiva-exemplaris/', 'library/', 'library/fixture-folklore/', 'about/evidence/', 'about/credits/', 'heavens/?date=2026-12-21&place=dublin', 'seasons/festivals/yule/', 'seasons/festivals/jol/', 'seasons/festivals/samhain/', 'seasons/festivals/imbolc/', 'seasons/festivals/beltane/', 'seasons/festivals/lughnasadh/', 'seasons/festivals/litha/', 'seasons/festivals/ostara/', 'seasons/festivals/mabon/'];
 const problems = [];
 const browser = await chromium.launch();
 for (const [width, height, colorScheme] of [[1300, 950, 'light'], [390, 844, 'dark']]) {
@@ -40,7 +40,7 @@ check('choosing its tradition puts that festival on the Wheel', /Ember Night/.te
 await page.goto(`${BASE}seasons/?date=2026-12-21&place=dublin`, { waitUntil: 'networkidle' });
 await page.locator('#wheel .event').first().focus();
 await page.keyboard.press('Enter');
-check('keyboard selects a wheel event', /Cross-quarter|equinox|solstice/.test(await page.textContent('#wheel-detail')));
+check('keyboard selects a wheel event', /Cross-quarter|equinox|solstice|fixed date|astronomical/.test(await page.textContent('#wheel-detail')), await page.textContent('#wheel-detail'));
 await page.selectOption('#context-bar select[name=place]', 'sydney');
 check('changing place updates the URL', page.url().includes('place=sydney'), page.url());
 check('Sydney is in the southern hemisphere', /southern hemisphere/.test(await page.textContent('#wheel')));
@@ -90,7 +90,7 @@ await page.selectOption('#theme-select', 'system');
 {
   const nojs = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await nojs.goto(`${BASE}seasons/festivals/yule/`);
-  check('without JS: the Yule profile shows its timeline heading and sources', /evidence timeline/.test(await nojs.textContent('main')) && /Sources/.test(await nojs.textContent('main')));
+  check('without JS: the Yule profile shows its timeline heading and sources', /evidence timeline|being checked/.test(await nojs.textContent('main')) && /Sources/.test(await nojs.textContent('main')));
   await nojs.goto(`${BASE}earth/plants/fictiva-exemplaris/`);
   check('without JS: an entity page shows its claims and sources', (await nojs.$$('details.claim')).length > 0 && /Sources/.test(await nojs.textContent('main')));
 }

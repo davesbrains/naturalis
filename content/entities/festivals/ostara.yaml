@@ -1,0 +1,9 @@
+id: festival:ostara
+type: festival
+names: { en: Ostara, alt: [Spring Equinox] }
+wheelKey: ostara
+summary: >-
+  The spring-equinox festival of the modern Wheel of the Year. Its name was
+  chosen in 1974 from the goddess Eostre that Bede mentions; the older
+  evidence, and how thin it is, is set out claim by claim below.
+date: { rule: solarEvent, event: marchEquinox, followsSeason: true }

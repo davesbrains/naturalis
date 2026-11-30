@@ -1,0 +1,19 @@
+id: src:carmichael-carmina-gadelica-1
+type: source
+kind: folkloreCollection
+citation:
+  author: Alexander Carmichael
+  title: "Carmina Gadelica: Hymns and Incantations … orally collected in the Highlands and Islands of Scotland, vol. I"
+  publisher: "Edinburgh: printed for the author by T. and A. Constable"
+  year: 1900
+  url: "https://archive.org/stream/carmina-gadelica-1/carmina%20gadelica%201%20_djvu.txt"
+access: { licence: publicDomain, use: reproduce, checked: 2026-11-30 }
+reliability:
+  tier: B
+  note: >-
+    A large collection of Gaelic oral tradition with the collector's notes on
+    customs; Carmichael's own comments are interpretation, and his
+    translations and editing should be checked against later scholarship.
+written: { year: 1900, basis: "Title page, 1900; 'old lore collected during the last forty-four years' (Introduction, p. xv)" }
+seen: true
+notes: Read in archive.org OCR.

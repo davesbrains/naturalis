@@ -1,0 +1,7 @@
+id: festival:lughnasadh
+type: festival
+names: { en: Lughnasadh, alt: [Lammas] }
+wheelKey: lughnasadh
+summary: >-
+  The first harvest festival of the modern Wheel of the Year, at the start of August. Its name is the medieval Irish Lugnasad; the older evidence is set out claim by claim below.
+date: { rule: fixed, calendar: gregorian, month: 8, day: 1, southern: { rule: fixed, calendar: gregorian, month: 2, day: 1 } }

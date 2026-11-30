@@ -1,0 +1,9 @@
+id: festival:mabon
+type: festival
+names: { en: Mabon, alt: [Autumn Equinox] }
+wheelKey: mabon
+summary: >-
+  The autumn-equinox festival of the modern Wheel of the Year, the second
+  harvest. Its name was chosen in 1974 after a figure of Welsh legend; the
+  evidence is set out claim by claim below.
+date: { rule: solarEvent, event: septemberEquinox, followsSeason: true }

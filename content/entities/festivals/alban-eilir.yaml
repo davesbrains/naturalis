@@ -1,0 +1,7 @@
+id: festival:alban-eilir
+type: festival
+names: { en: Alban Eilir, alt: [Light of the Earth] }
+wheelKey: ostara
+tradition: tradition:druidry-obod
+summary: The spring-equinox festival of OBOD Druidry.
+date: { rule: solarEvent, event: marchEquinox }

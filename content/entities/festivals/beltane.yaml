@@ -1,0 +1,7 @@
+id: festival:beltane
+type: festival
+names: { en: Beltane, alt: [May Day] }
+wheelKey: beltane
+summary: >-
+  The festival of the modern Wheel of the Year at the start of May. Older Beltane fires and blessings from Ireland and Scotland are set out claim by claim below.
+date: { rule: fixed, calendar: gregorian, month: 5, day: 1, southern: { rule: fixed, calendar: gregorian, month: 11, day: 1 } }

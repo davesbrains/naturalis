@@ -71,3 +71,34 @@ calendar found at Coligny in 1897, 1st century; Wikipedia says 2nd century), not
 used because no source read connects it to Samhain; Serglige Con Culainn (no
 readable copy found); guising, bonfires and turnip lanterns (only OBOD's unsourced
 account read); J. G. Campbell's Highland collections (not reached).
+
+## Imbolc, Beltane, Lughnasadh, Litha (`content/claims/imbolc-beltane-lughnasadh-litha.yaml`, 29 claims)
+
+Most older sources here were read in archive.org OCR: check every quotation
+against the printed page (Cormac's Glossary 1868; Carmichael 1900; Pennant 1772;
+Gwynn 1924; Stow/Kingsford 1908). Quotes with obvious OCR errors were normalised
+and say so in a note.
+
+| Festival | Older evidence | Needs |
+|---|---|---|
+| Imbolc | Cormac's Glossary p. 127 (óimelc = "ewe-milk"); Carmichael pp. 164–173 (Bride's Day, the bed of Bride, the serpent from the knoll; his own "serpent-worship" guess marked speculative) | Glossary date rests on Wikipedia (earliest version ascribed to Cormac, d. 903) |
+| Beltane | Cormac's Glossary p. 19 (two fires; cattle-driving clause is marginal); Pennant 1769 p. 95 (Bel-tein caudle and knobbed cake); Carmichael pp. 182–187 (need-fire, a past custom; Christian Beltane blessings) | OBOD's Belenus link marked low; needs scholarship on the name |
+| Lughnasadh | Cormac's Glossary p. 99 (festival of Lug); Dindshenchas "Taltiu" (fair at Tailtiu on the Lugnasad of Lug); O'Donovan's 1868 note (still the Irish name for Lammas) | **OBOD's "Anglo-Saxon Chronicle, 921" claim is unverified**: the Chronicle was read only to 495. Dindshenchas copyright (Gwynn 1924, Dublin) to confirm |
+| Litha | Bede ch. 15 (Lida months, "gentle/navigable"; Thrilidi leap year); Stow 1603 p. 102 (midsummer bonfires; doors shaded with birch, fennel, St John's wort, orpine, lilies) | English Heritage's alignment statement needs the archaeological report behind it; OBOD's "proto-Druids of the New Stone Age" marked speculative |
+
+Hub dates follow OBOD's pages (1 Feb / 1 May / 1 Aug, with southern equivalents);
+Litha follows the computed solstice.
+
+## Ostara and Mabon (`content/claims/ostara-mabon.yaml`, 13 claims, including Litha's naming)
+
+| Claim | What to check |
+|---|---|
+| eosturmonath-named-after-eostre, halegmonath-month-of-holy-rites | Bede ch. 15 against the printed text (as for Yule) |
+| grimm-ostara-goddess-of-dawn | Grimm 1882 (Stallybrass), pp. 290–291, OCR; low confidence on purpose |
+| kelly-names-ostara, kelly-names-litha, kelly-names-mabon-1974, kelly-mabon-from-halegmonath, kelly-mabon-rescued-from-underworld | Kelly, Patheos 2017, read in the browser (the site refuses automated reading). Kelly's account says Gwydion rescues Mabon from the underworld; Guest's translation has Arthur's company free him from prison at Gloucester; both readings are kept |
+| mabon-in-culhwch | Guest's Mabinogion (1910 reprint), pp. 117, 125, OCR; tale undated |
+| obod-alban-eilir, obod-alban-elfed, wicca-keeps-ostara, wicca-keeps-mabon | Pages read 2026-11-30; OBOD gives no southern-hemisphere date for either equinox and does not use the names Ostara or Mabon |
+
+Not used: Grimm's Easter bonfires and Easter-morning beliefs (German folklore he
+links to the goddess by inference); Bede's Rhedmonath (March); Wikipedia's
+"Harvest Home" and other names (uncited there).

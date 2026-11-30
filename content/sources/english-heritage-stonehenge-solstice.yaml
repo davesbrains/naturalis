@@ -1,0 +1,10 @@
+id: src:english-heritage-stonehenge-solstice
+type: source
+kind: reference
+citation:
+  author: English Heritage
+  title: "Solstice (Stonehenge)"
+  url: https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/solstice/
+access: { licence: copyrighted, use: quoteShort, checked: 2026-11-30 }
+reliability: { tier: B, note: "Visitor information from the monument's guardian; the archaeological reports behind it should be cited when available." }
+seen: true

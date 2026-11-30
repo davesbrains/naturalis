@@ -1,0 +1,6 @@
+id: festival:lugnasad-medieval-ireland
+type: festival
+names: { en: "Lugnasad (medieval Ireland)" }
+wheelKey: lughnasadh
+tradition: tradition:medieval-irish-literature
+summary: The festival of Lug at the beginning of autumn in medieval Irish writings.

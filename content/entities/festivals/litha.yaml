@@ -1,0 +1,7 @@
+id: festival:litha
+type: festival
+names: { en: Litha, alt: [Midsummer, Summer Solstice] }
+wheelKey: litha
+summary: >-
+  The midsummer festival of the modern Wheel of the Year, at the summer solstice. Older midsummer evidence from England is set out claim by claim below.
+date: { rule: solarEvent, event: juneSolstice, followsSeason: true }

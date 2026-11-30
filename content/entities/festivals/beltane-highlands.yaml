@@ -1,0 +1,6 @@
+id: festival:beltane-highlands
+type: festival
+names: { en: "Bealltain (Highlands)" }
+wheelKey: beltane
+tradition: tradition:highland-gaelic
+summary: May Day in the Highlands as recorded by travellers and collectors.

@@ -1,0 +1,285 @@
+# Ostara and Mabon (Phase 2), plus the naming of Litha. AI-assisted drafts for
+# the owner's review; each drafted only from a passage read on 2026-11-30.
+
+# ═════════════════════════════ OSTARA ═════════════════════════════════════
+- id: claim:eosturmonath-named-after-eostre
+  subject: season:eosturmonath
+  predicate: namedAfter
+  object: deity:eostre
+  context: { traditions: [tradition:anglo-saxon-paganism], regions: [place:england], period: { to: 725, precision: decade } }
+  statement: >-
+    Bede says April, Eosturmonath, "now interpreted as the month of Easter",
+    once took its name from a goddess of the heathen English called Eostre.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:bede-de-temporum-ratione
+      locator: ch. 15
+      quote: "Eosturmonath, qui nunc paschalis mensis interpretetur, quondam a dea illorum quae Eostre vocabatur"
+      supports: true
+  notes: Bede is the only source for Eostre; he names the month after her and says nothing more about her or about the equinox.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:grimm-ostara-goddess-of-dawn
+  subject: deity:eostre
+  predicate: interpretedAs
+  object: "a goddess of the radiant dawn and of springing light"
+  objectIsLiteral: true
+  statement: >-
+    Jacob Grimm inferred from Bede and from the Old High German name of
+    Easter that Eostre, or Ostara, was a goddess of the dawn and of returning
+    light, whose name the Church kept for its own feast.
+  evidenceClass: scholarlyInterpretation
+  confidence: low
+  confidenceNote: A 19th-century inference from names; no text read describes such a goddess beyond Bede's one sentence.
+  evidence:
+    - source: src:grimm-teutonic-mythology-1
+      locator: "ch. XIII §7, p. 291"
+      quote: "Ostara, Eastre seems therefore to have been the divinity of the radiant dawn, of upspringing light,"
+      supports: true
+      note: OCR reads "Edstre".
+    - source: src:grimm-teutonic-mythology-1
+      locator: "ch. XIII §7, p. 290"
+      quote: "This Ostara, like the AS. Eastre, must in the heathen religion have denoted a higher being,"
+      supports: true
+  interprets: claim:eosturmonath-named-after-eostre
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:kelly-names-ostara
+  subject: festival:ostara
+  predicate: namedAfter
+  object: deity:eostre
+  context: { period: { from: 1974, to: 1974, precision: year } }
+  statement: >-
+    The name Ostara for the spring equinox comes from Aidan Kelly's 1974
+    Pagan calendar; he took it from Bede, reading him as saying the equinox
+    was sacred to "Ostara or Eostre".
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:kelly-naming-2017
+      locator: "paragraphs on the 1974 calendar"
+      quote: "The Venerable Bede says that it was sacred to a Saxon Goddess, Ostara or Eostre,"
+      supports: true
+    - source: src:kelly-naming-2017
+      locator: "paragraphs on the 1974 calendar"
+      quote: "Back in 1974, I was putting together a “Pagan-Craft” calendar"
+      supports: true
+  notes: Bede names the month of April after Eostre; he does not mention the equinox. "Ostara" is Grimm's Old High German form.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:obod-alban-eilir
+  subject: festival:alban-eilir
+  predicate: keptBy
+  object: tradition:druidry-obod
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    OBOD keeps the spring equinox, on 19, 20 or 21 March, as Alban Eilir, "the
+    Light of the Earth": a time of balance celebrating the return of life to
+    the Earth.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-alban-eilir
+      locator: introduction
+      quote: "So it is the return of life to the Earth that is celebrated at Alban Eilir, the time of balance."
+      supports: true
+    - source: src:obod-alban-eilir
+      locator: introduction
+      quote: "The Spring Equinox falls on the 19th, 20th, or 21st of March each year."
+      supports: true
+  notes: The page gives no southern-hemisphere date.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:wicca-keeps-ostara
+  subject: festival:ostara
+  predicate: keptBy
+  object: tradition:wicca
+  context: { traditions: [tradition:wicca] }
+  statement: Wiccans mark the spring equinox, called Easter or Ostara, as one of the eight festivals of the Wheel of the Year.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:openlearn-spiritual-revolution
+      locator: "section 3.2 'Wiccan life'"
+      quote: "the two equinoxes, in autumn (Mabon) and spring (Easter, or Ostara)"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ═════════════════════════════ MABON ══════════════════════════════════════
+- id: claim:halegmonath-month-of-holy-rites
+  subject: season:halegmonath
+  predicate: interpretedAs
+  object: "the month of holy rites"
+  objectIsLiteral: true
+  context: { traditions: [tradition:anglo-saxon-paganism], regions: [place:england], period: { to: 725, precision: decade } }
+  statement: Bede says September, Halegmonath, was "the month of holy rites" among the heathen English.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:bede-de-temporum-ratione
+      locator: ch. 15
+      quote: "Halegmonath mensis sacrorum."
+      supports: true
+  notes: Bede does not say what the rites were or connect them with the equinox.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:kelly-mabon-from-halegmonath
+  subject: festival:mabon
+  predicate: interpretedAs
+  object: season:halegmonath
+  statement: >-
+    Kelly reasoned from Bede's "holy month" that the autumn equinox was
+    special to the Saxons, and went looking for a myth to name it by.
+  evidenceClass: historicalReconstruction
+  confidence: low
+  confidenceNote: Kelly's own inference; Bede names September's rites but not the equinox.
+  evidence:
+    - source: src:kelly-naming-2017
+      locator: "paragraph on Halegmonat"
+      quote: "So obviously the fall equinox was special to the Saxons also. But what was its name?"
+      supports: true
+  interprets: claim:halegmonath-month-of-holy-rites
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:kelly-names-mabon-1974
+  subject: festival:mabon
+  predicate: namedAfter
+  object: being:mabon-ap-modron
+  context: { period: { from: 1974, to: 1974, precision: year } }
+  statement: >-
+    Aidan Kelly chose the name Mabon for the autumn equinox for his 1974
+    Pagan calendar, after the Welsh Mabon ap Modron; the magazine Green Egg
+    took up his new names, and from there they spread among Pagans.
+  evidenceClass: primaryHistorical
+  confidence: high
+  confidenceNote: The coiner's own account, written in 2017.
+  evidence:
+    - source: src:kelly-naming-2017
+      locator: "closing paragraphs"
+      quote: "so I picked “Mabon” as the name for the holiday in my calendar."
+      supports: true
+    - source: src:kelly-naming-2017
+      locator: "closing paragraphs"
+      quote: "began using them in Green Egg, whence they passed into the national Pagan vocabulary."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:mabon-in-culhwch
+  subject: being:mabon-ap-modron
+  predicate: appearsInMyth
+  object: "Culhwch and Olwen (Kilhwch and Olwen)"
+  objectIsLiteral: true
+  statement: >-
+    In the Welsh tale of Culhwch and Olwen, Mabon son of Modron was taken from
+    his mother at three nights old and is found imprisoned at Gloucester;
+    Arthur's company frees him. The pages read say nothing of autumn or the
+    equinox.
+  evidenceClass: primaryHistorical
+  confidence: moderate
+  confidenceNote: A literary tale in translation; its date is not established in what was read.
+  evidence:
+    - source: src:guest-mabinogion
+      locator: "p. 117"
+      quote: "He was taken from his mother when three nights old, and it is not known where he now is"
+      supports: true
+    - source: src:guest-mabinogion
+      locator: "p. 125"
+      quote: "And Arthur returned home, and Mabon with him at liberty."
+      supports: true
+  alternatives: [claim:kelly-mabon-rescued-from-underworld]
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:kelly-mabon-rescued-from-underworld
+  subject: being:mabon-ap-modron
+  predicate: interpretedAs
+  object: "a youth rescued from the underworld, like Kore"
+  objectIsLiteral: true
+  statement: >-
+    Kelly chose Mabon because he read him as a young man rescued from the
+    underworld, a northern parallel to the Greek Kore, whose Mysteries began
+    near the autumn equinox.
+  evidenceClass: historicalReconstruction
+  confidence: low
+  confidenceNote: >-
+    Kelly's comparison. In the translation read, Mabon is rescued from a
+    prison at Gloucester by Arthur's company, not from the underworld (Kelly
+    names Gwydion).
+  evidence:
+    - source: src:kelly-naming-2017
+      locator: "closing paragraphs"
+      quote: "the story of Mabon ap Modron (which translates as “Son of the Mother,” just as Kore simply meant “girl”)"
+      supports: true
+  alternatives: [claim:mabon-in-culhwch]
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:obod-alban-elfed
+  subject: festival:alban-elfed
+  predicate: keptBy
+  object: tradition:druidry-obod
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    OBOD keeps the autumn equinox as Alban Elfed, "the Light of the Water": the
+    balance of day and night, and the second harvest, of the fruit left on the
+    trees.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-alban-elfed
+      locator: introduction
+      quote: "Alban Elfed marks the balance of day and night before the darkness overtakes the light."
+      supports: true
+    - source: src:obod-alban-elfed
+      locator: introduction
+      quote: "It is also the time of the second harvest, usually of the fruit which has stayed on the trees and plants"
+      supports: true
+  notes: The page does not use the name Mabon.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:wicca-keeps-mabon
+  subject: festival:mabon
+  predicate: keptBy
+  object: tradition:wicca
+  context: { traditions: [tradition:wicca] }
+  statement: Wiccans mark the autumn equinox, called Mabon, as one of the eight festivals of the Wheel of the Year.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:openlearn-spiritual-revolution
+      locator: "section 3.2 'Wiccan life'"
+      quote: "the two equinoxes, in autumn (Mabon) and spring (Easter, or Ostara)"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ═════════════════════════════ LITHA (naming) ═════════════════════════════
+- id: claim:kelly-names-litha
+  subject: festival:litha
+  predicate: namedAfter
+  object: season:lida
+  context: { period: { from: 1974, to: 1974, precision: year } }
+  statement: >-
+    Kelly named the summer solstice Litha in 1974 from Bede's months
+    Forelitha and Afterlitha, reasoning "by analogy with Yule" that the
+    solstice between them must have been called Litha.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:kelly-naming-2017
+      locator: "paragraph on the Saxon calendar"
+      quote: "Obviously, by analogy with Yule, the summer solstice must have been called Litha."
+      supports: true
+  notes: Bede names the months (Lida); no source read names a festival Litha before 1974.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }

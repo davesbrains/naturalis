@@ -1,0 +1,7 @@
+id: festival:alban-elfed
+type: festival
+names: { en: Alban Elfed, alt: [Light of the Water] }
+wheelKey: mabon
+tradition: tradition:druidry-obod
+summary: The autumn-equinox festival of OBOD Druidry.
+date: { rule: solarEvent, event: septemberEquinox }

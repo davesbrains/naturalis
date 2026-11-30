@@ -1,0 +1,15 @@
+id: src:stow-survey-of-london
+type: source
+kind: primaryText
+citation:
+  author: John Stow
+  editor: C. L. Kingsford
+  title: "A Survey of London, reprinted from the text of 1603, vol. I"
+  publisher: "Oxford: Clarendon Press"
+  year: 1908
+  url: https://archive.org/stream/asurveylondon01stowgoog/asurveylondon01stowgoog_djvu.txt
+access: { licence: publicDomain, use: reproduce, checked: 2026-11-30 }
+reliability: { tier: A, note: "A Londoner's description of the city's customs." }
+written: { year: 1603, basis: "Kingsford's edition reprints the text of 1603" }
+seen: true
+notes: Read in archive.org OCR (rough); passage on p. 102, 'Of watches in London'.

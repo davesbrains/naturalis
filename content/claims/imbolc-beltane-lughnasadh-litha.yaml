@@ -1,0 +1,615 @@
+# Imbolc, Beltane, Lughnasadh and Litha (Phase 2). AI-assisted drafts for the
+# owner's review; each drafted only from a passage read on 2026-11-30, with its
+# locator. OCR quotations to be checked against the printed pages.
+
+# ═════════════════════════════ IMBOLC ═════════════════════════════════════
+- id: claim:oimelc-ewe-milk
+  subject: festival:oimelc
+  predicate: namedAfter
+  object: "ewe's milk"
+  objectIsLiteral: true
+  context: { traditions: [tradition:medieval-irish-literature], regions: [place:ireland] }
+  statement: >-
+    Cormac's Glossary explains óimelc, "the beginning of spring", as
+    "ewe-milk": the time when sheep's milk comes.
+  evidenceClass: primaryHistorical
+  confidence: moderate
+  confidenceNote: A medieval glossator's etymology; it shows what the word meant to him, not how the day was kept.
+  evidence:
+    - source: src:cormac-glossary
+      locator: "p. 127, under 'Ói'"
+      quote: "óimelc ('beginning of spring') i.e. ói-melg 'ewe-milk', i.e. that is the time that sheep's milk comes"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:bride-day-first-of-february
+  subject: festival:la-feill-bhride
+  predicate: occursDuring
+  object: "1 February (new style)"
+  objectIsLiteral: true
+  context: { traditions: [tradition:highland-gaelic], regions: [place:scotland] }
+  statement: >-
+    Carmichael recorded St Bride's Day in the Highlands as the first of
+    February new style, the thirteenth by the old style.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:carmichael-carmina-gadelica-1
+      locator: "p. 164"
+      quote: "La Feill Bhride, St. Bridget's Day, is the first of February, new style"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:bride-bed-on-brides-eve
+  subject: custom:leaba-bride
+  predicate: occursDuring
+  object: festival:la-feill-bhride
+  context: { traditions: [tradition:highland-gaelic], regions: [place:scotland] }
+  statement: >-
+    On Bride's Eve girls shaped a sheaf of corn into the likeness of a woman
+    and laid it in a cradle-basket, "the bed of Bride"; the household called
+    "Let Bride come in, Bride is welcome", and looked in the ashes for her
+    footprint.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:carmichael-carmina-gadelica-1
+      locator: "p. 167"
+      quote: "On Bride's Eve the girls of the townland fashion a sheaf of corn into the likeness of a woman."
+      supports: true
+    - source: src:carmichael-carmina-gadelica-1
+      locator: "p. 168"
+      quote: "'Thigeadh Bride steach, is e beatha Bride,' Let Bride come in, Bride is welcome."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:bride-day-serpent
+  subject: festival:la-feill-bhride
+  predicate: interpretedAs
+  object: "the day the serpent emerges from the knoll"
+  objectIsLiteral: true
+  context: { traditions: [tradition:highland-gaelic], regions: [place:scotland] }
+  statement: >-
+    Highland verses recorded by Carmichael call Bride's Day "the birthday of
+    Spring", when the serpent comes out of its hole in the hills, and a hymn
+    was sung to it.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:carmichael-carmina-gadelica-1
+      locator: "p. 169"
+      quote: "The serpent is supposed to emerge from its hollow among the hills on St. Bride's Day"
+      supports: true
+    - source: src:carmichael-carmina-gadelica-1
+      locator: "p. 173"
+      quote: "The Day of Bride, the birthday of Spring, / The serpent emerges from the knoll,"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:carmichael-serpent-worship
+  subject: festival:la-feill-bhride
+  predicate: interpretedAs
+  object: "a trace of serpent-worship"
+  objectIsLiteral: true
+  statement: >-
+    Carmichael himself suggested that the serpent verses "would seem to point
+    to serpent-worship".
+  evidenceClass: speculative
+  confidence: low
+  confidenceNote: The collector's own guess in 1900, offered without evidence beyond the verses.
+  evidence:
+    - source: src:carmichael-carmina-gadelica-1
+      locator: "p. 170"
+      quote: "These lines would seem to point to serpent-worship."
+      supports: true
+  interprets: claim:bride-day-serpent
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:obod-imbolc
+  subject: festival:imbolc
+  predicate: keptBy
+  object: tradition:druidry-obod
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    OBOD keeps Imbolc on or around 1 February in the northern hemisphere and
+    1 August in the southern, or when snowdrops cover the ground, as a feast
+    sacred to Brighid.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-imbolc
+      locator: "introduction"
+      quote: "On or around the 1st February in the northern hemisphere and 1st August in the southern"
+      supports: true
+    - source: src:obod-imbolc
+      locator: "essay 'Deeper into Imbolc' (Coifi)"
+      quote: "This Feast of Imbolc is sacred to the Lady, the child-woman, the virgin who is known as Brighid"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:wicca-keeps-imbolc
+  subject: festival:imbolc
+  predicate: keptBy
+  object: tradition:wicca
+  context: { traditions: [tradition:wicca] }
+  statement: Wiccans keep Imbolc as one of the four "quarter days" of the Wheel of the Year.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:openlearn-spiritual-revolution
+      locator: "section 3.2 'Wiccan life'"
+      quote: "and the four ‘quarter days’ (Imbolc, Beltane, Lugnasadh, and Samhain)."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ═════════════════════════════ BELTANE ════════════════════════════════════
+- id: claim:belltaine-two-fires
+  subject: festival:belltaine-medieval-ireland
+  predicate: interpretedAs
+  object: "the 'lucky fire': two fires made by druids, with cattle driven between them"
+  objectIsLiteral: true
+  context: { traditions: [tradition:medieval-irish-literature], regions: [place:ireland] }
+  statement: >-
+    Cormac's Glossary explains Belltaine, May Day, as "lucky fire": two fires
+    which druids made with incantations, to which cattle were brought against
+    the year's diseases, driven between them.
+  evidenceClass: primaryHistorical
+  confidence: moderate
+  confidenceNote: >-
+    A medieval glossator's explanation of a practice he attributes to
+    druids; the cattle-driving clause is a marginal addition.
+  evidence:
+    - source: src:cormac-glossary
+      locator: "p. 19, 'Belltaine'"
+      quote: "Belltaine 'May-day' i.e. bil-tene i.e. lucky fire, i.e. two fires which Druids used to make with great incantations,"
+      supports: true
+    - source: src:cormac-glossary
+      locator: "p. 19, 'Belltaine' (marginal addition)"
+      quote: "they used to drive the cattle between them"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:pennant-beltein-1769
+  subject: custom:beltane-caudle
+  predicate: occursDuring
+  object: festival:beltane-highlands
+  context: { traditions: [tradition:highland-gaelic], regions: [place:scotland] }
+  statement: >-
+    Pennant records that on 1 May the herdsmen of every village held their
+    Bel-tein: they cooked a caudle of eggs, butter, oatmeal and milk on a fire
+    in a square trench, and threw pieces of a knobbed cake over their
+    shoulders to beings who might protect or harm the flocks.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:pennant-tour-in-scotland
+      locator: "p. 95, margin 'Bel-tein'"
+      quote: "On the 1st of May, the herdsmen of every village hold their Bel-tein, a rural sacrifice"
+      supports: true
+      note: OCR reads "I ft" and long s as f; normalised here.
+    - source: src:pennant-tour-in-scotland
+      locator: "p. 95"
+      quote: "This I give to thee, O Fox! spare thou my lambs"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:carmichael-beltane-need-fire
+  subject: custom:need-fire
+  predicate: occursDuring
+  object: festival:beltane-highlands
+  context: { traditions: [tradition:highland-gaelic], regions: [place:scotland], period: { to: 1900, precision: decade } }
+  statement: >-
+    Carmichael recorded that on May Day all the fires of a district were put
+    out and a need-fire made on the knoll; it was divided in two and people
+    and cattle rushed through for purification. He describes this as a past
+    custom ("in the time of her father").
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:carmichael-carmina-gadelica-1
+      locator: "p. 182, headnote to 'Am Beannachadh Bealltain'"
+      quote: "On May Day all the fires of the district were extinguished and 'tein eigin,' need-fire, produced on the knoll."
+      supports: true
+    - source: src:carmichael-carmina-gadelica-1
+      locator: "p. 183"
+      quote: "In the time of her father the people made the need-fire on the knoll"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:beltane-blessing-christian
+  subject: festival:beltane-highlands
+  predicate: interpretedAs
+  object: "a blessing of flocks and cattle, addressed to Mary and the Trinity"
+  objectIsLiteral: true
+  context: { traditions: [tradition:highland-gaelic], regions: [place:scotland] }
+  statement: >-
+    The Beltane blessings Carmichael collected are Christian prayers for the
+    flocks and cattle, addressed to the Trinity and to Mary.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:carmichael-carmina-gadelica-1
+      locator: "p. 187, 'The Beltane Blessing'"
+      quote: "Mary, thou mother of saints, / Bless our flocks and bearing kine,"
+      supports: true
+    - source: src:carmichael-carmina-gadelica-1
+      locator: "p. 183, 'Am Beannachadh Bealltain'"
+      quote: "Bless, O Threefold true and bountiful,"
+      supports: true
+      note: OCR reads "BuxEss".
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:obod-beltane
+  subject: festival:beltane
+  predicate: keptBy
+  object: tradition:druidry-obod
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    OBOD keeps Beltane on or around 1 May in the northern hemisphere and
+    1 November in the southern, as the beginning of summer; some wait for the
+    May tree to flower.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-beltane
+      locator: "introduction"
+      quote: "On or around 1st May in the northern hemisphere and 1st November in the southern"
+      supports: true
+    - source: src:obod-beltane
+      locator: "introduction"
+      quote: "Some celebrate Beltane on the dates given above"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:obod-beltane-belenus
+  subject: festival:beltane
+  predicate: interpretedAs
+  object: "a festival of the god Belenus"
+  objectIsLiteral: true
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    An essay on OBOD's Beltane page says that many Druids believe Beltane
+    honours the continental Celtic god Belenus.
+  evidenceClass: historicalReconstruction
+  confidence: low
+  confidenceNote: Offered as a belief, with no source; a scholarly view of the name is needed.
+  evidence:
+    - source: src:obod-beltane
+      locator: "section 'Deeper into Beltane'"
+      quote: "many of us believe Beltane honors the ancient continental Celtic sun and healer God, Belenus"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:wicca-keeps-beltane
+  subject: festival:beltane
+  predicate: keptBy
+  object: tradition:wicca
+  context: { traditions: [tradition:wicca] }
+  statement: Wiccans keep Beltane as one of the four "quarter days" of the Wheel of the Year.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:openlearn-spiritual-revolution
+      locator: "section 3.2 'Wiccan life'"
+      quote: "and the four ‘quarter days’ (Imbolc, Beltane, Lugnasadh, and Samhain)."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ═════════════════════════════ LUGHNASADH ═════════════════════════════════
+- id: claim:lugnasad-festival-of-lug
+  subject: festival:lugnasad-medieval-ireland
+  predicate: namedAfter
+  object: "Lug mac Ethne"
+  objectIsLiteral: true
+  context: { traditions: [tradition:medieval-irish-literature], regions: [place:ireland] }
+  statement: >-
+    Cormac's Glossary explains Lugnasad as a festival or game of Lug mac
+    Ethne, celebrated by him at the beginning of autumn.
+  evidenceClass: primaryHistorical
+  confidence: moderate
+  confidenceNote: A glossator's explanation of a name, in the glossary's additional articles.
+  evidence:
+    - source: src:cormac-glossary
+      locator: "p. 99, 'Lugnasad' (Additional Articles)"
+      quote: "i.e. a festival or game of Lugh mac Ethne or Ethlenn, which was celebrated by him in the beginning of autumn."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:tailtiu-fair-at-lugnasad
+  subject: custom:fair-of-tailtiu
+  predicate: occursDuring
+  object: festival:lugnasad-medieval-ireland
+  context: { traditions: [tradition:medieval-irish-literature], regions: [place:ireland] }
+  statement: >-
+    The Dindshenchas poem on Tailtiu says she died about the calends of
+    August, on the Lugnasad of Lug, and that the chief fair of Ireland was
+    held around her grave.
+  evidenceClass: primaryHistorical
+  confidence: moderate
+  confidenceNote: Place-lore poetry, explaining a fair by a story; it shows the fair was associated with Lugnasad, not how old it was.
+  evidence:
+    - source: src:gwynn-metrical-dindshenchas-4
+      locator: "'Taltiu', p. 151 (approx.)"
+      quote: "About the Calends of August she died, on a Monday, on the Lugnasad of Lug"
+      supports: true
+    - source: src:gwynn-metrical-dindshenchas-4
+      locator: "'Taltiu', p. 151 (approx.)"
+      quote: "round her grave from that Monday forth is held the chief Fair of noble Erin."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:odonovan-lugnasad-is-lammas
+  subject: festival:lugnasad-medieval-ireland
+  predicate: interpretedAs
+  object: "Lammas-day, 1 August"
+  objectIsLiteral: true
+  context: { regions: [place:ireland] }
+  statement: >-
+    O'Donovan noted that in his day Lugnassadh was still the Irish name for
+    Lammas-day, and that the fair had been held at Tailtin in Meath.
+  evidenceClass: scholarlyInterpretation
+  confidence: high
+  evidence:
+    - source: src:cormac-glossary
+      locator: "p. 99, O'Donovan's note to 'Lugnasad'"
+      quote: "Lugnassadh is still the name for Lammas-day. The fair was held at Tailtin In Meath."
+      supports: true
+      written: 1868
+      note: O'Donovan's 19th-century note, published 1868.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:obod-lughnasadh
+  subject: festival:lughnasadh
+  predicate: keptBy
+  object: tradition:druidry-obod
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    OBOD keeps Lughnasadh on or around 1 August in the northern hemisphere and
+    1 February in the southern, as the first of two harvest festivals, with
+    the ritual cutting of the first grain.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-lughnasadh
+      locator: "introduction"
+      quote: "On or around the 1st August in the northern hemisphere, 1st February in the southern,"
+      supports: true
+    - source: src:obod-lughnasadh
+      locator: "section 'Lughnasadh Rituals'"
+      quote: "The celebration of Lughnasadh includes the ritual cutting of the first grain and an offering thereof,"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:obod-lammas-in-chronicle
+  subject: festival:lughnasadh
+  predicate: attestedIn
+  object: "the Anglo-Saxon Chronicle, 921, as 'Feast of the First Fruits'"
+  objectIsLiteral: true
+  statement: >-
+    An essay on OBOD's page says Lammas is first mentioned in the Anglo-Saxon
+    Chronicle in 921 as the "Feast of the First Fruits".
+  evidenceClass: disputed
+  confidence: contested
+  confidenceNote: "Not yet checked: the Chronicle (Giles's translation) was read only up to 495, and no Lammas entry has been seen."
+  evidence:
+    - source: src:obod-lughnasadh
+      locator: "essay 'Deeper Into Lughnasadh'"
+      quote: "As such it is first mentioned in old anglo-saxon chronicles as early as 921 CE as \"Feast of the First Fruits\"."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:wicca-keeps-lughnasadh
+  subject: festival:lughnasadh
+  predicate: keptBy
+  object: tradition:wicca
+  context: { traditions: [tradition:wicca] }
+  statement: Wiccans keep Lughnasadh as one of the four "quarter days" of the Wheel of the Year.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:openlearn-spiritual-revolution
+      locator: "section 3.2 'Wiccan life'"
+      quote: "and the four ‘quarter days’ (Imbolc, Beltane, Lugnasadh, and Samhain)."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+# ═════════════════════════════ LITHA ══════════════════════════════════════
+- id: claim:lida-months-gentle-breezes
+  subject: season:lida
+  predicate: namedAfter
+  object: "the gentle, navigable weather of June and July"
+  objectIsLiteral: true
+  context: { traditions: [tradition:anglo-saxon-paganism], regions: [place:england], period: { to: 725, precision: decade } }
+  statement: >-
+    Bede names June and July Lida in the Old English year, and explains the
+    name as "gentle" or "navigable", because the breezes are calm and the sea
+    can be sailed in both months.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:bede-de-temporum-ratione
+      locator: ch. 15
+      quote: "Junius Lida, Julius similiter Lida"
+      supports: true
+    - source: src:bede-de-temporum-ratione
+      locator: ch. 15
+      quote: "quod in utroque mense et blanda sit serenitas aurarum"
+      supports: true
+  notes: Bede's spelling is Lida; the modern festival name Litha is a later form.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:thrilidi-leap-year
+  subject: season:lida
+  predicate: interpretedAs
+  object: "the place of the leap month: a year of three Lida months"
+  objectIsLiteral: true
+  context: { traditions: [tradition:anglo-saxon-paganism], regions: [place:england], period: { to: 725, precision: decade } }
+  statement: >-
+    When the heathen English added a leap month, Bede says, they added it in
+    summer, so that the year had three months called Lida and was named
+    Thrilidi.
+  evidenceClass: primaryHistorical
+  confidence: high
+  evidence:
+    - source: src:bede-de-temporum-ratione
+      locator: ch. 15
+      quote: "et ob id annus ille Thrilidi cognominabatur"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:stow-midsummer-bonfires
+  subject: custom:midsummer-bonfires
+  predicate: occursDuring
+  object: festival:midsummer-eve-london
+  context: { traditions: [tradition:english-folk], regions: [place:london] }
+  statement: >-
+    Stow records that in June and July, on the vigils of festival days,
+    bonfires were usually made in the streets of London.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:stow-survey-of-london
+      locator: "vol. I p. 102, 'Of watches in London'"
+      quote: "there were usually made Bonefiers in the streetes"
+      supports: true
+      note: OCR "vsually"; normalised.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:stow-midsummer-greenery
+  subject: custom:midsummer-greenery
+  predicate: occursDuring
+  object: festival:midsummer-eve-london
+  context: { traditions: [tradition:english-folk], regions: [place:london] }
+  statement: >-
+    On the vigil of St John, Stow says, every door was shaded with green
+    birch, long fennel, St John's wort, orpine and white lilies, with glass
+    lamps burning all night.
+  evidenceClass: recordedFolklore
+  confidence: high
+  evidence:
+    - source: src:stow-survey-of-london
+      locator: "vol. I p. 102"
+      quote: "euery mans doore being shadowed with greene Birch, long Fennel"
+      supports: true
+    - source: src:stow-survey-of-london
+      locator: "vol. I p. 102"
+      quote: "had also Lampes of glasse, with oyle burning in them all the night"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:obod-alban-hefin
+  subject: festival:alban-hefin
+  predicate: keptBy
+  object: tradition:druidry-obod
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    OBOD keeps Alban Hefin at the summer solstice, 21 or 22 June in the
+    northern hemisphere and 21 or 22 December in the southern, as the time of
+    greatest light and a festival of joy.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-alban-hefin
+      locator: "introduction"
+      quote: "The Summer Solstice is on the 21/22 June in the Northern Hemisphere and the 21/22 December in the Southern Hemisphere."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:druids-at-stonehenge-midsummer
+  subject: festival:alban-hefin
+  predicate: observedAt
+  object: archaeologicalSite:stonehenge
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    Modern Druid orders, OBOD among them, gather at Stonehenge at the summer
+    solstice to watch the first rays of the Sun above the Heel Stone.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:obod-alban-hefin
+      locator: "section 'Deeper into Alban Hefin'"
+      quote: "Today many modern druid orders, including The Order of Bards Ovates & Druids, gather here"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:obod-proto-druids
+  subject: festival:alban-hefin
+  predicate: interpretedAs
+  object: "a festival of 'proto-Druids' of the New Stone Age"
+  objectIsLiteral: true
+  context: { traditions: [tradition:druidry-obod] }
+  statement: >-
+    OBOD's page says the summer solstice was of tremendous importance to the
+    "proto-Druids of the New Stone Age".
+  evidenceClass: speculative
+  confidence: low
+  confidenceNote: An unsourced statement that projects a later name (druids) onto Neolithic builders.
+  evidence:
+    - source: src:obod-alban-hefin
+      locator: "section 'Deeper into Alban Hefin'"
+      quote: "The Summer Solstice time was an event of tremendous importance to the proto-Druids of the New Stone Age"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:stonehenge-solstice-axis
+  subject: archaeologicalSite:stonehenge
+  predicate: alignedWith
+  object: "the Sun at the solstices"
+  objectIsLiteral: true
+  statement: >-
+    English Heritage states that Stonehenge was built to align with the Sun on
+    the solstices: at the summer solstice the Sun rises behind the Heel Stone
+    and its first rays shine into the heart of the monument.
+  evidenceClass: archaeological
+  confidence: high
+  confidenceNote: Stated by the monument's guardian; the archaeological reports should be added as sources.
+  evidence:
+    - source: src:english-heritage-stonehenge-solstice
+      locator: "introduction"
+      quote: "On the summer solstice, the sun rises behind the Heel Stone in the north-east part of the horizon"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:wicca-keeps-litha
+  subject: festival:litha
+  predicate: keptBy
+  object: tradition:wicca
+  context: { traditions: [tradition:wicca] }
+  statement: Wiccans keep the summer solstice as Litha, or Midsummer, one of the eight festivals of the Wheel of the Year.
+  evidenceClass: modernReligious
+  confidence: high
+  evidence:
+    - source: src:openlearn-spiritual-revolution
+      locator: "section 3.2 'Wiccan life'"
+      quote: "the two solstices in summer (Litha, or Midsummer) and winter (Yule)"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }

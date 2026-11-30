@@ -1,0 +1,19 @@
+id: src:kelly-naming-2017
+type: source
+kind: primaryText
+citation:
+  author: Aidan Kelly
+  title: "About Naming Ostara, Litha, and Mabon"
+  publisher: "Patheos (blog 'Aidan Kelly')"
+  year: 2017
+  url: https://www.patheos.com/blogs/aidankelly/2017/05/naming-ostara-litha-mabon/
+access: { licence: copyrighted, use: quoteShort, checked: 2026-11-30 }
+reliability:
+  tier: B
+  note: >-
+    The first-hand account of the person who coined the names, written about
+    43 years after the event; authoritative for what he did and why, not for
+    his historical arguments.
+written: { year: 2017, basis: "Article URL dated 2017/05" }
+seen: true
+notes: Read in the browser (the site refuses automated reading).

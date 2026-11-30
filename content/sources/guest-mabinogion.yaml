@@ -1,0 +1,14 @@
+id: src:guest-mabinogion
+type: source
+kind: translation
+citation:
+  author: "Anonymous (medieval Welsh tale, Culhwch ac Olwen)"
+  translator: Lady Charlotte Guest
+  title: "The Mabinogion: 'Kilhwch and Olwen' (Everyman reprint)"
+  publisher: "London: J. M. Dent & Sons"
+  year: 1910
+  url: https://archive.org/stream/TheMabinogionGuest1877/The_Mabinogion_Guest_1910_djvu.txt
+access: { licence: publicDomain, use: reproduce, checked: 2026-11-30 }
+reliability: { tier: A, note: "A 19th-century translation of a medieval Welsh tale; the tale's date is not established in what was read." }
+seen: true
+notes: Read in archive.org OCR, pp. 108–126 of the 1910 reprint (first edition of this edition 1906).

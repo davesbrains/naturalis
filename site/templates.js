@@ -198,7 +198,7 @@ export function evidenceTimeline(claims, vocab) {
     let describesText = '';
     if (p?.from !== undefined && p?.to !== undefined && p.to < c.recorded.year) {
       describes = `<span class="tl-describes" style="left:${x(p.from)}%;width:${Math.max(0.6, x(p.to) - x(p.from))}%"></span>`;
-      describesText = `describes ${p.from}–${p.to}`;
+      describesText = p.from === p.to ? `describes ${p.from}` : `describes ${p.from}–${p.to}`;
     } else if (p?.to !== undefined && p.from === undefined && p.to <= c.recorded.year) {
       const from = Math.max(start, p.to - 150);
       describes = `<span class="tl-describes tl-open" style="left:${x(from)}%;width:${x(p.to) - x(from)}%"></span>`;
@@ -228,7 +228,7 @@ export function festivalProfilePage(page, { vocab, root, sourceById }) {
     const list = claims.filter((c) => s.families.includes(c.family));
     if (!list.length) return '';
     return `<section class="profile-section" id="${s.id}"><h2>${esc(s.title)}</h2><p class="muted">${esc(s.intro)}</p>${list.map((c) => claimCard(c, { vocab, root, sourceById, showSubject: true })).join('\n')}</section>`;
-  }).join('\n');
+  }).filter(Boolean).join('\n');
   const groupList = group.map((g) => `<li><a href="${root}${entityPath(g.id)}">${esc(g.label)}</a>${g.tradition ? ` <span class="muted">(${esc(g.tradition)})</span>` : ''}${g.summary ? `: ${esc(g.summary)}` : ''}</li>`).join('');
   const sourceList = sources.map((s) => `<li><a href="${root}${entityPath(s.id)}">${esc(s.citation.title)}</a>${s.citation.author ? `, ${esc(s.citation.author)}` : ''}${s.written ? ` (written ${s.written.approx ? 'c. ' : ''}${s.written.year})` : ''}</li>`).join('');
   return {
@@ -237,11 +237,12 @@ export function festivalProfilePage(page, { vocab, root, sourceById }) {
   <header class="entity-header"><p class="kicker">Festival of the Wheel</p><h1>${esc(e.label)}</h1></header>
   ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : ''}
   <section class="in-context" data-entity="${esc(e.id)}" ${e.date ? `data-date-rule="${esc(JSON.stringify(e.date))}"` : ''}><h2>In context</h2><p class="muted">Set the date and place above to see this festival in context.</p></section>
-  <section class="profile-timeline" id="timeline"><h2>Old and new: the evidence timeline</h2>
+  ${!claims.length ? '<p class="notice">The evidence for this festival is being checked and will appear here once each claim has been reviewed against its source.</p>' : ''}
+  ${claims.length ? `<section class="profile-timeline" id="timeline"><h2>Old and new: the evidence timeline</h2>
     <p>Each line is one piece of evidence, placed at the year its source was written. Where it describes an earlier time, a pale bar shows how far back. ${old.length} come from older writings; ${modern.length} describe practice today.${undated.length ? ` ${undated.length} more cannot yet be dated and appear only in the sections below.` : ''}</p>
     ${evidenceTimeline(claims, vocab)}
-  </section>
-  ${sections || '<p class="muted">No published evidence yet.</p>'}
+  </section>` : ''}
+  ${sections}
   ${groupList ? `<section class="profile-group" id="across-traditions"><h2>The same season, across traditions</h2><p class="muted">These festivals are gathered here because they fall at the same season, not because one descends from another; any link between them is a claim above, with its evidence.</p><ul>${groupList}</ul></section>` : ''}
   <section class="sources"><h2>Sources</h2>${sourceList ? `<ul>${sourceList}</ul>` : '<p class="muted">None yet.</p>'}</section>
 </article>`,
