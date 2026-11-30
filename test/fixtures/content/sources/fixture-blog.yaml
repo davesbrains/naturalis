@@ -1,0 +1,7 @@
+# FICTIONAL test fixture source.
+id: src:fixture-blog
+type: source
+kind: popular
+citation: { title: "A Popular Web Page (fictional)" }
+access: { licence: copyrighted, use: referenceOnly }
+reliability: { tier: D }

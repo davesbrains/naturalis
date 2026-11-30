@@ -1,0 +1,96 @@
+#!/usr/bin/env node
+/**
+ * Build Naturalis into dist/ (ADR-0005):
+ *   1. load and validate the knowledge repository (fails on errors);
+ *   2. write JSON indexes (dist/data/);
+ *   3. copy the engine, instruments, scripts, assets and astronomy-engine;
+ *   4. wrap hand-written pages (site/pages/**.html) in the layout;
+ *   5. generate a page for every entity and every source.
+ *
+ * Usage: node scripts/build.js [--fixtures]   (--fixtures adds the fictional
+ * test content, to exercise generated pages before real content exists)
+ */
+
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadKnowledge, validateKnowledge, buildIndexes, VOCAB } from '../knowledge/index.js';
+import { layout, entityPage, sourcePage, entityPath, esc } from '../site/templates.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = join(ROOT, 'dist');
+const withFixtures = process.argv.includes('--fixtures');
+
+const write = (path, text) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text); };
+const rootFor = (relPath) => '../'.repeat(relPath.split('/').filter(Boolean).length - 1) || './';
+
+// 1. Knowledge
+const merge = (a, b) => ({ entities: [...a.entities, ...b.entities], claims: [...a.claims, ...b.claims], sources: [...a.sources, ...b.sources] });
+let knowledge = loadKnowledge(join(ROOT, 'content'));
+if (withFixtures) knowledge = merge(knowledge, loadKnowledge(join(ROOT, 'test/fixtures/content')));
+const { errors, warnings } = validateKnowledge(knowledge);
+for (const w of warnings) console.warn(`warning: ${w.file} ${w.id ?? ''}: ${w.message}`);
+if (errors.length) {
+  for (const e of errors) console.error(`error: ${e.file} ${e.id ?? ''}: ${e.message}`);
+  console.error(`build failed: ${errors.length} content error(s)`);
+  process.exit(1);
+}
+const indexes = buildIndexes(knowledge);
+
+// 2–3. Clean, data, static files
+rmSync(DIST, { recursive: true, force: true });
+write(join(DIST, 'data/by-type.json'), JSON.stringify(indexes.byType));
+write(join(DIST, 'data/search.json'), JSON.stringify(indexes.search));
+write(join(DIST, 'data/edges.json'), JSON.stringify(indexes.edges));
+const festivals = indexes.pages.filter((p) => p.entity.type === 'festival').map((p) => ({
+  id: p.entity.id, label: p.entity.label, tradition: p.entity.tradition ?? null, date: p.entity.date ?? null, path: entityPath(p.entity.id),
+}));
+write(join(DIST, 'data/festivals.json'), JSON.stringify(festivals));
+for (const dir of ['engine', 'instruments']) cpSync(join(ROOT, dir), join(DIST, dir), { recursive: true });
+cpSync(join(ROOT, 'site/js'), join(DIST, 'js'), { recursive: true });
+cpSync(join(ROOT, 'site/assets'), join(DIST, 'assets'), { recursive: true });
+cpSync(join(ROOT, 'node_modules/astronomy-engine/esm/astronomy.js'), join(DIST, 'vendor/astronomy-engine.js'));
+writeFileSync(join(DIST, '.nojekyll'), '');
+
+// 4. Hand-written pages: site/pages/<path>.html; first line `<!-- title: … | active: … | scripts: a.js, b.js -->`
+function pagesIn(dir) {
+  return readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? pagesIn(join(dir, n)) : n.endsWith('.html') ? [join(dir, n)] : []));
+}
+let handWritten = 0;
+for (const file of pagesIn(join(ROOT, 'site/pages'))) {
+  const rel = relative(join(ROOT, 'site/pages'), file).replace(/\\/g, '/');
+  const out = rel.endsWith('index.html') ? rel : rel.replace(/\.html$/, '/index.html');
+  const text = readFileSync(file, 'utf8');
+  const meta = Object.fromEntries((/^<!--(.*?)-->/s.exec(text)?.[1] ?? '').split('|').map((kv) => kv.split(':').map((s) => s.trim())).filter((kv) => kv[0]));
+  const body = text.replace(/^<!--.*?-->\s*/s, '');
+  write(join(DIST, out), layout({
+    title: meta.title ?? 'Naturalis', description: meta.description, root: rootFor(out), active: meta.active ?? null,
+    body, scripts: (meta.scripts ?? '').split(',').map((s) => s.trim()).filter(Boolean),
+  }));
+  handWritten += 1;
+}
+
+// 5. Generated pages
+const sourceById = new Map(knowledge.sources.map((s) => [s.id, s]));
+const sectionOf = (path) => `${path.split('/')[0]}/`;
+for (const page of indexes.pages) {
+  const out = `${entityPath(page.entity.id)}index.html`;
+  const root = rootFor(out);
+  const p = entityPage(page, { vocab: VOCAB, root, sourceById });
+  write(join(DIST, out), layout({ title: p.title, root, active: sectionOf(out), body: p.body, scripts: p.scripts }));
+}
+for (const sp of indexes.sourcePages) {
+  const out = `${entityPath(sp.source.id)}index.html`;
+  const root = rootFor(out);
+  const p = sourcePage(sp, { root });
+  write(join(DIST, out), layout({ title: p.title, root, active: 'library/', body: p.body }));
+}
+// Library index: every source.
+const libraryList = knowledge.sources.map((s) => `<li><a href="${s.id.split(':')[1]}/">${esc(s.citation.title)}</a></li>`).join('');
+write(join(DIST, 'library/index.html'), layout({
+  title: 'Library', root: '../', active: 'library/',
+  body: `<h1>Library</h1><p>Every source cited in Naturalis, with the claims it supports.</p>${libraryList ? `<ul>${libraryList}</ul>` : '<p class="muted">No sources yet.</p>'}`,
+}));
+
+console.log(`built dist/: ${handWritten} hand-written pages, ${indexes.pages.length} entity pages, ${indexes.sourcePages.length} source pages; `
+  + `${knowledge.claims.length} claims (${indexes.edges.length} published edges), ${warnings.length} warning(s)${withFixtures ? ' [with fictional fixtures]' : ''}`);

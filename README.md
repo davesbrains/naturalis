@@ -12,11 +12,27 @@ the cycles of the sky, the seasons and the land, connecting astronomy,
 festivals, plants and myth, with the evidence for every connection in
 view.
 
-**Status:** Phase 0 (discovery and architecture) complete; Phase 1
-(foundation) next. No application code yet; the site is not deployed.
+**Status:** Phase 1 (foundation) in progress. The site is not deployed yet.
 
 **License:** © the author, all rights reserved (code and content). The
 repository is public for reading; no reuse license is granted yet.
+
+## Development
+
+Requires Node 20+.
+
+```bash
+npm install
+npm test                          # engine, calendar, context and knowledge tests
+node scripts/build.js --fixtures  # build dist/ (--fixtures adds fictional test content)
+node scripts/serve.js             # http://localhost:5174/
+node scripts/check.js             # browser checks: errors, accessibility (axe), keyboard, URL context
+```
+
+Layout: `engine/` (science), `knowledge/` (content validation and indexes),
+`instruments/` (D3), `site/` (pages, templates, styles, page scripts),
+`content/` (the knowledge repository), `schema/` (JSON Schemas and
+vocabularies), `scripts/` (build, serve, check).
 
 ## Documents
 

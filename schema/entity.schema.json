@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "entity.schema.json",
+  "title": "Entity",
+  "description": "Common shape of every entity; type-specific fields are checked in knowledge/validate.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "names"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-zA-Z]+:[a-z0-9-]+$" },
+    "type": { "type": "string" },
+    "names": {
+      "type": "object",
+      "properties": { "scientific": { "type": "string" } },
+      "additionalProperties": { "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }, { "type": "object" }] }
+    },
+    "summary": { "type": "string" },
+    "tradition": { "type": "string" },
+    "period": { "$ref": "#/$defs/period" },
+    "date": { "type": "object", "description": "Festival date rule (engine/calendar evaluateDateRule)." },
+    "location": {
+      "type": "object", "additionalProperties": false, "required": ["latitude", "longitude"],
+      "properties": { "latitude": { "type": "number" }, "longitude": { "type": "number" }, "precision": { "type": "string" } }
+    },
+    "taxonomy": { "type": "object" },
+    "season": { "type": "object" },
+    "safety": { "type": "object", "required": ["statement", "source"], "properties": { "statement": { "type": "string" }, "source": { "type": "string" } } },
+    "externalIds": { "type": "object", "additionalProperties": { "type": ["string", "null"] } },
+    "illustration": { "type": "string" },
+    "prose": { "type": "string" },
+    "status": { "enum": ["draft", "reviewed", "published"] }
+  },
+  "$defs": {
+    "period": {
+      "type": "object", "additionalProperties": false, "required": ["precision"],
+      "properties": { "from": { "type": "integer" }, "to": { "type": "integer" }, "precision": { "type": "string" } }
+    }
+  }
+}

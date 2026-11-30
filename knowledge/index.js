@@ -1,0 +1,178 @@
+/**
+ * knowledge — load, validate and index the knowledge repository (docs/04,
+ * docs/05, docs/15). Runs in Node at build time; never in the browser.
+ *
+ * Layout read: <root>/entities/**.yaml (one entity per file),
+ * <root>/claims/*.yaml (a list of claims per file), <root>/sources/*.yaml
+ * (one source per file).
+ */
+
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { load as loadYaml } from 'js-yaml';
+import Ajv from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
+
+const SCHEMA_DIR = new URL('../schema/', import.meta.url);
+const readJson = (name) => JSON.parse(readFileSync(new URL(name, SCHEMA_DIR)));
+export const VOCAB = loadYaml(readFileSync(new URL('vocab/vocabularies.yaml', SCHEMA_DIR), 'utf8'));
+
+function yamlFiles(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return yamlFiles(path);
+    return /\.ya?ml$/.test(name) ? [path] : [];
+  }).sort();
+}
+
+/** Read every content file under `root`: { entities, claims, sources, files } with the file each came from. */
+export function loadKnowledge(root) {
+  const read = (path) => ({ data: loadYaml(readFileSync(path, 'utf8')), file: relative(root, path) });
+  const entities = yamlFiles(join(root, 'entities')).map(read).map(({ data, file }) => ({ ...data, _file: file }));
+  const sources = yamlFiles(join(root, 'sources')).map(read).map(({ data, file }) => ({ ...data, _file: file }));
+  const claims = yamlFiles(join(root, 'claims')).flatMap((path) => {
+    const { data, file } = read(path);
+    return (Array.isArray(data) ? data : []).map((c) => ({ ...c, _file: file }));
+  });
+  return { entities, claims, sources };
+}
+
+const strip = ({ _file, ...rest }) => rest;
+
+/**
+ * Validate a loaded knowledge set. Returns { errors, warnings }, each a list
+ * of { file, id, message }. Errors fail the build (docs/15 §2).
+ */
+export function validateKnowledge({ entities, claims, sources }) {
+  const ajv = new Ajv({ allErrors: true, strict: false });
+  addFormats(ajv);
+  const entitySchema = readJson('entity.schema.json');
+  ajv.addSchema(entitySchema);
+  const checkEntity = ajv.compile({ $ref: 'entity.schema.json' });
+  const checkClaim = ajv.compile(readJson('claim.schema.json'));
+  const checkSource = ajv.compile(readJson('source.schema.json'));
+  const errors = [];
+  const warnings = [];
+  const err = (item, message) => errors.push({ file: item._file, id: item.id, message });
+  const warn = (item, message) => warnings.push({ file: item._file, id: item.id, message });
+  const schemaErrors = (item, fn) => { if (!fn(strip(item))) for (const e of fn.errors) err(item, `schema: ${e.instancePath || '(root)'} ${e.message}`); };
+
+  // Unique ids across the whole repository.
+  const seen = new Map();
+  for (const item of [...entities, ...claims, ...sources]) {
+    if (seen.has(item.id)) err(item, `duplicate id (also in ${seen.get(item.id)})`);
+    else seen.set(item.id, item._file);
+  }
+
+  const sourceById = new Map(sources.map((s) => [s.id, s]));
+  const entityIds = new Set(entities.map((e) => e.id));
+  const claimById = new Map(claims.map((c) => [c.id, c]));
+
+  for (const s of sources) {
+    schemaErrors(s, checkSource);
+    if (s.kind && !VOCAB.sourceKinds.includes(s.kind)) err(s, `unknown source kind "${s.kind}"`);
+    if (s.reliability && !VOCAB.reliabilityTiers.includes(s.reliability.tier)) err(s, `unknown reliability tier "${s.reliability.tier}"`);
+    if (s.access && !VOCAB.allowedLicences.includes(s.access.licence)) err(s, `licence "${s.access.licence}" is not on the allowed list (ADR-0007)`);
+    if (s.access?.licence === 'copyrighted' && s.access.use === 'reproduce') err(s, 'a copyrighted source cannot be reproduced; use quoteShort or referenceOnly');
+    if (s.seen === false && !s.citedIn) err(s, 'a source not seen must say where it is cited (citedIn)');
+  }
+
+  const names = new Map();
+  for (const e of entities) {
+    schemaErrors(e, checkEntity);
+    if (e.type && !VOCAB.entityTypes.includes(e.type)) err(e, `unknown entity type "${e.type}"`);
+    if (e.id && e.type && !e.id.startsWith(`${e.type}:`)) err(e, `id must start with "${e.type}:"`);
+    if (e.type === 'plant' && !e.names?.scientific) err(e, 'a plant needs a scientific name');
+    if (e.type === 'festival' && !e.date) warn(e, 'festival has no date rule');
+    if (e.safety?.source && !sourceById.has(e.safety.source)) err(e, `safety source ${e.safety.source} does not exist`);
+    if (e.tradition && !entityIds.has(e.tradition)) err(e, `tradition ${e.tradition} does not exist`);
+    if (e.period?.from !== undefined && e.period?.to !== undefined && e.period.from > e.period.to) err(e, 'period ends before it begins');
+    // Duplicate detection: same scientific name, or same primary name within a type.
+    const key = e.names?.scientific ? `sci:${e.names.scientific.toLowerCase()}` : `${e.type}:${String(e.names?.en ?? '').toLowerCase()}:${e.tradition ?? ''}`;
+    if (names.has(key) && key.split(':')[1]) warn(e, `possible duplicate of ${names.get(key)}`);
+    else names.set(key, e.id);
+  }
+
+  for (const c of claims) {
+    schemaErrors(c, checkClaim);
+    if (!(c.predicate in VOCAB.predicates)) err(c, `unknown predicate "${c.predicate}"`);
+    if (c.predicate === 'associatedWith') warn(c, 'generic predicate "associatedWith": use a more specific one');
+    const cls = VOCAB.evidenceClasses[c.evidenceClass];
+    if (!cls) err(c, `unknown evidence class "${c.evidenceClass}"`);
+    if (!VOCAB.confidence.includes(c.confidence)) err(c, `unknown confidence "${c.confidence}"`);
+    if (!VOCAB.status.includes(c.status)) err(c, `unknown status "${c.status}"`);
+    if (c.confidence && c.confidence !== 'high' && !c.confidenceNote && !c.notes) warn(c, 'confidence below high without a note explaining why');
+    if (!entityIds.has(c.subject)) err(c, `subject ${c.subject} does not exist`);
+    if (!c.objectIsLiteral && !entityIds.has(c.object)) err(c, `object ${c.object} does not exist`);
+    for (const t of c.context?.traditions ?? []) if (!entityIds.has(t)) err(c, `context tradition ${t} does not exist`);
+    for (const r of c.context?.regions ?? []) if (!entityIds.has(r)) err(c, `context region ${r} does not exist`);
+    for (const a of c.alternatives ?? []) if (!claimById.has(a)) err(c, `alternative ${a} does not exist`);
+    if (c.interprets && !claimById.has(c.interprets)) err(c, `interprets ${c.interprets}, which does not exist`);
+    if (c.context?.period?.from !== undefined && c.context?.period?.to !== undefined && c.context.period.from > c.context.period.to) err(c, 'context period ends before it begins');
+
+    const evidence = c.evidence ?? [];
+    for (const ev of evidence) {
+      if (!sourceById.has(ev.source)) err(c, `evidence source ${ev.source} does not exist`);
+    }
+    // Publication gate (docs/05, docs/11): published claims must be fully sourced and reviewed.
+    if (c.status === 'published') {
+      if (!evidence.some((ev) => ev.supports)) err(c, 'published claim has no supporting evidence');
+      for (const ev of evidence) if (!ev.locator) err(c, `published claim cites ${ev.source} without a locator`);
+      if (!c.provenance?.reviewedBy) err(c, 'published claim has not been reviewed');
+    }
+    // Unsupported claims: "attested" classes need a primary or scholarly source, not tier C/D alone.
+    if (cls?.needsPrimary && evidence.length) {
+      const strong = evidence.some((ev) => ['A', 'B'].includes(sourceById.get(ev.source)?.reliability?.tier));
+      if (!strong) err(c, `evidence class ${c.evidenceClass} needs at least one tier A or B source`);
+    }
+  }
+  return { errors, warnings };
+}
+
+/**
+ * Build the browsing and graph indexes from validated knowledge.
+ * `publishedOnly` (default true) leaves out claims that are not published.
+ */
+export function buildIndexes({ entities, claims, sources }, { publishedOnly = true } = {}) {
+  const live = claims.filter((c) => !publishedOnly || c.status === 'published');
+  const entityById = new Map(entities.map((e) => [e.id, e]));
+  const label = (id) => {
+    const e = entityById.get(id);
+    if (!e) return id;
+    const en = e.names?.en ?? e.names?.common?.en;
+    return (Array.isArray(en) ? en[0] : en) ?? e.names?.scientific ?? id;
+  };
+  const byType = {};
+  for (const e of entities) (byType[e.type] ??= []).push({ id: e.id, label: label(e.id) });
+  for (const list of Object.values(byType)) list.sort((a, b) => a.label.localeCompare(b.label));
+
+  const pages = entities.map((e) => {
+    const { _file, ...entity } = e;
+    const outgoing = live.filter((c) => c.subject === e.id);
+    const incoming = live.filter((c) => !c.objectIsLiteral && c.object === e.id);
+    const cited = new Set([...outgoing, ...incoming].flatMap((c) => c.evidence.map((ev) => ev.source)));
+    if (e.safety?.source) cited.add(e.safety.source);
+    return {
+      entity: { ...entity, label: label(e.id) },
+      claims: [...outgoing, ...incoming].map(({ _file: f, ...c }) => ({
+        ...c, direction: c.subject === e.id ? 'out' : 'in',
+        otherId: c.subject === e.id ? c.object : c.subject,
+        otherLabel: c.subject === e.id ? (c.objectIsLiteral ? c.object : label(c.object)) : label(c.subject),
+      })),
+      sources: sources.filter((s) => cited.has(s.id)).map(({ _file: f, ...s }) => s),
+    };
+  });
+  const sourcePages = sources.map(({ _file, ...s }) => ({
+    source: s,
+    supports: live.filter((c) => c.evidence.some((ev) => ev.source === s.id)).map((c) => ({ id: c.id, statement: c.statement, subject: c.subject, subjectLabel: label(c.subject) })),
+  }));
+  const search = entities.map((e) => {
+    const terms = new Set();
+    const add = (v) => { if (typeof v === 'string') terms.add(v.toLowerCase()); else if (Array.isArray(v)) v.forEach(add); else if (v && typeof v === 'object') Object.values(v).forEach(add); };
+    add(e.names);
+    return { id: e.id, type: e.type, label: label(e.id), terms: [...terms] };
+  });
+  const edges = live.filter((c) => !c.objectIsLiteral).map((c) => ({ id: c.id, source: c.subject, target: c.object, predicate: c.predicate, evidenceClass: c.evidenceClass, confidence: c.confidence }));
+  return { byType, pages, sourcePages, search, edges };
+}

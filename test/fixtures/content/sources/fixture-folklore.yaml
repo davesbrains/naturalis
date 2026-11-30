@@ -1,0 +1,7 @@
+# FICTIONAL test fixture source.
+id: src:fixture-folklore
+type: source
+kind: folkloreCollection
+citation: { title: "Tales of Valdor (fictional)", year: 1890 }
+access: { licence: publicDomain, use: reproduce }
+reliability: { tier: B }

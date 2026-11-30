@@ -1,0 +1,11 @@
+# FICTIONAL test fixture.
+id: festival:ember-night
+type: festival
+names: { en: Ember Night }
+tradition: tradition:valdor
+date:
+  rule: fixed
+  calendar: gregorian
+  month: 10
+  day: 31
+  southern: { rule: fixed, calendar: gregorian, month: 4, day: 30 }

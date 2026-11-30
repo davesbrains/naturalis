@@ -1,0 +1,7 @@
+# FICTIONAL test fixture source.
+id: src:fixture-flora
+type: source
+kind: reference
+citation: { title: "Fixture Flora (fictional)", year: 2000 }
+access: { licence: CC0, use: reproduce }
+reliability: { tier: A }

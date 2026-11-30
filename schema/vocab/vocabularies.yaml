@@ -1,0 +1,47 @@
+# Controlled vocabularies (docs/04 §5, docs/05). Validation rejects anything not listed here.
+entityTypes: [celestialObject, festival, custom, recipe, plant, ecologicalRegion, place, archaeologicalSite,
+  tradition, culture, historicalPeriod, deity, being, myth, symbol, historicalPerson, calendar, season]
+
+predicates:
+  observedAt: "is observed at"
+  occursDuring: "occurs during"
+  marksSeason: "marks the season of"
+  usedInCustom: "is used in the custom"
+  eatenAt: "is eaten at"
+  decorates: "is used to decorate"
+  sacredTo: "is held sacred to"
+  symbolOf: "is a symbol of"
+  appearsInMyth: "appears in the myth"
+  personificationOf: "is a personification of"
+  namedAfter: "is named after"
+  attestedIn: "is attested in"
+  derivedFrom: "is derived from"
+  revivedFrom: "is a revival of"
+  flowersIn: "flowers in"
+  harvestedIn: "is harvested in"
+  growsIn: "grows in"
+  alignedWith: "is aligned with"
+  interpretedAs: "is interpreted as"
+  keptBy: "is kept by"
+  associatedWith: "is associated with"   # generic; discouraged (validation warns)
+
+evidenceClasses:
+  scientific: { label: Computed / Measured, family: science }
+  primaryHistorical: { label: Attested in historical texts, family: attested, needsPrimary: true }
+  archaeological: { label: Archaeological evidence, family: attested, needsPrimary: true }
+  recordedFolklore: { label: Recorded folklore, family: folklore }
+  ethnographic: { label: Ethnographic record, family: folklore }
+  scholarlyInterpretation: { label: Scholarly interpretation, family: interpretation }
+  historicalReconstruction: { label: Historical reconstruction, family: interpretation }
+  modernReligious: { label: Modern practice, family: modern }
+  modernPopular: { label: Popular belief, family: popular }
+  disputed: { label: Disputed, family: disputed }
+  speculative: { label: Speculative, family: disputed }
+
+confidence: [high, moderate, low, contested]
+status: [draft, reviewed, published]
+sourceKinds: [primaryText, primaryObject, edition, translation, folkloreCollection, secondaryScholarly, reference, dataset, practitionerLiterature, popular]
+reliabilityTiers: [A, B, C, D]
+allowedLicences: [publicDomain, CC0, CC-BY, OFL, MIT, BSD, ISC, Apache-2.0, CC-BY-SA, copyrighted]
+# copyrighted: may be cited (use: referenceOnly); never reproduced beyond short quotation.
+datePrecision: [year, decade, century, millennium]

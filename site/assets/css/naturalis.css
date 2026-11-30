@@ -1,0 +1,110 @@
+/* Naturalis — design tokens and base styles (docs/09-visual-design-system.md).
+   Fonts: the OFL faces named in docs/09 are used when installed; self-hosting
+   them is a backlog item (needs a download). */
+
+:root {
+  --paper: #F6F1E7; --surface: #FFFDF8; --ink: #1E2430; --muted: #5E6470; --rule: #D9CFBD;
+  --lapis: #1F4E9C; --verdigris: #2F6F61; --ochre: #85590E; --vermilion: #A8352A;
+  --display: "EB Garamond", "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+  --serif: "Source Serif 4", "EB Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+  --sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --measure: 70ch;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F1724; --surface: #172235; --ink: #E9E4D8; --muted: #A9B0BC; --rule: #2C3A52;
+    --lapis: #7FA6E8; --verdigris: #6CC2AE; --ochre: #E0B25A; --vermilion: #E57F6F;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0F1724; --surface: #172235; --ink: #E9E4D8; --muted: #A9B0BC; --rule: #2C3A52;
+  --lapis: #7FA6E8; --verdigris: #6CC2AE; --ochre: #E0B25A; --vermilion: #E57F6F;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.0625rem; line-height: 1.55; }
+a { color: var(--lapis); text-underline-offset: 0.15em; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0.2em 0; }
+h2 { font-size: 1.45rem; margin: 1.6em 0 0.4em; border-bottom: 1px solid var(--rule); padding-bottom: 0.15em; }
+h3 { font-size: 1.15rem; margin: 1.2em 0 0.3em; }
+.muted { color: var(--muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--surface); padding: 6px 10px; z-index: 10; }
+
+/* Masthead and navigation */
+.masthead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 18px 24px 8px; max-width: 1200px; margin: 0 auto; }
+.wordmark { font-family: var(--display); font-size: 1.7rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; font-variant: small-caps; }
+.domains { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--sans); font-size: 0.95rem; }
+.domains a { color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.domains a:hover { border-color: var(--rule); }
+.domains a[aria-current="page"] { border-color: var(--ochre); }
+
+/* Context bar */
+.context-bar { max-width: 1200px; margin: 0 auto; padding: 6px 24px 10px; font-family: var(--sans); font-size: 0.9rem; border-bottom: 1px solid var(--rule); }
+.context-bar form { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.context-bar label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+.context-bar input, .context-bar select, .context-bar button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px; min-height: 32px; }
+.context-bar button { cursor: pointer; }
+.context-bar .chip { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); }
+
+main { max-width: 1200px; margin: 0 auto; padding: 8px 24px 48px; }
+.prose, .entity, .source { max-width: var(--measure); }
+.kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.scientific { margin: 0; color: var(--muted); }
+.summary { font-size: 1.15rem; }
+.footer { max-width: 1200px; margin: 0 auto; padding: 16px 24px 32px; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); }
+
+/* Plates: instruments and their text equivalents */
+.plate-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .plate-grid { grid-template-columns: 1fr; } main, .masthead, .context-bar { padding-left: 16px; padding-right: 16px; } }
+.plate { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; }
+.plate svg { width: 100%; height: auto; display: block; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; }
+.panel h2 { margin-top: 0.4em; }
+table.data { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.9rem; }
+table.data th, table.data td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.data th { color: var(--muted); font-weight: 600; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-family: var(--sans); font-size: 0.92rem; }
+dl.facts dt { color: var(--muted); } dl.facts dd { margin: 0; }
+
+/* Evidence badges: shape + text + colour (docs/09 §6) */
+.badge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.badge-mark { width: 9px; height: 9px; display: inline-block; }
+.badge-science { color: var(--lapis); } .badge-science .badge-mark { background: currentColor; transform: rotate(45deg) scale(0.8); }
+.badge-attested { color: var(--ink); } .badge-attested .badge-mark { background: currentColor; border-radius: 50%; }
+.badge-folklore { color: var(--verdigris); } .badge-folklore .badge-mark { border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); border: 1px solid currentColor; }
+.badge-interpretation { color: var(--ochre); } .badge-interpretation .badge-mark { border-radius: 50%; border: 1.5px solid currentColor; }
+.badge-modern { color: var(--lapis); } .badge-modern .badge-mark { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid currentColor; }
+.badge-popular { color: var(--muted); } .badge-popular .badge-mark { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid currentColor; opacity: 0.55; }
+.badge-disputed { color: var(--vermilion); } .badge-disputed .badge-mark { border: 1.5px dashed currentColor; transform: rotate(45deg) scale(0.8); }
+.confidence { display: inline-flex; gap: 6px; align-items: center; font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
+.confidence .dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); display: inline-block; margin-right: 2px; }
+.confidence .dot.on { background: var(--muted); }
+
+/* Claims */
+.claim { border: 1px solid var(--rule); border-radius: 8px; margin: 6px 0; background: var(--surface); }
+.claim summary { padding: 8px 10px; cursor: pointer; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.claim-body { padding: 0 12px 10px; } .claim-body p { margin: 6px 0; }
+.evidence { margin: 4px 0; padding-left: 18px; font-size: 0.95rem; }
+.safety { border-left: 3px solid var(--vermilion); background: var(--surface); padding: 6px 14px; margin: 12px 0; }
+.safety h2 { border: 0; font-size: 1.1rem; margin: 0.3em 0; }
+
+/* Instruments */
+.wheel text { font-family: var(--sans); fill: var(--ink); }
+.wheel .month-label { font-size: 11px; fill: var(--muted); }
+.wheel .ring { fill: none; stroke: var(--rule); }
+.wheel .tick { stroke: var(--rule); }
+.wheel .season-band { opacity: 0.18; }
+.wheel .event { cursor: pointer; }
+.wheel .event circle { fill: var(--surface); stroke: var(--lapis); stroke-width: 2; }
+.wheel .event.cross circle { stroke: var(--ochre); }
+.wheel .event.festival circle { stroke: var(--verdigris); fill: var(--verdigris); }
+.wheel .event:focus-visible circle, .wheel .event.selected circle { stroke-width: 4; }
+.wheel .hand { stroke: var(--vermilion); stroke-width: 2; }
+.wheel .hub-title { font-family: var(--display); font-size: 20px; }
+.wheel .hub-sub { font-size: 11px; fill: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

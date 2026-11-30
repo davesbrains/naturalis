@@ -1,0 +1,283 @@
+{
+ "_about": "Published reference values for oracle tests. Copied verbatim from the sources below on 2026-11-30; times rounded to the minute by the sources.",
+ "moonPhases2026": {
+  "source": "NASA GSFC, Phases of the Moon 2001 to 2100 (Espenak), https://eclipse.gsfc.nasa.gov/phase/phases2001.html",
+  "timeScale": "Universal Time (UT) per the table heading",
+  "values": [
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-01-03T10:03Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-01-10T15:48Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-01-18T19:52Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-01-26T04:47Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-02-01T22:09Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-02-09T12:43Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-02-17T12:01Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-02-24T12:28Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-03-03T11:38Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-03-11T09:39Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-03-19T01:23Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-03-25T19:18Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-04-02T02:12Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-04-10T04:52Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-04-17T11:52Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-04-24T02:32Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-05-01T17:23Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-05-09T21:10Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-05-16T20:01Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-05-23T11:11Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-05-31T08:45Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-06-08T10:00Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-06-15T02:54Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-06-21T21:55Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-06-29T23:57Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-07-07T19:29Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-07-14T09:43Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-07-21T11:06Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-07-29T14:36Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-08-06T02:21Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-08-12T17:37Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-08-20T02:46Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-08-28T04:18Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-09-04T07:51Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-09-11T03:27Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-09-18T20:44Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-09-26T16:49Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-10-03T13:25Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-10-10T15:50Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-10-18T16:13Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-10-26T04:12Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-11-01T20:28Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-11-09T07:02Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-11-17T11:48Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-11-24T14:53Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-12-01T06:09Z"
+   },
+   {
+    "quarter": 0,
+    "name": "New Moon",
+    "utc": "2026-12-09T00:52Z"
+   },
+   {
+    "quarter": 1,
+    "name": "First Quarter",
+    "utc": "2026-12-17T05:43Z"
+   },
+   {
+    "quarter": 2,
+    "name": "Full Moon",
+    "utc": "2026-12-24T01:28Z"
+   },
+   {
+    "quarter": 3,
+    "name": "Last Quarter",
+    "utc": "2026-12-30T18:59Z"
+   }
+  ]
+ },
+ "seasons": {
+  "source": "Fred Espenak, Solstices and Equinoxes 2001 to 2100, https://www.astropixels.com/ephemeris/soleq2001.html (updated 2018 Feb 20)",
+  "timeScale": "Greenwich Mean Time per the page (taken as UT)",
+  "values": {
+   "2001": {
+    "marchEquinox": "2001-03-20T13:31Z",
+    "juneSolstice": "2001-06-21T07:38Z",
+    "septemberEquinox": "2001-09-22T23:05Z",
+    "decemberSolstice": "2001-12-21T19:22Z"
+   },
+   "2026": {
+    "marchEquinox": "2026-03-20T14:46Z",
+    "juneSolstice": "2026-06-21T08:25Z",
+    "septemberEquinox": "2026-09-23T00:06Z",
+    "decemberSolstice": "2026-12-21T20:50Z"
+   },
+   "2050": {
+    "marchEquinox": "2050-03-20T10:20Z",
+    "juneSolstice": "2050-06-21T03:33Z",
+    "septemberEquinox": "2050-09-22T19:29Z",
+    "decemberSolstice": "2050-12-21T16:39Z"
+   }
+  }
+ }
+}

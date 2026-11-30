@@ -1,0 +1,7 @@
+# FICTIONAL test fixture: not a real plant.
+id: plant:fictiva-exemplaris
+type: plant
+names:
+  scientific: Fictiva exemplaris
+  common: { en: [emberleaf] }
+safety: { statement: "Fictional: no real toxicity data.", source: src:fixture-flora }

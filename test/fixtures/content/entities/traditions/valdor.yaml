@@ -1,0 +1,5 @@
+# FICTIONAL test fixture: Valdor is an invented tradition used only by tests.
+id: tradition:valdor
+type: tradition
+names: { en: Valdor folk tradition }
+period: { from: 1700, to: 1900, precision: century }

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claim.schema.json",
+  "title": "Claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "subject", "predicate", "object", "statement", "evidenceClass", "confidence", "evidence", "status", "provenance"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^claim:[a-z0-9-]+$" },
+    "subject": { "type": "string" },
+    "predicate": { "type": "string" },
+    "object": { "type": "string" },
+    "objectIsLiteral": { "type": "boolean" },
+    "context": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "traditions": { "type": "array", "items": { "type": "string" } },
+        "regions": { "type": "array", "items": { "type": "string" } },
+        "period": { "$ref": "entity.schema.json#/$defs/period" },
+        "hemisphere": { "enum": ["north", "south"] }
+      }
+    },
+    "statement": { "type": "string", "minLength": 10 },
+    "evidenceClass": { "type": "string" },
+    "confidence": { "type": "string" },
+    "confidenceNote": { "type": "string" },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["source", "supports"],
+        "properties": {
+          "source": { "type": "string" }, "locator": { "type": "string" }, "quote": { "type": "string", "maxLength": 400 },
+          "supports": { "type": "boolean" }, "note": { "type": "string" }
+        }
+      }
+    },
+    "alternatives": { "type": "array", "items": { "type": "string" } },
+    "interprets": { "type": "string" },
+    "notes": { "type": "string" },
+    "status": { "type": "string" },
+    "provenance": {
+      "type": "object", "additionalProperties": false, "required": ["draftedBy"],
+      "properties": { "draftedBy": { "enum": ["human", "ai-assisted"] }, "reviewedBy": { "type": ["string", "null"] }, "reviewedOn": { "type": "string", "format": "date" } }
+    }
+  }
+}

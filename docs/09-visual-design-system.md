@@ -23,9 +23,9 @@ CSS custom-property tokens and redefine them for dark mode.
 | `--muted` | #5E6470 | #A9B0BC | Secondary text |
 | `--rule` | #D9CFBD | #2C3A52 | Lines, borders |
 | `--lapis` | #1F4E9C (shared with Calendrica's family) | #7FA6E8 | Links, Heavens |
-| `--verdigris` | #2F7D6D | #6CC2AE | Earth |
-| `--ochre` | #A8741A | #E0B25A | Seasons, highlights (gold leaf, sparingly) |
-| `--vermilion` | #B23A2B (rubrication) | #E57F6F | Mythos accents, initials, warnings |
+| `--verdigris` | #2F6F61 | #6CC2AE | Earth |
+| `--ochre` | #85590E | #E0B25A | Seasons, highlights (gold leaf, sparingly) |
+| `--vermilion` | #A8352A (rubrication) | #E57F6F | Mythos accents, initials, warnings |
 
 Domain colours appear as thin accents (a rule, an icon, a tab underline),
 never as large fills. Contrast: all text ≥ 4.5:1 on its background;

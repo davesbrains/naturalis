@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source.schema.json",
+  "title": "Source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "kind", "citation", "access", "reliability"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^src:[a-z0-9-]+$" },
+    "type": { "const": "source" },
+    "kind": { "type": "string" },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title"],
+      "properties": {
+        "author": { "type": "string" }, "editor": { "type": "string" }, "translator": { "type": "string" },
+        "title": { "type": "string" }, "publisher": { "type": "string" }, "year": { "type": ["integer", "string"] },
+        "url": { "type": "string", "format": "uri" }, "identifier": { "type": "string" }
+      }
+    },
+    "access": {
+      "type": "object", "additionalProperties": false, "required": ["licence", "use"],
+      "properties": { "licence": { "type": "string" }, "use": { "enum": ["reproduce", "quoteShort", "referenceOnly"] }, "checked": { "type": "string", "format": "date" } }
+    },
+    "reliability": {
+      "type": "object", "additionalProperties": false, "required": ["tier"],
+      "properties": { "tier": { "type": "string" }, "note": { "type": "string" } }
+    },
+    "seen": { "type": "boolean", "description": "False for a source known only through another work (then citedIn is required)." },
+    "citedIn": { "type": "string" },
+    "notes": { "type": "string" }
+  }
+}
