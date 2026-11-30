@@ -12,8 +12,8 @@ the cycles of the sky, the seasons and the land, connecting astronomy,
 festivals, plants and myth, with the evidence for every connection in
 view.
 
-**Status:** Phase 0, discovery and architecture. No application code
-yet; the site is not deployed.
+**Status:** Phase 0 (discovery and architecture) complete; Phase 1
+(foundation) next. No application code yet; the site is not deployed.
 
 **License:** © the author, all rights reserved (code and content). The
 repository is public for reading; no reuse license is granted yet.
@@ -48,8 +48,8 @@ See [06 §3](docs/06-technical-architecture.md#3-proposed-repository-structure).
 
 ## Decision checkpoint
 
-Phase 1 starts when these are approved (details in
-[17](docs/17-open-questions.md)):
+**All approved 2026-11-30: Phase 0 is complete and Phase 1 may begin.**
+Details in [17](docs/17-open-questions.md).
 
 - [x] Q1 Astronomy: astronomy-engine (MIT) behind a facade; no CC-derived code in the commercial path — **approved 2026-11-30** ([ADR-0003](docs/adr/ADR-0003-astronomy-engine.md))
 - [x] Q2 Separate repository, no monorepo — **approved 2026-11-30** ([ADR-0001](docs/adr/ADR-0001-repository-strategy.md))
@@ -57,7 +57,7 @@ Phase 1 starts when these are approved (details in
 - [x] Q4 YAML knowledge repository + JSON Schema + build-time indexes — **approved 2026-11-30** ([ADR-0004](docs/adr/ADR-0004-file-based-knowledge-repository.md))
 - [x] Q5 Plain HTML + D3 with a small Node build script (no Eleventy) — **approved 2026-11-30** ([ADR-0005](docs/adr/ADR-0005-plain-html-and-build-script.md))
 - [x] Q6 Claims as first-class entities — **approved 2026-11-30** ([ADR-0006](docs/adr/ADR-0006-claims-first-class.md))
-- [ ] Q7 Asset licensing policy ([ADR-0007](docs/adr/ADR-0007-asset-licensing.md))
-- [ ] Q8 MVP scope ([14](docs/14-mvp-definition.md))
+- [x] Q7 Asset licensing policy — **approved 2026-11-30** ([ADR-0007](docs/adr/ADR-0007-asset-licensing.md))
+- [x] Q8 MVP scope, "The Wheel, honestly told" — **approved 2026-11-30** ([14](docs/14-mvp-definition.md))
 - [x] Q9 Code and original content: **all rights reserved for now** (no license file); revisit before inviting reuse — **approved 2026-11-30**
 - [x] Q10 Create the GitHub repository (public) and Pages deployment — **approved 2026-11-30**; repository created, Pages enabled when Phase 1 has a site

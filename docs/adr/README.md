@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-Status (2026-11-30): **ADR-0001 to 0006 Accepted**; ADR-0007 **Proposed**, awaiting owner approval at the Phase 0 checkpoint ([README](../../README.md#decision-checkpoint)).
+Status (2026-11-30): **all seven ADRs Accepted** by the owner at the Phase 0 checkpoint ([README](../../README.md#decision-checkpoint)).
 
 | ADR | Title |
 | --- | --- |

@@ -3,7 +3,7 @@
 The canonical list of decisions awaiting the owner. Answered items move
 to the relevant ADR with the date.
 
-## Decisions requiring approval (Phase 0 checkpoint)
+## Decisions at the Phase 0 checkpoint (all approved 2026-11-30)
 
 | # | Decision | Recommendation | Where |
 |---|---|---|---|
@@ -13,8 +13,8 @@ to the relevant ADR with the date.
 | Q4 | Knowledge storage | **Approved 2026-11-30:** YAML files in Git + JSON Schema + build-time indexes | [ADR-0004](adr/ADR-0004-file-based-knowledge-repository.md) |
 | Q5 | Site build | **Approved 2026-11-30:** plain HTML + D3, small Node build script generating pages from YAML (no Eleventy) | [ADR-0005](adr/ADR-0005-plain-html-and-build-script.md) |
 | Q6 | Claims as first-class entities with separate evidence class and confidence | **Approved 2026-11-30** | [ADR-0006](adr/ADR-0006-claims-first-class.md) |
-| Q7 | Asset licensing policy (no NC/ND; CC BY-SA case by case) | Yes | [ADR-0007](adr/ADR-0007-asset-licensing.md) |
-| Q8 | MVP scope ("The Wheel, honestly told": 8 festivals, 12 plants, sky) | Yes | [14](14-mvp-definition.md) |
+| Q7 | Asset licensing policy (no NC/ND; CC BY-SA case by case) | **Approved 2026-11-30** | [ADR-0007](adr/ADR-0007-asset-licensing.md) |
+| Q8 | MVP scope ("The Wheel, honestly told": 8 festivals, 12 plants, sky) | **Approved 2026-11-30** | [14](14-mvp-definition.md) |
 | Q9 | Code license for Naturalis | **Approved 2026-11-30:** all rights reserved for code and original content, no license file; can be loosened later (MIT/Apache, CC BY) but not tightened | — |
 | Q10 | Create the GitHub repository `davesbrains/naturalis` and deploy to GitHub Pages | **Approved 2026-11-30:** public repository; Pages enabled once Phase 1 has a site | — |
 
