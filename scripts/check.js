@@ -11,7 +11,7 @@ import { gzipSync } from 'node:zlib';
 const BASE = process.env.BASE ?? 'http://localhost:5174/';
 const axe = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 const PAGES = ['', 'seasons/?date=2026-12-21&place=dublin', 'seasons/festivals/ember-night/?place=sydney',
-  'earth/plants/fictiva-exemplaris/', 'library/', 'library/fixture-folklore/', 'about/evidence/', 'about/credits/', 'heavens/?date=2026-12-21&place=dublin', 'seasons/festivals/yule/', 'seasons/festivals/jol/', 'seasons/festivals/samhain/', 'seasons/festivals/imbolc/', 'seasons/festivals/beltane/', 'seasons/festivals/lughnasadh/', 'seasons/festivals/litha/', 'seasons/festivals/ostara/', 'seasons/festivals/mabon/', 'earth/plants/taxus-baccata/', 'earth/plants/ilex-aquifolium/'];
+  'earth/plants/fictiva-exemplaris/', 'library/', 'library/fixture-folklore/', 'about/evidence/', 'about/credits/', 'heavens/?date=2026-12-21&place=dublin', 'seasons/festivals/yule/', 'seasons/festivals/jol/', 'seasons/festivals/samhain/', 'seasons/festivals/imbolc/', 'seasons/festivals/beltane/', 'seasons/festivals/lughnasadh/', 'seasons/festivals/litha/', 'seasons/festivals/ostara/', 'seasons/festivals/mabon/', 'earth/plants/taxus-baccata/', 'earth/plants/ilex-aquifolium/', 'seasons/?date=2026-12-01&place=phoenix', 'seasons/calendars/srpmic-oodham-piipaash/', 'earth/plants/carnegiea-gigantea/'];
 const problems = [];
 const browser = await chromium.launch();
 for (const [width, height, colorScheme] of [[1300, 950, 'light'], [390, 844, 'dark']]) {

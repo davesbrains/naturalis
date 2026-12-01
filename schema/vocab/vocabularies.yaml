@@ -34,13 +34,14 @@ evidenceClasses:
   scholarlyInterpretation: { label: Scholarly interpretation, family: interpretation }
   historicalReconstruction: { label: Historical reconstruction, family: interpretation }
   modernReligious: { label: Modern practice, family: modern }
+  communityKnowledge: { label: Shared by the community, family: modern }   # a people's own published account of its living tradition
   modernPopular: { label: Popular belief, family: popular }
   disputed: { label: Disputed, family: disputed }
   speculative: { label: Speculative, family: disputed }
 
 confidence: [high, moderate, low, contested]
 status: [draft, reviewed, published]
-sourceKinds: [primaryText, primaryObject, edition, translation, folkloreCollection, secondaryScholarly, reference, dataset, practitionerLiterature, popular]
+sourceKinds: [communitySource, primaryText, primaryObject, edition, translation, folkloreCollection, secondaryScholarly, reference, dataset, practitionerLiterature, popular]
 reliabilityTiers: [A, B, C, D]
 allowedLicences: [publicDomain, CC0, CC-BY, OFL, MIT, BSD, ISC, Apache-2.0, CC-BY-SA, copyrighted]
 # copyrighted: may be cited (use: referenceOnly); never reproduced beyond short quotation.

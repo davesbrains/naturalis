@@ -30,3 +30,19 @@ describe('season-systems strip', () => {
     expect(row('agricultural').segments).toBeUndefined();
   });
 });
+
+describe('a people\'s own calendar in the strip', () => {
+  const cal = { id: 'calendar:x', label: 'Test months', path: 'p/', yearBegins: 6, contextPlaces: ['phoenix'],
+    entries: Array.from({ length: 12 }, (_, i) => ({ month: i + 1, name: `M${i + 1}`, gloss: `Gloss ${i + 1}` })) };
+  test('shown for the place it belongs to, with the year start marked', () => {
+    const row = seasonStrip({ year: 2026, placeId: 'phoenix', calendars: [cal] }).rows.find((r) => r.id === 'cultural');
+    expect(row.segments).toHaveLength(12);
+    expect(row.segments.find((s) => s.yearStart).month).toBe(6);
+    expect(row.segments.at(-1).end).toBe(365);
+  });
+  test('elsewhere the row says there is none yet', () => {
+    const row = seasonStrip({ year: 2026, placeId: 'dublin', calendars: [cal] }).rows.find((r) => r.id === 'cultural');
+    expect(row.segments).toBeUndefined();
+    expect(row.note).toMatch(/No calendar/);
+  });
+});

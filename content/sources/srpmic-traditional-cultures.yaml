@@ -1,0 +1,10 @@
+id: src:srpmic-traditional-cultures
+type: source
+kind: communitySource
+citation:
+  author: Salt River Pima-Maricopa Indian Community
+  title: Traditional Cultures
+  url: https://www.srpmic-nsn.gov/about/traditions/
+access: { licence: copyrighted, use: quoteShort, checked: 2026-12-01 }
+reliability: { tier: A, note: "The nation describing its own O'odham and Piipaash traditions." }
+seen: true

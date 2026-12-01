@@ -161,4 +161,10 @@ describe('context', () => {
   test('every preset place has a valid IANA time zone', () => {
     for (const p of PLACES) expect(() => zoneOffsetHours(p.timeZone, new Date())).not.toThrow();
   });
+  test('Phoenix keeps one offset all year; Burlington follows daylight saving', () => {
+    const tz = (id) => PLACES.find((p) => p.id === id).timeZone;
+    const summer = new Date('2026-07-01T12:00Z'); const winter = new Date('2026-12-01T12:00Z');
+    expect([zoneOffsetHours(tz('phoenix'), summer), zoneOffsetHours(tz('phoenix'), winter)]).toEqual([-7, -7]);
+    expect([zoneOffsetHours(tz('burlington'), summer), zoneOffsetHours(tz('burlington'), winter)]).toEqual([-4, -5]);
+  });
 });

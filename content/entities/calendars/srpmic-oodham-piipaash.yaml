@@ -1,0 +1,34 @@
+id: calendar:srpmic-oodham-piipaash
+type: calendar
+names: { en: "O'odham and Piipaash months (Salt River)", short: "O'odham months" }
+tradition: tradition:onk-akimel-oodham
+summary: >-
+  The months of the year as the Salt River Pima-Maricopa Indian Community's
+  Cultural Resources Department publishes them, each with two names. The
+  O'odham year begins in June, with the saguaro fruit harvest.
+months:
+  yearBegins: 6
+  contextPlaces: [phoenix]
+  source: src:srpmic-cultural-calendar
+  locator: "month entries"
+  nameLabel: "O'odham (Maṣad) name"
+  altNameLabel: "Piipaash (Xly’a) name"
+  entries:
+    - { month: 1, name: "‘Auppa Hiosig Maṣad", gloss: "Flowering of Cottonwood Month", altName: "Xly’a Shenthik", altGloss: "First Moon" }
+    - { month: 2, name: "‘Auppa ‘I’ivagidag Maṣad", gloss: "Leafing of the Cottonwood Month", altName: "Xly’a Xvik", altGloss: "Second Moon" }
+    - { month: 3, name: "Kui ‘I’ivagidag Maṣad", gloss: "Leafing of the Mesquite Month", altName: "Xly’a Xmok", altGloss: "Third Moon" }
+    - { month: 4, name: "Kui Hiosig Maṣad", gloss: "Flowering of Mesquite Month", altName: "Xly’a Chmpap", altGloss: "Fourth Moon" }
+    - { month: 5, name: "‘U’us Viohogtalig Maṣad", gloss: "Bean Pod Forming Month", altName: "Xly’a Sarap", altGloss: "Fifth Moon" }
+    - { month: 6, name: "Ha:ṣañ Bahidag Maṣad", gloss: "Saguaro Fruit Month", altName: "Xly’a Xamxuk", altGloss: "Sixth Moon" }
+    - { month: 7, name: "Ju:kiabig Maṣad", gloss: "Rainy Month", altName: "Xly’a Pxkyeek", altGloss: "Seventh Moon" }
+    - { month: 8, name: "Ṣopol E’esbig Maṣad", gloss: "Short Planting Month", altName: "Xly’a Sapxuk", altGloss: "Eighth Moon" }
+    - { month: 9, name: "Vaṣai Gakidag Maṣad", gloss: "Dry Grass Month", altName: "Xly’a Xamxmok", altGloss: "Ninth Moon" }
+    - { month: 10, name: "S’he:pijig Maṣad", gloss: "Cold Month", altName: "Xly’a Shaxuk", altGloss: "Tenth Moon" }
+    - { month: 11, name: "Soam Maṣad", gloss: "Yellow/Orange Month", altName: "Xly’a Shaxuk Mayk Shenthik", altGloss: "Eleventh Moon" }
+    - { month: 12, name: "Sko:magĭ Maṣad", gloss: "Gray Month", altName: "Xly’a Shaxuk Mayk Xvik", altGloss: "Twelfth Moon" }
+notes: >-
+  The page gives two names for each month without labelling them; the
+  numbered Xly’a moons are taken to be Piipaash because the page says the
+  most common Piipaash month terms correspond with the Gregorian calendar.
+  The page also says many months have alternate, equally correct names, and
+  that it is not a complete calendar of traditional activities.

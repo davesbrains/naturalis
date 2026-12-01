@@ -26,7 +26,7 @@ export const dayIndex = ({ year, month, day }) => Math.round((Date.UTC(year, mon
  * @param {Array} o.events  yearEvents() output (festival marks are taken from it)
  * @returns {{ year, days, rows: Array<{id, name, definedBy, computed, segments?, marks?, note?}> }}
  */
-export function seasonStrip({ year, hemisphere = 'north', timeZone = 'UTC', events = [] }) {
+export function seasonStrip({ year, hemisphere = 'north', timeZone = 'UTC', events = [], placeId = null, calendars = [] }) {
   const days = daysIn(year);
   const system = (id) => SEASON_SYSTEMS.find((s) => s.id === id);
 
@@ -54,10 +54,24 @@ export function seasonStrip({ year, hemisphere = 'north', timeZone = 'UTC', even
       { ...system('astronomical'), segments: astroSegments },
       { ...system('meteorological'), segments: metSegments },
       { id: 'wheel', name: 'Wheel of the Year', definedBy: 'the eight festivals of modern Paganism (from the festival data)', computed: false, marks },
+      culturalRow({ year, placeId, calendars, system: system('cultural') }),
       { ...system('ecological'), note: 'No ecological seasons for this place yet: they are regional, and will come from sourced data.' },
       { ...system('agricultural'), note: 'No agricultural seasons for this place yet: they vary by region and period, and will come from sourced data.' },
     ],
   };
+}
+
+/** The cultural row: a people's own months where Naturalis has them for this place. */
+function culturalRow({ year, placeId, calendars, system }) {
+  const cal = calendars.find((c) => (c.contextPlaces ?? []).includes(placeId));
+  if (!cal) return { ...system, note: 'No calendar of the people of this place is in Naturalis yet.' };
+  const segments = cal.entries.slice().sort((a, b) => a.month - b.month).map((m) => ({
+    season: 'cultural', label: m.gloss, name: m.name, month: m.month,
+    start: dayIndex({ year, month: m.month, day: 1 }),
+    end: m.month === 12 ? daysIn(year) : dayIndex({ year, month: m.month + 1, day: 1 }),
+    startDate: { year, month: m.month, day: 1 }, yearStart: m.month === cal.yearBegins,
+  }));
+  return { ...system, id: 'cultural', name: cal.short ?? cal.label, definedBy: `the months as published (see ${cal.label})`, calendar: { id: cal.id, path: cal.path, label: cal.label }, segments, monthly: true };
 }
 
 const fmt = (d) => (d ? `${d.day} ${MONTHS[d.month - 1]}` : '1 Jan (continued)');
@@ -97,8 +111,10 @@ export function renderSeasonStrip(svg, table, strip, { selected = null, root = '
     const y = top + i * rowH;
     svg.append(el('text', { x: 0, y: y + rowH / 2, class: 'strip-row-label', 'dominant-baseline': 'central' }, row.name));
     for (const s of row.segments ?? []) {
-      svg.append(el('rect', { x: x(s.start), y: y + 5, width: Math.max(0, x(s.end) - x(s.start)), height: rowH - 10, class: `strip-seg season-${s.season}`, rx: 3 }));
-      if (x(s.end) - x(s.start) > 54) svg.append(el('text', { x: x(s.start) + 6, y: y + rowH / 2, class: 'strip-seg-label', 'dominant-baseline': 'central' }, s.season));
+      svg.append(el('rect', { x: x(s.start), y: y + 5, width: Math.max(0, x(s.end) - x(s.start)), height: rowH - 10, class: `strip-seg season-${s.season}${s.month ? ` month-${s.month % 2 ? 'odd' : 'even'}` : ''}`, rx: 3 }));
+      if (s.yearStart) svg.append(el('line', { x1: x(s.start), x2: x(s.start), y1: y + 2, y2: y + rowH - 2, class: 'strip-year-start' }));
+      const text = row.monthly ? s.label.split(/[ /]/)[0] : s.season;
+      if (x(s.end) - x(s.start) > (row.monthly ? 40 : 54)) svg.append(el('text', { x: x(s.start) + 5, y: y + rowH / 2, class: 'strip-seg-label', 'dominant-baseline': 'central' }, text));
     }
     for (const mk of row.marks ?? []) {
       const g = el('g', { class: `strip-mark${mk.festivalKey ? ` festival-${mk.festivalKey}` : ''}` });
@@ -116,7 +132,8 @@ export function renderSeasonStrip(svg, table, strip, { selected = null, root = '
   table.querySelector('caption').textContent = `Season systems in ${strip.year}`;
   table.querySelector('tbody').innerHTML = strip.rows.map((row) => {
     let what;
-    if (row.segments) what = row.segments.filter((s) => s.startDate).map((s) => `${s.season} from ${fmt(s.startDate)}`).join('; ');
+    if (row.monthly) what = `${row.segments.map((s) => `${MONTHS[s.month - 1]}: ${s.name} (“${s.label}”)${s.yearStart ? ', the year begins' : ''}`).join('; ')}. <a href="${root}${row.calendar.path}">About this calendar</a>`;
+    else if (row.segments) what = row.segments.filter((s) => s.startDate).map((s) => `${s.season} from ${fmt(s.startDate)}`).join('; ');
     else if (row.marks) what = row.marks.length ? row.marks.map((m) => (m.path ? `<a href="${root}${m.path}">${m.label}</a>` : m.label) + `, ${m.dateText ?? ''}`).join('; ') : 'No festivals in the data for this year.';
     else what = row.note;
     return `<tr><th scope="row">${row.name}</th><td>${row.definedBy}${row.computed ? ' (computed)' : ''}</td><td>${what}</td></tr>`;

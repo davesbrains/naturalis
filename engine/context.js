@@ -6,7 +6,8 @@
  * (`?date=2026-10-31&place=dublin&tradition=wicca`); this module parses and
  * writes it and holds no browser state. Place presets follow Calendrica's
  * `viewer/sky.js` PLACES (commit c0ad6bb), with IANA time zones so daylight
- * saving is applied (ADR-0002, copied once).
+ * saving is applied (ADR-0002, copied once). Phoenix and Burlington were added
+ * later, with coordinates from Wikipedia's coordinates API (read 2026-12-01).
  */
 
 import { parseIsoDate, isoDate } from './calendar/index.js';
@@ -21,6 +22,8 @@ export const PLACES = Object.freeze([
   { id: 'lisbon', name: 'Lisbon', latitude: 38.72, longitude: -9.14, timeZone: 'Europe/Lisbon' },
   { id: 'rome', name: 'Rome', latitude: 41.90, longitude: 12.50, timeZone: 'Europe/Rome' },
   { id: 'athens', name: 'Athens', latitude: 37.98, longitude: 23.73, timeZone: 'Europe/Athens' },
+  { id: 'phoenix', name: 'Phoenix', latitude: 33.4483, longitude: -112.0739, timeZone: 'America/Phoenix' },
+  { id: 'burlington', name: 'Burlington (Vermont)', latitude: 44.4761, longitude: -73.2131, timeZone: 'America/New_York' },
   { id: 'sydney', name: 'Sydney', latitude: -33.8688, longitude: 151.2093, timeZone: 'Australia/Sydney' },
 ].map(Object.freeze));
 

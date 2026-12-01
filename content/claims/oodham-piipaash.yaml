@@ -1,0 +1,160 @@
+# The O'odham and Piipaash year (Phoenix area). Drafted only from sources the
+# nations publish (ADR-0008); read 2026-12-01. AI-assisted drafts for review,
+# ideally also by someone from the communities, before anything is published.
+
+- id: claim:oodham-year-begins-with-saguaro-harvest
+  subject: festival:oodham-new-year
+  predicate: occursDuring
+  object: "June, when the saguaro fruit is ready to harvest"
+  objectIsLiteral: true
+  context: { traditions: [tradition:onk-akimel-oodham], regions: [place:salt-river] }
+  statement: >-
+    For the O'odham, the year begins in June, the Saguaro Fruit Month, when
+    the saguaro fruit is ready to be gathered.
+  evidenceClass: communityKnowledge
+  confidence: high
+  evidence:
+    - source: src:srpmic-cultural-calendar
+      locator: June
+      quote: "For the O’odham, this marks the beginning of a new year!"
+      supports: true
+    - source: src:srpmic-cultural-calendar
+      locator: June
+      quote: "O’odham New Year – saguaro fruit ready to be harvested."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:oodham-months-follow-the-desert
+  subject: calendar:srpmic-oodham-piipaash
+  predicate: namedAfter
+  object: "what the desert is doing: cottonwood and mesquite leafing and flowering, bean pods, saguaro fruit, rain, dry grass, cold"
+  objectIsLiteral: true
+  context: { traditions: [tradition:onk-akimel-oodham], regions: [place:salt-river] }
+  statement: >-
+    The O'odham month names the Community publishes follow the desert's year:
+    the flowering and leafing of cottonwood and mesquite, bean pods forming,
+    saguaro fruit, the rainy month, the short planting month, dry grass, cold.
+  evidenceClass: communityKnowledge
+  confidence: high
+  evidence:
+    - source: src:srpmic-cultural-calendar
+      locator: month entries
+      quote: "Ha:ṣañ Bahidag Maṣad “Saguaro Fruit Month”"
+      supports: true
+    - source: src:srpmic-cultural-calendar
+      locator: introduction
+      quote: "many of these months may have alternate (and equally correct) names."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:piipaash-months-numbered
+  subject: calendar:srpmic-oodham-piipaash
+  predicate: interpretedAs
+  object: "numbered moons that follow the Gregorian months"
+  objectIsLiteral: true
+  context: { traditions: [tradition:xalychidom-piipaash], regions: [place:salt-river] }
+  statement: >-
+    The Piipaash month terms most commonly used today correspond with the
+    Gregorian calendar: numbered moons, from the First Moon in January.
+  evidenceClass: communityKnowledge
+  confidence: high
+  evidence:
+    - source: src:srpmic-cultural-calendar
+      locator: introduction
+      quote: "The most commonly used Piipaash terms for months correspond with the Gregorian calendar."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:hasan-an-oodham-person
+  subject: plant:carnegiea-gigantea
+  predicate: sacredTo
+  object: tradition:tohono-oodham
+  context: { traditions: [tradition:tohono-oodham] }
+  statement: >-
+    The Tohono O'odham and sister O'odham tribes hold the Ha:san, the
+    saguaro, in the highest regard and consider it an O'odham person; their
+    teachings say it should never be harmed or disrespected.
+  evidenceClass: communityKnowledge
+  confidence: high
+  evidence:
+    - source: src:ton-resolution-21-137
+      locator: "p. 1, lines 14–15"
+      quote: "hold the Ha:san in the highest regard and consider the Ha:san as an O'odham person"
+      supports: true
+    - source: src:ton-resolution-21-137
+      locator: "p. 1, lines 28–30"
+      quote: "early teachings and stories have taught that the Ha:san should never be harmed or disrespected"
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:saguaro-fruit-and-the-rains
+  subject: plant:carnegiea-gigantea
+  predicate: usedInCustom
+  object: "the O'odham ceremonies for the summer rains"
+  objectIsLiteral: true
+  context: { traditions: [tradition:tohono-oodham, tradition:onk-akimel-oodham] }
+  statement: >-
+    Saguaro fruit has been used by the O'odham since time immemorial in the
+    ceremonies for the summer rains, which the Tohono O'odham Nation compares
+    in importance to the bread and wine of the Eucharist. At Salt River the
+    Community notes that the ceremony is no longer practised locally.
+  evidenceClass: communityKnowledge
+  confidence: high
+  evidence:
+    - source: src:ton-resolution-21-137
+      locator: "p. 1, lines 31–34"
+      quote: "the saguaro fruit are as essential to O'odham spirituality as sacramental bread and wine are to the Holy Eucharist"
+      supports: true
+    - source: src:srpmic-cultural-calendar
+      locator: July
+      quote: "Although this ceremony is no longer practiced locally"
+      supports: true
+  notes: Only what the nations themselves state is recorded here; the ceremony is not described.
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:storytelling-season-begins-december
+  subject: calendar:srpmic-oodham-piipaash
+  predicate: interpretedAs
+  object: "December: the beginning of traditional storytelling season"
+  objectIsLiteral: true
+  context: { traditions: [tradition:onk-akimel-oodham, tradition:xalychidom-piipaash], regions: [place:salt-river] }
+  statement: In the Community's calendar, December, the Gray Month, begins the traditional storytelling season.
+  evidenceClass: communityKnowledge
+  confidence: high
+  evidence:
+    - source: src:srpmic-cultural-calendar
+      locator: December
+      quote: "This is the beginning of traditional storytelling season."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }
+
+- id: claim:oodham-scientists-of-environment
+  subject: tradition:tohono-oodham
+  predicate: interpretedAs
+  object: "a people who set planting, harvest and ceremonial cycles by close observation of the weather"
+  objectIsLiteral: true
+  context: { traditions: [tradition:tohono-oodham] }
+  statement: >-
+    The Tohono O'odham Nation describes its people as "scientists of our
+    environment", who used and still use weather to set planting, harvesting
+    and ceremonial cycles, and who moved with the seasons between valley and
+    mountain homes.
+  evidenceClass: communityKnowledge
+  confidence: high
+  evidence:
+    - source: src:ton-history-culture
+      locator: "section 'History & Culture'"
+      quote: "We used and continue to use meteorological principles to establish planting, harvesting, ceremonial cycles"
+      supports: true
+    - source: src:ton-history-culture
+      locator: "section 'History & Culture'"
+      quote: "Following our ancestral heritage, we became scientists of our environment."
+      supports: true
+  status: draft
+  provenance: { draftedBy: ai-assisted, reviewedBy: null }

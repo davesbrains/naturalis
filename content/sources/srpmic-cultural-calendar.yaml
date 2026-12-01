@@ -1,0 +1,15 @@
+id: src:srpmic-cultural-calendar
+type: source
+kind: communitySource
+citation:
+  author: Salt River Pima-Maricopa Indian Community, Cultural Resources Department
+  title: Cultural Calendar
+  url: https://www.srpmic-nsn.gov/government/culturalresources/cultural-calendar/
+access: { licence: copyrighted, use: quoteShort, checked: 2026-12-01 }
+reliability:
+  tier: A
+  note: >-
+    The nation's own Cultural Resources Department describing its people's
+    year. It says it is not a complete calendar of traditional activities,
+    and that many months have alternate, equally correct names.
+seen: true

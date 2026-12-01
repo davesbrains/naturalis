@@ -1,0 +1,12 @@
+id: src:ton-resolution-21-137
+type: source
+kind: communitySource
+citation:
+  author: Tohono O'odham Legislative Council
+  title: "Resolution No. 21-137: Recognition and Protection of the Sacred Ha:san"
+  year: 2021
+  url: https://www.tonation-nsn.gov/wp-content/uploads/2026/10/21-137.pdf
+access: { licence: copyrighted, use: quoteShort, checked: 2026-12-01 }
+reliability: { tier: A, note: "A formal resolution of the Nation's legislature, passed 4 May 2021 and approved 12 May 2021." }
+written: { year: 2021, basis: "Resolution text: passed on the 4th day of May, 2021" }
+seen: true

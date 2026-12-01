@@ -30,6 +30,7 @@
     "wheelKey": { "enum": ["yule", "imbolc", "ostara", "beltane", "litha", "lughnasadh", "mabon", "samhain"], "description": "Design key for festival colour identity and for grouping festivals of the same season on the hub page festival:<wheelKey> (a Naturalis convention, not a historical claim)." },
     "prose": { "type": "string" },
     "notes": { "type": "string" },
+    "months": { "type": "object", "description": "A calendar's months as its source gives them (entries with month number, name, gloss), and the context places it applies to." },
     "status": { "enum": ["draft", "reviewed", "published"] }
   },
   "$defs": {

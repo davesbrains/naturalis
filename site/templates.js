@@ -16,7 +16,7 @@ export const D3_URL = 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
 export const TYPE_PATHS = Object.freeze({
   festival: 'seasons/festivals', plant: 'earth/plants', custom: 'mythos/customs', deity: 'mythos/deities',
   being: 'mythos/beings', myth: 'mythos/myths', symbol: 'mythos/symbols', tradition: 'traditions',
-  celestialObject: 'heavens', place: 'earth/places', archaeologicalSite: 'earth/sites', recipe: 'seasons/recipes',
+  calendar: 'seasons/calendars', celestialObject: 'heavens', place: 'earth/places', archaeologicalSite: 'earth/sites', recipe: 'seasons/recipes',
 });
 const slugOf = (id) => id.split(':')[1];
 export const entityPath = (id) => {
@@ -155,6 +155,7 @@ export function entityPage(page, { vocab, root, sourceById }) {
   <header class="entity-header"><p class="kicker">${esc(e.type)}</p><h1>${esc(e.label)}</h1>${sci}</header>
   ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : ''}
   ${e.type === 'plant' ? plantEssentials(e, sourceById, root) : ''}
+  ${e.months ? calendarMonths(e, sourceById, root) : ''}
   ${safety}
   ${page.profile?.hub ? `<p class="season-link">One of the festivals of the same season gathered on the <a href="${root}${entityPath(page.profile.hub.id)}">${esc(page.profile.hub.label)}</a> page, with its evidence timeline.</p>` : ''}
   ${e.type !== 'festival' && !e.date ? '' : `<section class="in-context" data-entity="${esc(e.id)}" ${e.wheelKey ? `data-wheel-key="${esc(e.wheelKey)}"` : ''} ${e.date ? `data-date-rule="${esc(JSON.stringify(e.date))}"` : ''}><h2>In context</h2><p class="muted">${e.date ? `Set the date and place above to see this ${esc(e.type)} in context.` : `No calendar date is given here: the sources do not fix one. See the claims below.`}</p></section>`}
@@ -222,6 +223,18 @@ export function plantEssentials(e, sourceById, root) {
     </div>
   </div>` : ''}
   ${e.notes ? `<p class="muted">${esc(e.notes)}</p>` : ''}
+</section>`;
+}
+
+/** A calendar's months as its source gives them (a plain table). */
+export function calendarMonths(e, sourceById, root) {
+  const m = e.months;
+  const rows = (m.entries ?? []).slice().sort((a, b) => ((a.month - (m.yearBegins ?? 1) + 12) % 12) - ((b.month - (m.yearBegins ?? 1) + 12) % 12))
+    .map((x) => `<tr${x.month === m.yearBegins ? ' class="year-start"' : ''}><th scope="row">${esc(MONTH_NAMES[x.month - 1])}</th><td lang="${esc(m.lang ?? 'und')}">${esc(x.name)}<br><span class="muted">“${esc(x.gloss)}”</span></td>${x.altName ? `<td>${esc(x.altName)}<br><span class="muted">“${esc(x.altGloss ?? '')}”</span></td>` : ''}</tr>`).join('');
+  const hasAlt = (m.entries ?? []).some((x) => x.altName);
+  return `<section class="calendar-months" aria-labelledby="months-h"><h2 id="months-h">The months</h2>
+  <p class="muted">As published by ${sourceLink(m.source, sourceById, root)}${m.yearBegins && m.yearBegins !== 1 ? `; listed from ${esc(MONTH_NAMES[m.yearBegins - 1])}, where the year begins` : ''}.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Months"><table class="data"><thead><tr><th scope="col">Month</th><th scope="col">${esc(m.nameLabel ?? 'Name')}</th>${hasAlt ? `<th scope="col">${esc(m.altNameLabel ?? 'Other name')}</th>` : ''}</tr></thead><tbody>${rows}</tbody></table></div>
 </section>`;
 }
 

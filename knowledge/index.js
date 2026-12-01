@@ -93,6 +93,11 @@ export function validateKnowledge({ entities, claims, sources }) {
     if (e.type === 'plant' && !e.names?.scientific) err(e, 'a plant needs a scientific name');
     if (e.type === 'festival' && !e.date) warn(e, 'festival has no date rule');
     if (e.safety?.source && !sourceById.has(e.safety.source)) err(e, `safety source ${e.safety.source} does not exist`);
+    if (e.months) {
+      if (!e.months.source || !sourceById.has(e.months.source)) err(e, 'calendar months need an existing source');
+      const nums = (e.months.entries ?? []).map((m) => m.month);
+      if (nums.some((n) => !(n >= 1 && n <= 12)) || new Set(nums).size !== nums.length) err(e, 'calendar months must be distinct month numbers 1–12');
+    }
     if (e.taxonomy?.source && !sourceById.has(e.taxonomy.source)) err(e, `taxonomy source ${e.taxonomy.source} does not exist`);
     // Plant seasons (docs/04): the flora's words, its region, and season terms from a fixed list.
     for (const [kind, s] of Object.entries(e.season ?? {})) {
@@ -158,7 +163,7 @@ export const SEASON_TERMS = Object.freeze(['winter', 'spring', 'summer', 'autumn
 
 const PROFILE_LINK_TYPES = new Set(['custom', 'plant', 'recipe', 'symbol', 'archaeologicalSite', 'season', 'deity', 'being']);
 /** Source kinds that describe present-day practice. */
-const MODERN_KINDS = new Set(['practitionerLiterature', 'popular']);
+const MODERN_KINDS = new Set(['practitionerLiterature', 'popular', 'communitySource']);
 
 /**
  * When a claim's evidence was written: the earliest supporting evidence, using

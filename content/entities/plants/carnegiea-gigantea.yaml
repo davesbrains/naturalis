@@ -1,0 +1,19 @@
+id: plant:carnegiea-gigantea
+type: plant
+names:
+  scientific: "Carnegiea gigantea (Engelm.) Britton & Rose"
+  common: { en: [saguaro], ood: ["Ha:san"] }
+taxonomy: { family: Cactaceae, rank: species, source: src:gbif-backbone }
+externalIds: { gbif: "5384200" }
+season:
+  flowering:
+    text: "Saguaro cacti begin to bloom white flowers."
+    periods:
+      - { season: spring, part: late }
+    region: Salt River (Arizona)
+    source: src:srpmic-cultural-calendar
+    locator: "May"
+notes: >-
+  The Tohono O'odham Nation regards the Ha:san as an O'odham person and as
+  sacred; see the claims below. The flowering month is May in the
+  Community's calendar.

@@ -11,3 +11,4 @@ Status (2026-11-30): **all seven ADRs Accepted** by the owner at the Phase 0 che
 | [ADR-0005](ADR-0005-plain-html-and-build-script.md) | Plain HTML and D3, With a Small Build Script |
 | [ADR-0006](ADR-0006-claims-first-class.md) | Claims Are First-Class, With Separate Evidence Class and Confidence |
 | [ADR-0007](ADR-0007-asset-licensing.md) | Asset and Source Licensing Policy |
+| [ADR-0008](ADR-0008-indigenous-traditions.md) | Indigenous Peoples’ Own Calendars and Traditions |

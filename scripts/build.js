@@ -56,6 +56,12 @@ const festivals = indexes.pages.filter((p) => p.entity.type === 'festival').map(
   id: p.entity.id, label: p.entity.label, tradition: p.entity.tradition ?? null, date: p.entity.date ?? null, wheelKey: p.entity.wheelKey ?? null, path: entityPath(p.entity.id),
 }));
 write(join(DIST, 'data/festivals.json'), JSON.stringify(festivals));
+// Calendars with months (e.g. a people's own year), for the season strip at the places they belong to.
+const calendars = indexes.pages.filter((p) => p.entity.months).map((p) => ({
+  id: p.entity.id, label: p.entity.label, short: p.entity.names?.short ?? p.entity.label, path: entityPath(p.entity.id), yearBegins: p.entity.months.yearBegins ?? 1,
+  contextPlaces: p.entity.months.contextPlaces ?? [], nameLabel: p.entity.months.nameLabel ?? 'Name', entries: p.entity.months.entries,
+}));
+write(join(DIST, 'data/calendars.json'), JSON.stringify(calendars));
 // Code and styles under v/<version>/ (cache-safe); data and licence files also at fixed paths for links.
 for (const dir of ['engine', 'instruments']) cpSync(join(ROOT, dir), V(dir), { recursive: true });
 cpSync(join(ROOT, 'site/js'), V('js'), { recursive: true });
